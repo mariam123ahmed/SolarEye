@@ -1,3 +1,0 @@
-run_id,date,author,pipeline,stage,method,parameters,seed,processing_time_ms,metric,metric_value,n_images,split
-1050a8feb75d-27953139,2026-12-04T17:56:26.279648+00:00,Helio_Premium,simple,baseline,simple,{},42,518.2305110004108,IoU,0.001793942521291679,120,development
-1050a8feb75d-a528d613,2026-12-04T17:56:26.280950+00:00,Helio_Premium,trivial,baseline,trivial,{},42,7.964230999789379,IoU,0.0009662868818027891,120,development
