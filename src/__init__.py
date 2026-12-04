@@ -1,12 +1,12 @@
 """SolarEye — Classical Digital Image Processing for PV EL Defect Inspection.
 
-Phase 1 (Milestones 1 and 2) repository package. Strictly classical DIP:
+Final integration candidate for team review. Strictly classical DIP:
 no machine learning, deep learning, or pretrained models are permitted.
 """
 
 from __future__ import annotations
 
-__version__ = "0.1.0-m1m2"
+__version__ = "0.4.0-rc1"
 
 CANONICAL_SEED = 42
 CANONICAL_MASK_VALUES = (0, 1)

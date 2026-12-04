@@ -1,0 +1,31 @@
+# SolarEye Pipeline B Frozen Configuration (Calibrated strictly on Dev split)
+# Pipeline B: Median restoration + vertical-axis busbar notch -> Adaptive thresholding
+run_id: "EXP-M3-PB"
+milestone: "M3"
+pipeline: "pipeline_b"
+random_seed: 42
+dark_defects: true
+mask_values: [0, 1]
+border_mode: "reflect"
+dataset:
+  manifest: "data/splits/dev_manifest.csv"
+  grayscale: true
+  target_size: null
+noise:
+  type: "clean"
+  params: {}
+restoration:
+  method: "median"
+  ksize: 3
+frequency:
+  enabled: true
+  method: "busbar_notch"
+  dc_radius: 8.0
+  half_width: 2.5
+segmentation:
+  method: "adaptive"
+  block_size: 41
+  c_offset: 18.0
+  adaptive_type: "gaussian"
+morphology:
+  enabled: false

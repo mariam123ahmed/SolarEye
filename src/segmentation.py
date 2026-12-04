@@ -84,6 +84,9 @@ def otsu_threshold_numpy(
         np.isclose(between_var, max_var, rtol=1e-12, atol=1e-12)
     )
     thresh = int(np.mean(best_indices))
+    # A mean of disjoint optimum plateaus need not itself be an optimum.
+    if not np.isclose(between_var[thresh],max_var,rtol=1e-12,atol=1e-12):
+        thresh=int(best_indices[0])
     mask = (arr <= thresh) if dark_defects else (arr > thresh)
     return thresh, mask.astype(np.uint8)
 
