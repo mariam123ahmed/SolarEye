@@ -1,0 +1,39 @@
+{
+  "role": "Tech Lead & Integration Engineer",
+  "files": [
+    "src/pipeline.py",
+    "src/config.py",
+    "src/metrics.py",
+    "src/classical_v2.py",
+    "src/compression.py",
+    "src/packed_masks.py",
+    "src/run_pipeline.py",
+    "src/evaluate.py",
+    "src/demo_io.py",
+    "app/dashboard.py",
+    ".github/workflows/ci.yml"
+  ],
+  "studies": [
+    "robustness",
+    "ablations",
+    "compression_actual_bytes",
+    "compression_summary"
+  ],
+  "figures": [
+    "robustness_m03.png",
+    "ablations_m03.png"
+  ],
+  "core": [
+    "MSE",
+    "PSNR",
+    "IoU and Dice",
+    "Ideal transfer",
+    "Butterworth transfer",
+    "Gaussian transfer",
+    "RLE",
+    "RLE inverse"
+  ],
+  "branch": "feature/m03-mariam-integration",
+  "commit": "feat(integration): review working stages, robustness, CI and lossless mask outputs",
+  "focus": "Trace config dispatch into A/B/C/D. Explain pixel-metric edge cases, common loading, deterministic seeds, complete file headers, and why local tests do not prove CI."
+}
