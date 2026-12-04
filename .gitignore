@@ -1,8 +1,6 @@
 # Raw & processed datasets (never commit 360+ MB MSPS archives)
 data/raw/
 data/processed/
-data/validation_report.json
-data/validation_report.md
 *.zip
 *.tar
 *.tar.gz
@@ -37,3 +35,4 @@ Thumbs.db
 !experiments/figures/**/*.jpg
 !experiments/v2/figures/**/*.png
 !app/examples/*.png
+!experiments/v2/m03_integration/**/*.zip

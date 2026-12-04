@@ -54,6 +54,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional cap on number of manifest samples during quick checks.",
     )
     parser.add_argument(
+        "--operator", default="operator_not_recorded",
+        help="Actual experiment operator for logging; never infer student authorship.",
+    )
+    parser.add_argument(
         "--output_dir",
         type=Path,
         default=Path("experiments/results/demo"),
@@ -102,6 +106,7 @@ def main(argv: list[str] | None = None) -> int:
             out_dir=args.output_dir,
             config_file=args.config.as_posix(),
             max_samples=args.max_samples,
+            author=args.operator,
         )
         print(json.dumps(summary, indent=2))
         return 0

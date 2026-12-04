@@ -91,6 +91,8 @@ class TestPipelinesAndCLI(unittest.TestCase):
                 save_figures=False,
                 append_to_log=False,
             )
+            self.assertIsNone(summary["mean_count_error"])
+            self.assertIn("semantic", summary["count_error_status"])
             findings = run_failure_analysis(
                 summary["per_image_csv"],
                 cfg,

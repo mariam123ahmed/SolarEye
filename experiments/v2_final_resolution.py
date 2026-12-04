@@ -4,6 +4,7 @@ import cv2,numpy as np,pandas as pd
 from src.config import load_config
 from src.pipeline import run_single_image
 from src.metrics import segmentation_metrics
+from src.enhancement import quantize_gray_levels,downsample_and_restore
 from experiments.v2_prepare import ROOT,OUT,read_pairs
 from experiments.v2_studies import save
 
@@ -19,13 +20,13 @@ def main():
     cfg=load_config(ROOT/'configs/pipeline_d.yaml');rows=[]
     for row,image,gt in read_pairs(frame,a.data_root):
         variants=[]
-        for scale in [1.,.75,.5,.25]:
+        for scale in [1.,.75,.5,.25,.125]:
             size=(round(image.shape[1]*scale),round(image.shape[0]*scale))
             small=cv2.resize(image,size,interpolation=cv2.INTER_AREA)
             reconstructed=cv2.resize(small,(image.shape[1],image.shape[0]),
                                     interpolation=cv2.INTER_LINEAR)
             variants.append(('resolution',scale,reconstructed))
-        for levels in [256,64,16,8,4]:
+        for levels in [256,128,64,32,16,8,4]:
             quant=np.rint(np.rint(image.astype(float)*(levels-1)/255)*255/(levels-1))
             variants.append(('gray_levels',levels,quant.astype(np.uint8)))
         for study,parameter,value in variants:

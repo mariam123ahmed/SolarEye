@@ -101,8 +101,10 @@ def speed(args,cfg):
     summary={key:float(paired[key].median()) for key in paired}
     summary.update({"images":16,"trials_per_image_per_method":9,
         "opencv_threads":1,"equivalence":"np.array_equal on all 16 reference/optimized pairs",
-        "comparison":"Same D algorithm/config. NumPy median/statistics/reconstruction "
-        "versus equivalent library implementations. Not a C-to-D accuracy comparison."})
+        "final_D_restoration":cfg["v2"].get("restoration"),
+        "comparison":"Standalone 3x3 median timing is separate: final D omits median. "
+        "Full D compares NumPy statistics/reconstruction with the equivalent OpenCV "
+        "backend using identical frozen parameters, not a C-to-D accuracy comparison."})
     (OUT/"speed_summary.json").write_text(json.dumps(summary,indent=2))
     print("SPEED",summary,flush=True)
 

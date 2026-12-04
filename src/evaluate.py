@@ -1,6 +1,6 @@
 """Batch evaluation, experiment logging, and failure analysis (M2/M4).
 
-Owners: Mariam (Member 1 — Evaluation & Logger) and Habiba (Member 4 — Failure).
+Owners: Mariam (Member 1 - Evaluation & Logger) and Habiba (Member 4 - Failure).
 Supports Baselines 0/1 and Pipelines A/B/C with stage-level runtime tracking,
 supplementary pixel accuracy, per-image CSV exports, and >=20 worst failure
 taxonomy generation.
@@ -147,7 +147,7 @@ def evaluate_manifest(
     cfg: dict[str, Any],
     out_dir: str | Path,
     log_csv: str | Path = "experiments/experiment_log.csv",
-    author: str = "Mariam & Habiba",
+    author: str = "operator_not_recorded",
     config_file: str = "",
     max_samples: int | None = None,
     save_figures: bool = True,
@@ -184,7 +184,8 @@ def evaluate_manifest(
         prec, rec = compute_precision_recall(pred, gt)
         px_acc = compute_pixel_accuracy(pred, gt)
         area_err = compute_area_error(pred, gt)
-        cnt_err = compute_count_error(pred, gt)
+        # Semantic masks do not provide validated physical defect instance counts.
+        cnt_err = None
         stage_timings.append(res.get("stage_timings_s", {}))
 
         records.append(
@@ -227,7 +228,8 @@ def evaluate_manifest(
         "mean_recall": float(res_df["recall"].mean()),
         "mean_pixel_accuracy": float(res_df["pixel_accuracy"].mean()),
         "mean_area_error_pct": float(res_df["area_error_pct"].mean()),
-        "mean_count_error": float(res_df["count_error"].mean()),
+        "mean_count_error": None,
+        "count_error_status": "Unavailable: semantic masks are not instance-count labels",
         "mean_runtime_s": float(res_df["runtime_s"].mean()),
         "total_runtime_s": float(res_df["runtime_s"].sum()),
         "stage_runtimes": stage_rt,
@@ -264,7 +266,7 @@ def evaluate_manifest(
             "mean_recall": round(summary["mean_recall"], 6),
             "mean_pixel_acc": round(summary["mean_pixel_accuracy"], 6),
             "mean_area_err_pct": round(summary["mean_area_error_pct"], 6),
-            "mean_count_err": round(summary["mean_count_error"], 4),
+            "mean_count_err": "not applicable: no validated instance counts",
             "n": summary["num_images"],
         }
     )

@@ -3,9 +3,9 @@ name: SolarEye CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, "feature/**", "integration/**"]
   pull_request:
-    branches: [main]
+    branches: [main, "integration/**"]
 
 jobs:
   lint-and-test:
