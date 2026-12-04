@@ -20,16 +20,8 @@ venv/
 env/
 
 # Experiment outputs & large generated artifacts
-experiments/results/*
-!experiments/results/.gitkeep
-experiments/figures/*
-!experiments/figures/.gitkeep
 outputs/
-*.png
-*.jpg
-*.tif
-!docs/**/*.png
-!report/**/*.png
+# Research figures and small attributed demonstration images are versioned.
 
 # Jupyter & IDE files
 .ipynb_checkpoints/
@@ -38,8 +30,10 @@ outputs/
 .DS_Store
 Thumbs.db
 
-# Allow selected small reproducible Phase 1 evidence (not raw data)
-!data/validation_report.json
-!experiments/results/*.csv
-!experiments/figures/eda_*.png
-!experiments/figures/baseline_*.png
+# Keep reviewed research artifacts referenced by report and notebooks.
+!experiments/results/**/*.png
+!experiments/figures/**/*.png
+!experiments/results/**/*.jpg
+!experiments/figures/**/*.jpg
+!experiments/v2/figures/**/*.png
+!app/examples/*.png

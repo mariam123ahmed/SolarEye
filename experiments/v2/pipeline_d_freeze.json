@@ -1,0 +1,33 @@
+{
+  "frozen_at_utc": "2026-12-04T22:32:09.480322+00:00",
+  "config_sha256": "cd1d2e07739e9fa60e92a535f03cc663effe8b2d04b2275bc6cc031c331716aa",
+  "hash_encoding": "SHA256 of exact UTF-8 LF file bytes",
+  "selection_protocol": "Grouped tuning only. Initial method screen, C OFAT, controlled morphology/threshold interactions and ROI/restoration interactions on 96 images. Final four candidates on all 633 tuning images.",
+  "selected": {
+    "backend": "opencv",
+    "border_kernel": 13,
+    "clip_limit": 2.0,
+    "close_size": 3,
+    "dc_radius": 8.0,
+    "engine": "refined_c",
+    "enhancement": "flatten_clahe",
+    "fill_holes": true,
+    "half_width": 2.5,
+    "high": 0.22,
+    "hysteresis": true,
+    "illum_sigma": 35.0,
+    "low_ratio": 1.0,
+    "margin": 5,
+    "max_area": 377600,
+    "min_area": 40,
+    "notch": true,
+    "open_size": 3,
+    "restoration": "none",
+    "roi_method": "convex",
+    "shape": "rect",
+    "window": 25
+  },
+  "validation_opened_for_selection": false,
+  "original_test_previously_inspected": true,
+  "operator": "AI-assisted execution for team review"
+}
