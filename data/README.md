@@ -1,12 +1,51 @@
-# MSPS dataset — M1/M2
+# MSPS dataset
 
-AI-assisted reference handoff. Source: https://zenodo.org/records/21549573 and https://github.com/wch313/MSPS-Dataset (CC BY 4.0; attribution required). Archived validation report records 1,507 matched pairs (1,004 official train/development and 503 official test), 640×590 images, uint8 identical RGB channels, binary masks and no exact SHA-256 duplicates. Preserve official splits; no test tuning. Raw data is not included in Git.
-
-From repository root:
+The MSPS (Monocrystalline Silicon Photovoltaic Cell Defect Segmentation)
+dataset is **not** stored in this repository — it is ~360 MB.  Run the
+download script once and the dataset will be unpacked into
+`data/raw/MSPS/`:
 
 ```bash
-python data/download_dataset.py --dataset msps --out_dir data/raw/msps
-python data/validate_dataset.py --data_dir data/raw/msps --out_report data/validation_report.json
+bash data/download.sh
 ```
 
-See `docs/DATASET_VALIDATION.md` and `data/validation_report.json`. The included reports and manifests come from the earlier AI-assisted Phase 1 run; rerun and review them before claiming personal verification.
+This pulls the Google-Drive mirror of the official release.
+
+## Source
+
+- **Repository:** https://github.com/wch313/MSPS-Dataset
+- **Zenodo DOI:** https://doi.org/10.5281/zenodo.21549573
+- **Licence:** CC BY 4.0 (academic use permitted; cite the Zenodo record)
+- **Reference paper:** *DACN: Prediction-Conditioned Intermediate
+  Representation Adjustment for Photovoltaic Cell Defect Segmentation*
+  (Shenshen Zhao, Yumeng Hao, Chuhan Wang, Qidong Li).
+
+## Layout after download
+
+```
+data/raw/MSPS/
+├── train/
+│   ├── images/      1004 PNG, 640x590 RGB
+│   ├── labels/      1004 PNG, 640x590 binary (0/255)
+│   └── labels01/    1004 PNG, 640x590 binary (0/1)
+└── test/
+    ├── images/      503 PNG, 640x590 RGB
+    ├── labels/      503 PNG, 640x590 binary (0/255)
+    └── labels01/    503 PNG, 640x590 binary (0/1)
+```
+
+We use the `labels01` masks (already 0/1) so that no rescaling is needed.
+
+## Splits used by this project
+
+- **Development set:** a seed-42 shuffled 70 % of the official *train* folder
+  (≈ 700 images), used for all tuning.
+- **Internal validation set:** the remaining 30 % (≈ 300 images), used to
+  choose the final configuration.
+- **Test set:** the official *test* folder (500 images in the publisher README), used once at the
+  very end for the reported metrics.
+
+## Verified publisher metadata and archive discrepancy
+The official GitHub README was checked on 4 December 2026: it lists 1,500 images (1,000 train / 500 test) and CC BY 4.0. The original project described 1,004 / 503 archive files; the raw archive is absent, so the discrepancy is unresolved. Inspect provenance, duplicates and pairing before opting into `--accept-archive-counts`. The DOI landing page could not be independently opened. The Google Drive download itself was not tested.
+
+Windows/Colab: `python data/download.py` or `python data/download.py --archive path/to/msps.zip`.

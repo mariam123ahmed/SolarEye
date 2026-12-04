@@ -1,238 +1,186 @@
-"""Binary morphological refinement & defect quantification (M2/M3).
+"""Morphological operations and measurement.
 
-Owner: Member 4 (Segmentation, Morphology & Measurement).
-All mask inputs and outputs are strictly 2D `np.uint8` in `{0, 1}`.
-Milestone 2 implements pure NumPy erosion, dilation, opening, and
-connected-component statistics needed by Baseline 1 and evaluation.
-Milestone 3 operations remain clearly marked future stubs.
+Erosion, dilation, opening and closing are written in NumPy using a sliding
+neighbourhood min/max and checked against ``cv2.erode``/``dilate``.  Hole
+filling and small-object removal use the standard flood-fill / connected-
+component recipes.  The measurement stage labels connected objects and
+returns the count, per-object area, bounding boxes and a binary decision
+(defect present / pass) based on a minimum defect-area ratio.
 """
-
 from __future__ import annotations
 
-from typing import Any
-
+import cv2
 import numpy as np
-from numpy.lib.stride_tricks import sliding_window_view
-from scipy import ndimage
+from scipy import ndimage as ndi
+
+from .enhancement import _pad_replicate
 
 
-def _validate_binary_mask(mask: np.ndarray) -> np.ndarray:
-    """Validate 2D binary mask with values strictly in `{0, 1}`."""
-    arr = np.asarray(mask)
-    if arr.ndim != 2 or arr.size == 0:
-        raise ValueError(f"Expected non-empty 2D mask, got {arr.shape}.")
-    vals = set(np.unique(arr).tolist())
-    if not vals.issubset({0, 1}):
-        raise ValueError(f"Mask values must be in {{0, 1}}, got {vals}.")
-    return arr.astype(np.uint8)
-
-
-def build_structuring_element(
-    ksize: int = 3,
-    shape: str = "rect",
-) -> np.ndarray:
-    """Construct a binary `{0, 1}` structuring element (`rect`/`cross`/`ellipse`)."""
-    if ksize < 3 or ksize % 2 == 0:
-        raise ValueError(f"ksize must be an odd integer >= 3, got {ksize}.")
+# --------------------------------------------------------------------------- #
+#  Structuring elements
+# --------------------------------------------------------------------------- #
+def selem(shape: str, size: int) -> np.ndarray:
+    """A flat structuring element: 'rect', 'cross', 'ellipse' or 'disk'."""
+    if size < 1 or size % 2 == 0:
+        raise ValueError("Structuring-element size must be positive and odd")
     if shape == "rect":
-        return np.ones((ksize, ksize), dtype=bool)
-    r = ksize // 2
-    yy, xx = np.ogrid[-r : r + 1, -r : r + 1]
+        return cv2.getStructuringElement(cv2.MORPH_RECT, (size, size))
     if shape == "cross":
-        return (yy == 0) | (xx == 0)
+        return cv2.getStructuringElement(cv2.MORPH_CROSS, (size, size))
     if shape == "ellipse":
-        return ((xx / float(r)) ** 2 + (yy / float(r)) ** 2) <= 1.0
-    raise ValueError(
-        f"Unsupported structuring element shape '{shape}'. "
-        "Choose from 'rect', 'cross', or 'ellipse'."
-    )
+        return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size))
+    if shape == "disk":
+        # Circular (disk) SE of given diameter.
+        r = size // 2
+        y, x = np.ogrid[-r:r + 1, -r:r + 1]
+        return (x ** 2 + y ** 2 <= r ** 2).astype(np.uint8)
+    raise ValueError(f"unknown SE shape {shape!r}")
 
 
-def binary_erosion_numpy(
-    mask: np.ndarray,
-    ksize: int = 3,
-    shape: str = "rect",
-) -> np.ndarray:
-    """Pure NumPy binary erosion on `uint8` `{0, 1}` mask.
+# --------------------------------------------------------------------------- #
+#  Erosion / dilation / opening / closing (NumPy)
+# --------------------------------------------------------------------------- #
+def _morph_np(mask: np.ndarray, kernel: np.ndarray, op: str) -> np.ndarray:
+    """Sliding-window min (erode) or max (dilate) in NumPy.
 
-    Pads borders with constant `1` (matching OpenCV `cv2.erode` default
-    `BORDER_CONSTANT` max-value semantics so foreground touching image
-    edges is not artificially eroded).
+    The structuring element must be a binary array.  Only the ``True``
+    offsets of the kernel are used. Constant neutral borders are 1 for
+    erosion and 0 for dilation, matching the OpenCV reference.
     """
-    arr = _validate_binary_mask(mask)
-    se = build_structuring_element(ksize=ksize, shape=shape)
-    pad = ksize // 2
-    padded = np.pad(arr, pad_width=pad, mode="constant", constant_values=1)
-    windows = sliding_window_view(padded, (ksize, ksize))
-    eroded = np.all(windows[:, :, se] == 1, axis=2)
-    return eroded.astype(np.uint8)
+    mask = (mask != 0).astype(np.uint8)
+    kh, kw = kernel.shape
+    if kh % 2 == 0 or kw % 2 == 0 or not kernel.any():
+        raise ValueError("Expected a nonempty odd-sized structuring element")
+    pad_y, pad_x = kh // 2, kw // 2
+    pad = ((pad_y, pad_y), (pad_x, pad_x))
+    if op == "erode":
+        padded = np.pad(mask, pad, mode="constant", constant_values=1)
+    else:  # dilate
+        padded = np.pad(mask, pad, mode="constant", constant_values=0)
+    h, w = mask.shape
+    kx, ky = np.where(kernel > 0)
+    kx = kx - pad_y
+    ky = ky - pad_x
+    out = np.full((h, w), 1 if op == "erode" else 0, dtype=np.uint8)
+    for dx, dy in zip(kx, ky):
+        region = padded[pad_y + dx:pad_y + dx + h, pad_x + dy:pad_x + dy + w]
+        if op == "erode":
+            out = np.minimum(out, region)
+        else:
+            out = np.maximum(out, region)
+    return out
 
 
-def binary_dilation_numpy(
-    mask: np.ndarray,
-    ksize: int = 3,
-    shape: str = "rect",
-) -> np.ndarray:
-    """Pure NumPy binary dilation on `uint8` `{0, 1}` mask.
+def erode_np(mask: np.ndarray, kernel: np.ndarray) -> np.ndarray:
+    return _morph_np(mask, kernel, "erode")
 
-    Pads borders with constant `0` (matching OpenCV `cv2.dilate` default
-    `BORDER_CONSTANT` zero-padding semantics).
+
+def dilate_np(mask: np.ndarray, kernel: np.ndarray) -> np.ndarray:
+    return _morph_np(mask, kernel, "dilate")
+
+
+def opening_np(mask: np.ndarray, kernel: np.ndarray) -> np.ndarray:
+    """Opening = erode then dilate (removes small bright objects)."""
+    return dilate_np(erode_np(mask, kernel), kernel)
+
+
+def closing_np(mask: np.ndarray, kernel: np.ndarray) -> np.ndarray:
+    """Closing = dilate then erode (fills small dark holes)."""
+    return erode_np(dilate_np(mask, kernel), kernel)
+
+
+# --------------------------------------------------------------------------- #
+#  OpenCV references
+# --------------------------------------------------------------------------- #
+def erode_cv(mask: np.ndarray, kernel: np.ndarray) -> np.ndarray:
+    return cv2.erode((mask != 0).astype(np.uint8), kernel, borderType=cv2.BORDER_CONSTANT,
+                     borderValue=1)
+
+
+def dilate_cv(mask: np.ndarray, kernel: np.ndarray) -> np.ndarray:
+    return cv2.dilate((mask != 0).astype(np.uint8), kernel, borderType=cv2.BORDER_CONSTANT,
+                     borderValue=0)
+
+
+def opening_cv(mask: np.ndarray, kernel: np.ndarray) -> np.ndarray:
+    """OpenCV reference composed from erode+dilate so border handling matches."""
+    er = cv2.erode((mask != 0).astype(np.uint8), kernel, borderType=cv2.BORDER_CONSTANT, borderValue=1)
+    return cv2.dilate(er, kernel, borderType=cv2.BORDER_CONSTANT, borderValue=0)
+
+
+def closing_cv(mask: np.ndarray, kernel: np.ndarray) -> np.ndarray:
+    """OpenCV reference composed from dilate+erode so border handling matches."""
+    dl = cv2.dilate((mask != 0).astype(np.uint8), kernel, borderType=cv2.BORDER_CONSTANT, borderValue=0)
+    return cv2.erode(dl, kernel, borderType=cv2.BORDER_CONSTANT, borderValue=1)
+
+
+# --------------------------------------------------------------------------- #
+#  Hole filling (morphological reconstruction-lite)
+# --------------------------------------------------------------------------- #
+def fill_holes(mask: np.ndarray) -> np.ndarray:
+    """Fill holes inside the foreground by flood-filling from the borders."""
+    binary = (mask != 0).astype(np.uint8)
+    # A one-pixel exterior frame connects every exposed background region.
+    exterior = np.pad(1 - binary, 1, constant_values=1)
+    cv2.floodFill(exterior, None, (0, 0), 0, flags=4)
+    return binary | exterior[1:-1, 1:-1]
+
+
+def fill_holes_cv(mask: np.ndarray) -> np.ndarray:
+    """OpenCV / scipy reference for hole filling (connected-components)."""
+    filled = ndi.binary_fill_holes(mask).astype(np.uint8)
+    return filled
+
+
+# --------------------------------------------------------------------------- #
+#  Small-object removal
+# --------------------------------------------------------------------------- #
+def remove_small_objects(mask: np.ndarray, min_area: int) -> np.ndarray:
+    """Drop connected components whose area is below ``min_area`` pixels."""
+    mask = (mask != 0).astype(np.uint8)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    keep = stats[:, cv2.CC_STAT_AREA] >= min_area
+    keep[0] = False
+    return keep[labels].astype(np.uint8)
+
+
+
+# --------------------------------------------------------------------------- #
+#  Measurement and the final decision rule
+# --------------------------------------------------------------------------- #
+def measure(mask: np.ndarray) -> dict:
+    """Label connected objects and return their per-object stats.
+
+    Returns a dict with the total count, a list of areas, a list of bounding
+    boxes ``(x, y, w, h)`` and the defect-area ratio ``R`` (defect pixels over
+    total pixels), expressed as a percentage.
     """
-    arr = _validate_binary_mask(mask)
-    se = build_structuring_element(ksize=ksize, shape=shape)
-    pad = ksize // 2
-    padded = np.pad(arr, pad_width=pad, mode="constant", constant_values=0)
-    windows = sliding_window_view(padded, (ksize, ksize))
-    dilated = np.any(windows[:, :, se] == 1, axis=2)
-    return dilated.astype(np.uint8)
-
-
-def erode_binary_numpy(mask: np.ndarray, ksize: int = 3) -> np.ndarray:
-    """Contract alias for `binary_erosion_numpy(mask, ksize=ksize)`."""
-    return binary_erosion_numpy(mask, ksize=ksize, shape="rect")
-
-
-def dilate_binary_numpy(mask: np.ndarray, ksize: int = 3) -> np.ndarray:
-    """Contract alias for `binary_dilation_numpy(mask, ksize=ksize)`."""
-    return binary_dilation_numpy(mask, ksize=ksize, shape="rect")
-
-
-def morph_opening(
-    mask: np.ndarray,
-    ksize: int = 3,
-    shape: str = "rect",
-) -> np.ndarray:
-    """Morphological opening (erosion followed by dilation) -> `uint8 {0, 1}`."""
-    eroded = binary_erosion_numpy(mask, ksize=ksize, shape=shape)
-    return binary_dilation_numpy(eroded, ksize=ksize, shape=shape)
-
-
-def connected_component_stats(
-    mask: np.ndarray,
-    connectivity: int = 8,
-) -> dict[str, Any]:
-    """Compute connected-component defect count, areas, and bounding boxes."""
-    if connectivity not in (4, 8):
-        raise ValueError(f"connectivity must be 4 or 8, got {connectivity}.")
-    arr = _validate_binary_mask(mask)
-    struct = (
-        np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=np.uint8)
-        if connectivity == 4
-        else np.ones((3, 3), dtype=np.uint8)
-    )
-    labeled, n_comp = ndimage.label(arr > 0, structure=struct)
-    total_area_px = int(arr.sum())
-    area_pct = 100.0 * float(total_area_px) / float(arr.size)
-
-    components: list[dict[str, Any]] = []
-    slices = ndimage.find_objects(labeled)
-    for comp_id, slc in enumerate(slices, start=1):
-        if slc is None:
-            continue
-        r_slc, c_slc = slc
-        sub = labeled[slc] == comp_id
-        area_px = int(sub.sum())
-        h_box = int(r_slc.stop - r_slc.start)
-        w_box = int(c_slc.stop - c_slc.start)
-        aspect = float(max(h_box, w_box) / max(1, min(h_box, w_box)))
-        components.append(
-            {
-                "id": comp_id,
-                "area_px": area_px,
-                "bbox_xywh": [
-                    int(c_slc.start),
-                    int(r_slc.start),
-                    w_box,
-                    h_box,
-                ],
-                "aspect_ratio": round(aspect, 3),
-            }
-        )
-
+    mask = (mask != 0).astype(np.uint8)
+    n, labels, stats, centroids = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    areas = stats[1:, cv2.CC_STAT_AREA].tolist()
+    boxes = stats[1:, cv2.CC_STAT_LEFT:cv2.CC_STAT_LEFT + 4].tolist()
+    total_pix = mask.size
+    defect_pix = int(mask.sum())
+    R = 100.0 * defect_pix / total_pix
     return {
-        "defect_count": int(n_comp),
-        "total_area_px": total_area_px,
-        "area_pct": float(area_pct),
-        "components": components,
+        "count": int(n - 1),
+        "areas": areas,
+        "boxes": boxes,
+        "defect_ratio_pct": R,
     }
 
 
-def morph_closing(
-    mask: np.ndarray,
-    ksize: int = 3,
-    shape: str = "rect",
-) -> np.ndarray:
-    """Morphological closing (dilation followed by erosion) -> `uint8 {0, 1}`."""
-    raise NotImplementedError(
-        "Planned for Milestone 3 — assigned to Member 4. "
-        "TODO(M3): Apply binary_dilation_numpy then binary_erosion_numpy."
-    )
+def grade_decision(mask: np.ndarray,
+                   grade_a: float = 0.01,
+                   grade_b: float = 0.10) -> tuple[str, float]:
+    """Apply the manufacturer's A/B/C grading rule from the MSPS paper.
 
-
-def morphological_open_close(
-    mask: np.ndarray,
-    open_ksize: int = 3,
-    close_ksize: int = 3,
-    shape: str = "rect",
-) -> np.ndarray:
-    """Sequential opening (noise removal) + closing (crack bridging)."""
-    raise NotImplementedError(
-        "Planned for Milestone 3 — assigned to Member 4. "
-        "TODO(M3): Apply morph_opening followed by morph_closing."
-    )
-
-
-def fill_holes(mask: np.ndarray) -> np.ndarray:
-    """Fill interior background holes enclosed inside defect regions."""
-    raise NotImplementedError(
-        "Planned for Milestone 3 — assigned to Member 4. "
-        "TODO(M3): Flood-fill background from border or scipy binary_fill_holes."
-    )
-
-
-def remove_small_components(
-    mask: np.ndarray,
-    min_area_px: int = 15,
-    connectivity: int = 8,
-) -> np.ndarray:
-    """Remove connected defect components smaller than `min_area_px`."""
-    raise NotImplementedError(
-        "Planned for Milestone 3 — assigned to Member 4. "
-        "TODO(M3): Label connected components and zero out small regions."
-    )
-
-
-def connect_broken_cracks(
-    mask: np.ndarray,
-    ksize: int = 5,
-    shape: str = "ellipse",
-) -> np.ndarray:
-    """Bridge fragmented micro-crack segments via directional/disk closing."""
-    raise NotImplementedError(
-        "Planned for Milestone 3 — assigned to Member 4. "
-        "TODO(M3): Apply morph_closing tuned for crack continuity."
-    )
-
-
-def quantify_defects(
-    mask: np.ndarray,
-    cell_area_px: int | None = None,
-    connectivity: int = 8,
-) -> dict[str, Any]:
-    """Return `defect_count`, `total_area_px`, `area_ratio`, and boxes."""
-    raise NotImplementedError(
-        "Planned for Milestone 3 — assigned to Member 4. "
-        "TODO(M3): Aggregate connected_component_stats using cell_area_px."
-    )
-
-
-def classify_cell_status(
-    quantification: dict[str, Any],
-    area_warning_pct: float = 2.0,
-    count_warning: int = 3,
-) -> str:
-    """Experimental image-based defect severity triage label."""
-    raise NotImplementedError(
-        "Planned for Milestone 3 — assigned to Member 4. "
-        "TODO(M3): Return experimental morphological triage label."
-    )
+    A: R <= 0.01 %  | B: 0.01 % < R <= 0.10 % | C: R > 0.10 %.  Returns the
+    grade letter and the defect-area ratio in percent.
+    """
+    R = measure(mask)["defect_ratio_pct"]
+    if R <= grade_a:
+        return "A", R
+    if R <= grade_b:
+        return "B", R
+    return "C", R
