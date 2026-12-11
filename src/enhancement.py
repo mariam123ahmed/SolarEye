@@ -14,6 +14,27 @@ from numpy.lib.stride_tricks import sliding_window_view
 
 from src.restoration import median_filter_numpy
 
+def quantize_gray_levels(image: np.ndarray,levels: int) -> np.ndarray:
+    """Uniform nearest-level quantization, retaining the uint8 display range."""
+    arr=np.asarray(image)
+    if arr.ndim!=2 or arr.dtype!=np.uint8 or not arr.size:
+        raise ValueError("Expected a nonempty uint8 grayscale image.")
+    if not isinstance(levels,(int,np.integer)) or not 2<=levels<=256:
+        raise ValueError("Gray levels must be an integer in [2,256].")
+    indices=np.rint(arr.astype(np.float64)*(levels-1)/255.)
+    return np.rint(indices*255./(levels-1)).astype(np.uint8)
+
+def downsample_and_restore(image: np.ndarray,scale: float) -> np.ndarray:
+    """Area downsample and bilinear reconstruct without changing GT alignment."""
+    arr=np.asarray(image)
+    if arr.ndim!=2 or arr.dtype!=np.uint8 or not arr.size:
+        raise ValueError("Expected a nonempty uint8 grayscale image.")
+    if not np.isfinite(scale) or not 0<float(scale)<=1:
+        raise ValueError("Scale must be finite and in (0,1].")
+    h,w=arr.shape;size=(max(1,round(w*scale)),max(1,round(h*scale)))
+    small=cv2.resize(arr,size,interpolation=cv2.INTER_AREA)
+    return cv2.resize(small,(w,h),interpolation=cv2.INTER_LINEAR)
+
 
 def _pad_mode(border_mode: str) -> dict[str, str | int]:
     """Map canonical border_mode name to `np.pad` keyword arguments."""
