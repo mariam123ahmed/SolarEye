@@ -1,0 +1,140 @@
+[
+  {
+    "candidate": "E01",
+    "mode": "reconstruct",
+    "high": 0.2,
+    "gap_guard": false,
+    "thin": true,
+    "min_area": 12
+  },
+  {
+    "candidate": "E02",
+    "mode": "reconstruct",
+    "high": 0.2,
+    "gap_guard": true,
+    "thin": true,
+    "min_area": 12
+  },
+  {
+    "candidate": "E03",
+    "mode": "reconstruct",
+    "high": 0.24,
+    "gap_guard": false,
+    "thin": true,
+    "min_area": 12
+  },
+  {
+    "candidate": "E04",
+    "mode": "reconstruct",
+    "high": 0.24,
+    "gap_guard": true,
+    "thin": true,
+    "min_area": 12
+  },
+  {
+    "candidate": "E05",
+    "mode": "reconstruct",
+    "high": 0.28,
+    "gap_guard": false,
+    "thin": true,
+    "min_area": 12
+  },
+  {
+    "candidate": "E06",
+    "mode": "reconstruct",
+    "high": 0.28,
+    "gap_guard": true,
+    "thin": true,
+    "min_area": 12
+  },
+  {
+    "candidate": "E07",
+    "mode": "guard_d",
+    "gap_guard": true,
+    "dark_ratio": 0.5,
+    "gap_dilation": 1
+  },
+  {
+    "candidate": "E08",
+    "mode": "guard_d",
+    "gap_guard": true,
+    "dark_ratio": 0.5,
+    "gap_dilation": 5
+  },
+  {
+    "candidate": "E09",
+    "mode": "guard_d",
+    "gap_guard": true,
+    "dark_ratio": 0.65,
+    "gap_dilation": 1
+  },
+  {
+    "candidate": "E10",
+    "mode": "guard_d",
+    "gap_guard": true,
+    "dark_ratio": 0.65,
+    "gap_dilation": 5
+  },
+  {
+    "candidate": "E11",
+    "mode": "guard_d",
+    "gap_guard": true,
+    "dark_ratio": 0.8,
+    "gap_dilation": 1
+  },
+  {
+    "candidate": "E12",
+    "mode": "guard_d",
+    "gap_guard": true,
+    "dark_ratio": 0.8,
+    "gap_dilation": 5
+  },
+  {
+    "candidate": "E13",
+    "mode": "confidence",
+    "confidence": 0.27,
+    "seam_shape": true,
+    "gap_guard": false,
+    "expanded_roi": false
+  },
+  {
+    "candidate": "E14",
+    "mode": "confidence",
+    "confidence": 0.27,
+    "seam_shape": true,
+    "gap_guard": true,
+    "expanded_roi": false
+  },
+  {
+    "candidate": "E15",
+    "mode": "confidence",
+    "confidence": 0.27,
+    "seam_shape": true,
+    "gap_guard": true,
+    "expanded_roi": true
+  },
+  {
+    "candidate": "E16",
+    "mode": "confidence",
+    "confidence": 0.33,
+    "seam_shape": true,
+    "gap_guard": false,
+    "expanded_roi": false
+  },
+  {
+    "candidate": "E17",
+    "mode": "confidence",
+    "confidence": 0.33,
+    "seam_shape": true,
+    "gap_guard": true,
+    "expanded_roi": false
+  },
+  {
+    "candidate": "E18",
+    "mode": "confidence",
+    "confidence": 0.33,
+    "seam_shape": true,
+    "gap_guard": true,
+    "expanded_roi": true
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "protocol": "grouped_development_validation",
+  "wall_s": 276.93309010000667,
+  "images": 276,
+  "operator": "AI-assisted execution for team review",
+  "count_error": "not reported: MSPS supplies semantic masks, not validated instance counts"
+}

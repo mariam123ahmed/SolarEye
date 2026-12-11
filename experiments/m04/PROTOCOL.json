@@ -1,0 +1,16 @@
+{
+  "study": "SolarEye M4 bounded classical DIP study",
+  "date_cairo": "2026-12-10",
+  "canonical_archive_sha256": "c7f1854866b9c831eba3c1a2ec6dafe352798f06d71e1bdab8d6054c8e62baf0",
+  "canonical_files": 973,
+  "preservation": "Read-only canonical directory; all new work outside it. No GitHub writes, member packages, report edits or previous sweeps.",
+  "budget": {"new_candidates": 18, "screen_images": 96, "confirmation_finalists": 2, "confirmation_images": 633, "evaluation_candidates": 1},
+  "selection": "Seed 20261210; one image per randomly sampled MSPS tuning group for screening. Rank macro foreground IoU; top two unique candidates confirmed on all 633 original tuning images. Select best confirmation only if at least 0.01 absolute above frozen D on identical tuning images; otherwise retain D. No adaptation after evaluation.",
+  "families": ["opening by reconstruction with contrast seeded thin components", "image-only expanded ROI", "component geometry and confidence suppression"],
+  "evaluation": "Use saved C/D per-image scores on same 276 MSPS development-validation images, evaluate only new frozen candidate there. Evaluate frozen C/D and selected candidate on all available official PVEL-S test pairs after duplicate/augmentation screening. No PVEL-S test tuning; do not blend scores across datasets.",
+  "external_selection": "PVEL-S from original authors' Kaggle v1, subject to actual pair verification. BenchmarkELimages comparative audit; no automatic assumption of MIT license from downstream copies.",
+  "metrics": "Primary arithmetic mean of per-image foreground IoU over full unresized images. Secondary Dice, precision, recall, pooled IoU, empty-mask counts, paired bootstrap intervals, latency. Exact binary masks only; no bounding boxes as masks, ground-truth ROI, post-hoc sample selection or tolerant IoU.",
+  "integrity": "SHA256 source bytes, decoded-image hashes, pHash plus normalized-thumbnail RMSE near-duplicate screening, rotation/flip invariant screening within external splits and across datasets. Related groups excluded from external evaluation if cross-split; unresolved parent-module IDs limit independence.",
+  "runtime": "Single CPU process, OpenCV threads=1. End-to-end array inference excludes image loading; feature-cached screening latency is not production latency. Reuse old complete experiments; new small runtime calibration allowed.",
+  "success": "40-50 percent is an aspiration, not a selection condition. Report null/negative outcomes and all 18 candidate results. Licensing uncertainty prevents unconditional redistribution/adoption. No raw unlicensed external images in deliverables."
+}

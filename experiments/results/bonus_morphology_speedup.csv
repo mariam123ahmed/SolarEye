@@ -1,0 +1,2 @@
+ksize,image_shape,naive_sliding_window_ms,integral_image_ohw_ms,speedup_x,exact_bit_parity
+13,590x640,208.227,43.322,4.81,True
