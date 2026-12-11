@@ -1,0 +1,15 @@
+{
+  "images": 1507,
+  "dev": 1004,
+  "legacy_test": 503,
+  "exact_duplicate_files": 0,
+  "decoded_duplicates": 0,
+  "related_groups_across_original_splits": 73,
+  "excluded_dev_images_due_to_related_test_groups": 95,
+  "near_duplicate_screening_pairs": 24,
+  "tuning": 633,
+  "validation": 276,
+  "grouping_rule": "same capture stem before final crop index, exact decoded duplicate, or pHash<=4 and normalized thumbnail RMSE<=0.12",
+  "limitation": "Filename groups are proxies. Original panel IDs are unavailable. All new validation remains development evidence, not untouched testing.",
+  "seed": 20261204
+}

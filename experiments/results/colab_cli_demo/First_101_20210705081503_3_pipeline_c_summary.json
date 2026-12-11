@@ -1,0 +1,43 @@
+{
+  "input": "C:\\Users\\COMPUMARTS\\.gemini\\antigravity\\scratch\\SolarEye\\data\\raw\\msps\\MSPS\\train\\images\\First_101_20210705081503_3.png",
+  "pipeline": "pipeline_c",
+  "runtime_s": 0.23501059995032847,
+  "stage_timings_s": {
+    "restoration": 0.013712699990719557,
+    "frequency": 0.04518050001934171,
+    "enhancement": 0.054873099899850786,
+    "segmentation_and_roi": 0.06263369997031987,
+    "morphology": 0.05597500002477318,
+    "quantification": 0.0026224000612273812
+  },
+  "triage_label": "EXP_GRADE_B_MODERATE_DEFECT",
+  "stats": {
+    "defect_count": 1,
+    "total_area_px": 296,
+    "denominator_px": 326887,
+    "area_pct": 0.0905511690584208,
+    "components": [
+      {
+        "id": 1,
+        "area_px": 296,
+        "bbox_xywh": [
+          381,
+          17,
+          50,
+          14
+        ],
+        "centroid_xy": [
+          406.08,
+          22.77
+        ],
+        "aspect_ratio": 3.571,
+        "extent": 0.423
+      }
+    ]
+  },
+  "metadata": {
+    "pipeline": "pipeline_c",
+    "triage_label": "EXP_GRADE_B_MODERATE_DEFECT"
+  },
+  "mask_path": "C:/Users/COMPUMARTS/.gemini/antigravity/scratch/SolarEye/experiments/results/colab_cli_demo/First_101_20210705081503_3_pipeline_c_mask.png"
+}

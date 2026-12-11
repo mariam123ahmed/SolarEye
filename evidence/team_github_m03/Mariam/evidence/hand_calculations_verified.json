@@ -1,0 +1,400 @@
+[
+  {
+    "owner_for_review": "Mariam",
+    "operation": "MSE",
+    "hand_derivation": "Two squared errors of 4: (16+16)/16=2",
+    "expected": 2,
+    "actual": 2.0,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Mariam",
+    "operation": "PSNR",
+    "hand_derivation": "10 log10(255^2/2)",
+    "expected": 45.12050365203929,
+    "actual": 45.12050365203929,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Mariam / Fatma historical shared",
+    "operation": "IoU and Dice",
+    "hand_derivation": "TP=3, FP=1, FN=1, IoU=3/5, Dice=6/8",
+    "expected": [
+      0.6,
+      0.75
+    ],
+    "actual": [
+      0.6,
+      0.75
+    ],
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Mariam",
+    "operation": "Ideal transfer",
+    "hand_derivation": "D<=1.5 on a centered 5x5 grid contains 9 points",
+    "expected": 9,
+    "actual": 9.0,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Mariam",
+    "operation": "Butterworth transfer",
+    "hand_derivation": "At D=D0=1 and order 2, 1/(1+1^4)=1/2",
+    "expected": 0.5,
+    "actual": 0.5,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Mariam",
+    "operation": "Gaussian transfer",
+    "hand_derivation": "At D=D0=1, exp(-1/2)",
+    "expected": 0.6065306597126334,
+    "actual": 0.6065306597126334,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Fatima",
+    "operation": "Convolution and border",
+    "hand_derivation": "Center sum=450/9=50. Reflect corner sum=330/9.",
+    "expected": [
+      50.0,
+      36.666666666666664
+    ],
+    "actual": [
+      50.0,
+      36.666666666666664
+    ],
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": "cv2.filter2D with flipped kernel"
+  },
+  {
+    "owner_for_review": "Fatima",
+    "operation": "Histogram equalization",
+    "hand_derivation": "N=5, CDFmin=2. Mapping 0,1,2,3 to 0,85,170,255",
+    "expected": [
+      [
+        0,
+        0,
+        85,
+        170,
+        255
+      ]
+    ],
+    "actual": [
+      [
+        0,
+        0,
+        85,
+        170,
+        255
+      ]
+    ],
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": "cv2.equalizeHist"
+  },
+  {
+    "owner_for_review": "Fatima",
+    "operation": "Negative",
+    "hand_derivation": "255-128=127",
+    "expected": 127,
+    "actual": 127,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Fatima",
+    "operation": "Log",
+    "hand_derivation": "255 log(16)/log(256)=127.5, rounded to 128",
+    "expected": 128,
+    "actual": 128,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Fatima",
+    "operation": "Gamma",
+    "hand_derivation": "255*(64/255)^2=16.0627, rounded to 16",
+    "expected": 16,
+    "actual": 16,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Fatima",
+    "operation": "Contrast stretching",
+    "hand_derivation": "255*(x-0)/(200-0), rounded",
+    "expected": [
+      [
+        0,
+        128,
+        255
+      ]
+    ],
+    "actual": [
+      [
+        0,
+        128,
+        255
+      ]
+    ],
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Fatma",
+    "operation": "Median",
+    "hand_derivation": "Sorted 3x3 window has eight 100 values, median=100",
+    "expected": 100,
+    "actual": 100,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": "scipy.ndimage.median_filter(mode=mirror)"
+  },
+  {
+    "owner_for_review": "Fatma",
+    "operation": "Alpha-trimmed mean",
+    "hand_derivation": "Drop lowest 0 and highest 255; seven retained 100s",
+    "expected": 100,
+    "actual": 100,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Fatma",
+    "operation": "Max/min/midpoint",
+    "hand_derivation": "max=255, min=0, midpoint=round(127.5)=128",
+    "expected": [
+      255,
+      0,
+      128
+    ],
+    "actual": [
+      255,
+      0,
+      128
+    ],
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Fatma",
+    "operation": "DFT",
+    "hand_derivation": "Signed 2x2 sums give [[10,-2],[-4,0]]",
+    "expected": [
+      [
+        10,
+        -2
+      ],
+      [
+        -4,
+        0
+      ]
+    ],
+    "actual": [
+      [
+        10.0,
+        -2.0
+      ],
+      [
+        -4.0,
+        -5.99903913064743e-32
+      ]
+    ],
+    "maximum_absolute_error": 5.99903913064743e-32,
+    "tolerance": 1e-09,
+    "library_reference": "numpy.fft.fft2"
+  },
+  {
+    "owner_for_review": "Fatma",
+    "operation": "IDFT",
+    "hand_derivation": "Inverse signed sums divided by M*N=4",
+    "expected": [
+      [
+        1.0,
+        2.0
+      ],
+      [
+        3.0,
+        4.0
+      ]
+    ],
+    "actual": [
+      [
+        1.0,
+        2.0
+      ],
+      [
+        3.0,
+        4.0
+      ]
+    ],
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": "numpy.fft.ifft2"
+  },
+  {
+    "owner_for_review": "Habiba",
+    "operation": "Otsu",
+    "hand_derivation": "Any t in [50,199] maximizes between-class variance, same binary mask",
+    "expected": [
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "actual": [
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": "cv2.threshold(THRESH_OTSU)"
+  },
+  {
+    "owner_for_review": "Habiba",
+    "operation": "Sobel",
+    "hand_derivation": "Gx=(20+40+20)-(10+20+10)=40; Gy=0",
+    "expected": [
+      40,
+      0
+    ],
+    "actual": [
+      40.0,
+      0.0
+    ],
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": "cv2.Sobel, BORDER_REFLECT_101"
+  },
+  {
+    "owner_for_review": "Habiba",
+    "operation": "Sauvola",
+    "hand_derivation": "mu=860/9, sigma=sqrt(83600/9-mu^2), T=78.32133281426059",
+    "expected": 1,
+    "actual": 1,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Habiba",
+    "operation": "Erosion",
+    "hand_derivation": "3x3 solid block eroded by a 3x3 square leaves one center pixel",
+    "expected": 1,
+    "actual": 1,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": "cv2.erode, outside neutral 1"
+  },
+  {
+    "owner_for_review": "Habiba",
+    "operation": "Dilation",
+    "hand_derivation": "3x3 solid block dilated by a 3x3 square fills 5x5 field",
+    "expected": 25,
+    "actual": 25,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": "cv2.dilate, outside 0"
+  },
+  {
+    "owner_for_review": "Habiba",
+    "operation": "Hole filling",
+    "hand_derivation": "One enclosed background pixel fills: 24+1=25",
+    "expected": 25,
+    "actual": 25,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": "scipy.ndimage.binary_fill_holes"
+  },
+  {
+    "owner_for_review": "Habiba (integration Mariam)",
+    "operation": "Geodesic reconstruction",
+    "hand_derivation": "Eight-connectivity grows marker counts 1 to 2 to 3; isolated (0,6) stays zero",
+    "expected": 3,
+    "actual": 3,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": "scipy.ndimage.binary_propagation"
+  },
+  {
+    "owner_for_review": "Fatma / Mariam historical shared",
+    "operation": "RLE",
+    "hand_derivation": "Row-major runs are 3 zeros,2 ones,3 zeros",
+    "expected": [
+      3,
+      2,
+      3
+    ],
+    "actual": [
+      3,
+      2,
+      3
+    ],
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  },
+  {
+    "owner_for_review": "Fatma / Mariam historical shared",
+    "operation": "RLE inverse",
+    "hand_derivation": "Repeat alternating values with run lengths",
+    "expected": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "actual": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-09,
+    "library_reference": null
+  }
+]

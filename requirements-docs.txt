@@ -1,0 +1,8 @@
+# Report/slides generators (independent local environment)
+-r requirements.txt
+reportlab==4.4.9
+# Slides use the JavaScript @oai/artifact-tool runtime; see report/BUILD.md.
+PyMuPDF==1.26.7
+openpyxl==3.1.5
+
+python-pptx==1.0.2

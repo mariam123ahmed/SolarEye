@@ -1,0 +1,15 @@
+{
+  "commit": "43b3750f6c576c7d19353fd6e3d8370ba98b085a",
+  "branch": "feature/m04-final-integration",
+  "pr": "https://github.com/mariam123ahmed/SolarEye/pull/15",
+  "run_id": 47445066987,
+  "job_id": 145432314949,
+  "run_url": "https://github.com/mariam123ahmed/SolarEye/actions/runs/47445066987",
+  "status": "completed",
+  "conclusion": "success",
+  "environment": "GitHub ubuntu-latest / Python 3.13",
+  "tests": 176,
+  "scope": "Code candidate at the named commit, not a later untested release",
+  "student_review_performed": false,
+  "log": "evidence/final/github_ci_176_job.log"
+}

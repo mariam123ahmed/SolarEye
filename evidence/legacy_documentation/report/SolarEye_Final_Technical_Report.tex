@@ -1,0 +1,44 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\title{SolarEye: Explainable Photovoltaic Defect Detection and Quantification Using Classical Digital Image Processing}
+
+\author{
+\IEEEauthorblockN{Mariam, Fatma, Fatima, and Habiba}
+\IEEEauthorblockA{Department of Computer Science and Engineering, Alamein International University\\
+CSE281 Digital Image Processing --- Repository: https://github.com/mariam123ahmed/SolarEye}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{SolarEye}, a 100\% classical, deterministic Digital Image Processing (DIP) framework for photovoltaic (PV) electroluminescence (EL) defect segmentation and severity quantification without machine learning or deep neural networks. Evaluated rigorously on the public MSPS dataset (1,507 paired $590\times 640$ EL images), untuned fixed thresholding (Baseline 0) and global Otsu plus opening (Baseline 1) achieve only 0.0011 and 0.0017 mean IoU on 503 held-out test images due to dark two-cell borders, central inter-cell gaps, and periodic horizontal busbars. By combining vectorized $O(K)$ median restoration (45.52 dB PSNR under 5\% impulse noise), vertical-axis Fourier busbar notching, quotient illumination flattening with CLAHE, active-cell ROI masking, integral-image Sauvola local thresholding, geometric busbar suppression, and $O(HW)$ morphological pruning (4.81$\times$ speedup), Pipeline C improves held-out test IoU to \textbf{0.2384} (max 0.9315, Dice 0.3216, pixel accuracy 0.9972) while running all five pipelines in 454.59 s ($<$ 10 min) on CPU.
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+Subsurface micro-cracks and broken grid fingers in monocrystalline silicon solar cells degrade panel output yet remain invisible to conventional RGB inspection. Electroluminescence (EL) imaging reveals these defects as localized dark anomalies under forward bias. SolarEye investigates how accurately a mathematically transparent, machine-learning-free classical DIP pipeline can isolate and quantify PV defects on MSPS while obeying strict reproducibility, zero-ML CI rules, and a $<$ 10-minute Google Colab CPU execution budget. Four team members (Mariam, Fatma, Fatima, Habiba) partitioned all 5--6 specification roles cleanly pending formal instructor consolidation approval.
+
+\section{Dataset Validation and Split Hygiene}
+Downloading \texttt{MSPS.zip} (360,415,905 bytes, MD5 \texttt{25d8fdaa8c9f2f7cf114d9c1f44c0bce}, CC BY 4.0) from Zenodo (\texttt{10.5281/zenodo.21549573}) and running \texttt{data/validate\_dataset.py} verified 1,507 matched $(590,640,3)$ PNG pairs (`1,004` official `train` $\rightarrow$ \texttt{dev\_manifest.csv}; `503` official `test` $\rightarrow$ \texttt{test\_manifest.csv}) with zero corrupt files, identical $R=G=B$ channels, strictly $\{0,1\}$ labels, zero SHA-256 duplicates, and $98.27\%$ ($1{,}481/1{,}507$) dark-defect polarity (`dark\_defects=True`). All tuning and ablations ran solely on Dev before freezing \texttt{configs/frozen\_manifest.json}.
+
+\section{Exploratory Analysis and Frequency Findings}
+Dev EDA ($N=1{,}004$) revealed: (1) black borders and a vertical inter-cell gap occupy $\sim$6--7\% of pixels near intensity zero; (2) centered 2D log-FFT spectra concentrate horizontal busbar energy along the vertical $v=W/2$ axis; (3) spatial downsampling ($1\times \rightarrow 1/8\times$, PSNR $44.89 \rightarrow 30.08$ dB) erases thin cracks; and (4) coarse quantization ($256 \rightarrow 4$ gray levels, $22.70$ dB) destroys subtle gradient boundaries (\emph{fidelity vs. detectability}), dictating native $(590,640)$ 8-bit processing.
+
+\section{Classical Pipelines A, B, and C}
+Baseline 0 (`raw < 127`) and Baseline 1 (`otsu\_numpy` + $3\times 3$ opening) run untuned on raw images. Pipeline A tests illumination flattening + CLAHE before Otsu. Pipeline B combines $3\times 3$ median restoration + vertical-axis busbar notch filtering + adaptive Gaussian thresholding. Pipeline C integrates active-cell ROI isolation (`border\_margin=13`, top-2 silicon components), integral Sauvola thresholding ($w=25, k=0.2$), geometric busbar removal (`aspect $\ge 8.0$`), and $3\times 3$ `open\_close` + `min\_area\_px=40` morphological filtering followed by connected-component MSPS triage grading (`Grade A <= 0.01\%`, `B <= 0.10\%`, `C > 0.10\%`).
+
+\section{Held-Out Test Results, Robustness, and Failure Analysis}
+Across all 503 unseen Test images, IoU progressed from 0.0011 (Baseline 0), 0.0017 (Baseline 1), 0.0027 (Pipeline A), and 0.0052 (Pipeline B) to \textbf{0.2384} (Pipeline C, Dice 0.3216, precision 0.3317, recall 0.5384, accuracy 0.9972) with similar Dev and Test mean IoU (Dev IoU 0.2373). Under $3\times 3$ noise sweeps, $3\times 3$ median filtering kept mean IoU comparatively stable up to 5\% salt-and-pepper noise (IoU $0.2416 \pm 0.0002$, PSNR 45.33 dB). Failure taxonomy over the 20 worst Test cases identified residual busbar/noise false positives (40\%) and crack fragmentation (30\%) as dominant error sources, plus 2/20 bright-polarity outliers. Bonus lossless Huffman-RLE achieved $5{,}244.73\times$ (GT) and $2{,}756.72\times$ (Pred) mask compression, and $O(HW)$ integral morphology yielded a $4.81\times$ runtime speedup.
+
+\begin{thebibliography}{4}
+\bibitem{msps} S. Zhao et al., \emph{MSPS Dataset}, Zenodo doi:10.5281/zenodo.21549573, CC BY 4.0.
+\bibitem{gw} R. C. Gonzalez and R. E. Woods, \emph{Digital Image Processing}, 4th ed., Pearson, 2018.
+\bibitem{sauvola} J. Sauvola and M. Pietik\"ainen, ``Adaptive document image binarization,'' \emph{Pattern Recognition}, 2000.
+\bibitem{otsu} N. Otsu, ``A threshold selection method from gray-level histograms,'' \emph{IEEE Trans. SMC}, 1979.
+\end{thebibliography}
+\section*{Verification and AI assistance} The supplied executed Colab notebook reproduced B0, B1 and C on 503 test images; C wall time was 133.94 s and combined wall time was 184.77 s. A/B timings are from the prior local run. AI assisted code, algorithms, tests, experiments and documents; actual student contributions and instructor approval remain pending.
+\end{document}

@@ -1,0 +1,641 @@
+{
+  "frozen_reference": {
+    "run_id": "EXP-M4-PC",
+    "milestone": "M4",
+    "pipeline": "pipeline_c",
+    "random_seed": 42,
+    "dark_defects": true,
+    "mask_values": [
+      0,
+      1
+    ],
+    "border_mode": "reflect",
+    "dataset": {
+      "manifest": "data/splits/dev_manifest.csv",
+      "grayscale": true,
+      "target_size": null
+    },
+    "noise": {
+      "type": "clean",
+      "params": {}
+    },
+    "restoration": {
+      "method": "median",
+      "ksize": 3
+    },
+    "frequency": {
+      "enabled": true,
+      "method": "busbar_notch",
+      "dc_radius": 8.0,
+      "half_width": 2.5
+    },
+    "enhancement": {
+      "method": "flatten_clahe",
+      "illum_sigma": 35.0,
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "roi": {
+      "enabled": true,
+      "border_margin": 13,
+      "keep_top_k": 2
+    },
+    "segmentation": {
+      "method": "sauvola",
+      "window_size": 25,
+      "k": 0.2,
+      "r_dyn": 128.0,
+      "suppress_busbars": true,
+      "busbar_min_aspect": 8.0,
+      "busbar_max_height": 6,
+      "busbar_min_length": 40
+    },
+    "morphology": {
+      "enabled": true,
+      "shape": "rect",
+      "order": "open_close",
+      "open_ksize": 3,
+      "close_ksize": 3,
+      "fill_holes": true,
+      "min_area_px": 40,
+      "bridge_ksize": 0
+    },
+    "quantification": {
+      "connectivity": 8,
+      "area_grade_a_max_pct": 0.01,
+      "area_grade_b_max_pct": 0.1,
+      "count_warning": 3
+    }
+  },
+  "no_restoration": {
+    "run_id": "EXP-M4-PC",
+    "milestone": "M4",
+    "pipeline": "pipeline_c",
+    "random_seed": 42,
+    "dark_defects": true,
+    "mask_values": [
+      0,
+      1
+    ],
+    "border_mode": "reflect",
+    "dataset": {
+      "manifest": "data/splits/dev_manifest.csv",
+      "grayscale": true,
+      "target_size": null
+    },
+    "noise": {
+      "type": "clean",
+      "params": {}
+    },
+    "restoration": {
+      "method": "none",
+      "ksize": 3
+    },
+    "frequency": {
+      "enabled": true,
+      "method": "busbar_notch",
+      "dc_radius": 8.0,
+      "half_width": 2.5
+    },
+    "enhancement": {
+      "method": "flatten_clahe",
+      "illum_sigma": 35.0,
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "roi": {
+      "enabled": true,
+      "border_margin": 13,
+      "keep_top_k": 2
+    },
+    "segmentation": {
+      "method": "sauvola",
+      "window_size": 25,
+      "k": 0.2,
+      "r_dyn": 128.0,
+      "suppress_busbars": true,
+      "busbar_min_aspect": 8.0,
+      "busbar_max_height": 6,
+      "busbar_min_length": 40
+    },
+    "morphology": {
+      "enabled": true,
+      "shape": "rect",
+      "order": "open_close",
+      "open_ksize": 3,
+      "close_ksize": 3,
+      "fill_holes": true,
+      "min_area_px": 40,
+      "bridge_ksize": 0
+    },
+    "quantification": {
+      "connectivity": 8,
+      "area_grade_a_max_pct": 0.01,
+      "area_grade_b_max_pct": 0.1,
+      "count_warning": 3
+    }
+  },
+  "no_notch": {
+    "run_id": "EXP-M4-PC",
+    "milestone": "M4",
+    "pipeline": "pipeline_c",
+    "random_seed": 42,
+    "dark_defects": true,
+    "mask_values": [
+      0,
+      1
+    ],
+    "border_mode": "reflect",
+    "dataset": {
+      "manifest": "data/splits/dev_manifest.csv",
+      "grayscale": true,
+      "target_size": null
+    },
+    "noise": {
+      "type": "clean",
+      "params": {}
+    },
+    "restoration": {
+      "method": "median",
+      "ksize": 3
+    },
+    "frequency": {
+      "enabled": false,
+      "method": "busbar_notch",
+      "dc_radius": 8.0,
+      "half_width": 2.5
+    },
+    "enhancement": {
+      "method": "flatten_clahe",
+      "illum_sigma": 35.0,
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "roi": {
+      "enabled": true,
+      "border_margin": 13,
+      "keep_top_k": 2
+    },
+    "segmentation": {
+      "method": "sauvola",
+      "window_size": 25,
+      "k": 0.2,
+      "r_dyn": 128.0,
+      "suppress_busbars": true,
+      "busbar_min_aspect": 8.0,
+      "busbar_max_height": 6,
+      "busbar_min_length": 40
+    },
+    "morphology": {
+      "enabled": true,
+      "shape": "rect",
+      "order": "open_close",
+      "open_ksize": 3,
+      "close_ksize": 3,
+      "fill_holes": true,
+      "min_area_px": 40,
+      "bridge_ksize": 0
+    },
+    "quantification": {
+      "connectivity": 8,
+      "area_grade_a_max_pct": 0.01,
+      "area_grade_b_max_pct": 0.1,
+      "count_warning": 3
+    }
+  },
+  "no_enhancement": {
+    "run_id": "EXP-M4-PC",
+    "milestone": "M4",
+    "pipeline": "pipeline_c",
+    "random_seed": 42,
+    "dark_defects": true,
+    "mask_values": [
+      0,
+      1
+    ],
+    "border_mode": "reflect",
+    "dataset": {
+      "manifest": "data/splits/dev_manifest.csv",
+      "grayscale": true,
+      "target_size": null
+    },
+    "noise": {
+      "type": "clean",
+      "params": {}
+    },
+    "restoration": {
+      "method": "median",
+      "ksize": 3
+    },
+    "frequency": {
+      "enabled": true,
+      "method": "busbar_notch",
+      "dc_radius": 8.0,
+      "half_width": 2.5
+    },
+    "enhancement": {
+      "method": "none",
+      "illum_sigma": 35.0,
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "roi": {
+      "enabled": true,
+      "border_margin": 13,
+      "keep_top_k": 2
+    },
+    "segmentation": {
+      "method": "sauvola",
+      "window_size": 25,
+      "k": 0.2,
+      "r_dyn": 128.0,
+      "suppress_busbars": true,
+      "busbar_min_aspect": 8.0,
+      "busbar_max_height": 6,
+      "busbar_min_length": 40
+    },
+    "morphology": {
+      "enabled": true,
+      "shape": "rect",
+      "order": "open_close",
+      "open_ksize": 3,
+      "close_ksize": 3,
+      "fill_holes": true,
+      "min_area_px": 40,
+      "bridge_ksize": 0
+    },
+    "quantification": {
+      "connectivity": 8,
+      "area_grade_a_max_pct": 0.01,
+      "area_grade_b_max_pct": 0.1,
+      "count_warning": 3
+    }
+  },
+  "no_roi": {
+    "run_id": "EXP-M4-PC",
+    "milestone": "M4",
+    "pipeline": "pipeline_c",
+    "random_seed": 42,
+    "dark_defects": true,
+    "mask_values": [
+      0,
+      1
+    ],
+    "border_mode": "reflect",
+    "dataset": {
+      "manifest": "data/splits/dev_manifest.csv",
+      "grayscale": true,
+      "target_size": null
+    },
+    "noise": {
+      "type": "clean",
+      "params": {}
+    },
+    "restoration": {
+      "method": "median",
+      "ksize": 3
+    },
+    "frequency": {
+      "enabled": true,
+      "method": "busbar_notch",
+      "dc_radius": 8.0,
+      "half_width": 2.5
+    },
+    "enhancement": {
+      "method": "flatten_clahe",
+      "illum_sigma": 35.0,
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "roi": {
+      "enabled": false,
+      "border_margin": 13,
+      "keep_top_k": 2
+    },
+    "segmentation": {
+      "method": "sauvola",
+      "window_size": 25,
+      "k": 0.2,
+      "r_dyn": 128.0,
+      "suppress_busbars": true,
+      "busbar_min_aspect": 8.0,
+      "busbar_max_height": 6,
+      "busbar_min_length": 40
+    },
+    "morphology": {
+      "enabled": true,
+      "shape": "rect",
+      "order": "open_close",
+      "open_ksize": 3,
+      "close_ksize": 3,
+      "fill_holes": true,
+      "min_area_px": 40,
+      "bridge_ksize": 0
+    },
+    "quantification": {
+      "connectivity": 8,
+      "area_grade_a_max_pct": 0.01,
+      "area_grade_b_max_pct": 0.1,
+      "count_warning": 3
+    }
+  },
+  "no_busbar_suppression": {
+    "run_id": "EXP-M4-PC",
+    "milestone": "M4",
+    "pipeline": "pipeline_c",
+    "random_seed": 42,
+    "dark_defects": true,
+    "mask_values": [
+      0,
+      1
+    ],
+    "border_mode": "reflect",
+    "dataset": {
+      "manifest": "data/splits/dev_manifest.csv",
+      "grayscale": true,
+      "target_size": null
+    },
+    "noise": {
+      "type": "clean",
+      "params": {}
+    },
+    "restoration": {
+      "method": "median",
+      "ksize": 3
+    },
+    "frequency": {
+      "enabled": true,
+      "method": "busbar_notch",
+      "dc_radius": 8.0,
+      "half_width": 2.5
+    },
+    "enhancement": {
+      "method": "flatten_clahe",
+      "illum_sigma": 35.0,
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "roi": {
+      "enabled": true,
+      "border_margin": 13,
+      "keep_top_k": 2
+    },
+    "segmentation": {
+      "method": "sauvola",
+      "window_size": 25,
+      "k": 0.2,
+      "r_dyn": 128.0,
+      "suppress_busbars": false,
+      "busbar_min_aspect": 8.0,
+      "busbar_max_height": 6,
+      "busbar_min_length": 40
+    },
+    "morphology": {
+      "enabled": true,
+      "shape": "rect",
+      "order": "open_close",
+      "open_ksize": 3,
+      "close_ksize": 3,
+      "fill_holes": true,
+      "min_area_px": 40,
+      "bridge_ksize": 0
+    },
+    "quantification": {
+      "connectivity": 8,
+      "area_grade_a_max_pct": 0.01,
+      "area_grade_b_max_pct": 0.1,
+      "count_warning": 3
+    }
+  },
+  "no_morphology": {
+    "run_id": "EXP-M4-PC",
+    "milestone": "M4",
+    "pipeline": "pipeline_c",
+    "random_seed": 42,
+    "dark_defects": true,
+    "mask_values": [
+      0,
+      1
+    ],
+    "border_mode": "reflect",
+    "dataset": {
+      "manifest": "data/splits/dev_manifest.csv",
+      "grayscale": true,
+      "target_size": null
+    },
+    "noise": {
+      "type": "clean",
+      "params": {}
+    },
+    "restoration": {
+      "method": "median",
+      "ksize": 3
+    },
+    "frequency": {
+      "enabled": true,
+      "method": "busbar_notch",
+      "dc_radius": 8.0,
+      "half_width": 2.5
+    },
+    "enhancement": {
+      "method": "flatten_clahe",
+      "illum_sigma": 35.0,
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "roi": {
+      "enabled": true,
+      "border_margin": 13,
+      "keep_top_k": 2
+    },
+    "segmentation": {
+      "method": "sauvola",
+      "window_size": 25,
+      "k": 0.2,
+      "r_dyn": 128.0,
+      "suppress_busbars": true,
+      "busbar_min_aspect": 8.0,
+      "busbar_max_height": 6,
+      "busbar_min_length": 40
+    },
+    "morphology": {
+      "enabled": false,
+      "shape": "rect",
+      "order": "open_close",
+      "open_ksize": 3,
+      "close_ksize": 3,
+      "fill_holes": true,
+      "min_area_px": 40,
+      "bridge_ksize": 0
+    },
+    "quantification": {
+      "connectivity": 8,
+      "area_grade_a_max_pct": 0.01,
+      "area_grade_b_max_pct": 0.1,
+      "count_warning": 3
+    }
+  },
+  "no_hole_filling": {
+    "run_id": "EXP-M4-PC",
+    "milestone": "M4",
+    "pipeline": "pipeline_c",
+    "random_seed": 42,
+    "dark_defects": true,
+    "mask_values": [
+      0,
+      1
+    ],
+    "border_mode": "reflect",
+    "dataset": {
+      "manifest": "data/splits/dev_manifest.csv",
+      "grayscale": true,
+      "target_size": null
+    },
+    "noise": {
+      "type": "clean",
+      "params": {}
+    },
+    "restoration": {
+      "method": "median",
+      "ksize": 3
+    },
+    "frequency": {
+      "enabled": true,
+      "method": "busbar_notch",
+      "dc_radius": 8.0,
+      "half_width": 2.5
+    },
+    "enhancement": {
+      "method": "flatten_clahe",
+      "illum_sigma": 35.0,
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "roi": {
+      "enabled": true,
+      "border_margin": 13,
+      "keep_top_k": 2
+    },
+    "segmentation": {
+      "method": "sauvola",
+      "window_size": 25,
+      "k": 0.2,
+      "r_dyn": 128.0,
+      "suppress_busbars": true,
+      "busbar_min_aspect": 8.0,
+      "busbar_max_height": 6,
+      "busbar_min_length": 40
+    },
+    "morphology": {
+      "enabled": true,
+      "shape": "rect",
+      "order": "open_close",
+      "open_ksize": 3,
+      "close_ksize": 3,
+      "fill_holes": false,
+      "min_area_px": 40,
+      "bridge_ksize": 0
+    },
+    "quantification": {
+      "connectivity": 8,
+      "area_grade_a_max_pct": 0.01,
+      "area_grade_b_max_pct": 0.1,
+      "count_warning": 3
+    }
+  },
+  "reverse_morph_order": {
+    "run_id": "EXP-M4-PC",
+    "milestone": "M4",
+    "pipeline": "pipeline_c",
+    "random_seed": 42,
+    "dark_defects": true,
+    "mask_values": [
+      0,
+      1
+    ],
+    "border_mode": "reflect",
+    "dataset": {
+      "manifest": "data/splits/dev_manifest.csv",
+      "grayscale": true,
+      "target_size": null
+    },
+    "noise": {
+      "type": "clean",
+      "params": {}
+    },
+    "restoration": {
+      "method": "median",
+      "ksize": 3
+    },
+    "frequency": {
+      "enabled": true,
+      "method": "busbar_notch",
+      "dc_radius": 8.0,
+      "half_width": 2.5
+    },
+    "enhancement": {
+      "method": "flatten_clahe",
+      "illum_sigma": 35.0,
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "roi": {
+      "enabled": true,
+      "border_margin": 13,
+      "keep_top_k": 2
+    },
+    "segmentation": {
+      "method": "sauvola",
+      "window_size": 25,
+      "k": 0.2,
+      "r_dyn": 128.0,
+      "suppress_busbars": true,
+      "busbar_min_aspect": 8.0,
+      "busbar_max_height": 6,
+      "busbar_min_length": 40
+    },
+    "morphology": {
+      "enabled": true,
+      "shape": "rect",
+      "order": "close_open",
+      "open_ksize": 3,
+      "close_ksize": 3,
+      "fill_holes": true,
+      "min_area_px": 40,
+      "bridge_ksize": 0
+    },
+    "quantification": {
+      "connectivity": 8,
+      "area_grade_a_max_pct": 0.01,
+      "area_grade_b_max_pct": 0.1,
+      "count_warning": 3
+    }
+  }
+}

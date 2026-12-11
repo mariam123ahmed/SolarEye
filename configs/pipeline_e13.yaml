@@ -1,0 +1,44 @@
+{
+  "run_id": "M04-E13",
+  "milestone": "M4",
+  "pipeline": "pipeline_e13",
+  "random_seed": 42,
+  "dark_defects": true,
+  "mask_values": [
+    0,
+    1
+  ],
+  "border_mode": "reflect",
+  "v2": {
+    "backend": "opencv",
+    "border_kernel": 13,
+    "clip_limit": 2.0,
+    "close_size": 3,
+    "dc_radius": 8.0,
+    "engine": "refined_c",
+    "enhancement": "flatten_clahe",
+    "fill_holes": true,
+    "half_width": 2.5,
+    "high": 0.22,
+    "hysteresis": true,
+    "illum_sigma": 35.0,
+    "low_ratio": 1.0,
+    "margin": 5,
+    "max_area": 377600,
+    "min_area": 40,
+    "notch": true,
+    "open_size": 3,
+    "restoration": "none",
+    "roi_method": "convex",
+    "shape": "rect",
+    "window": 25
+  },
+  "candidate": {
+    "candidate": "E13",
+    "mode": "confidence",
+    "confidence": 0.27,
+    "seam_shape": true,
+    "gap_guard": false,
+    "expanded_roi": false
+  }
+}

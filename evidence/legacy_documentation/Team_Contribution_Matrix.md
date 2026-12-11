@@ -1,0 +1,24 @@
+# SolarEye — 4-Member Team Contribution & Accountability Matrix
+
+**Team Size:** 4 Members (*Consolidation from 5–6 student CSE281 spec pending written instructor approval*)  
+**GitHub Repository:** `https://github.com/mariam123ahmed/SolarEye`  
+**Accountability Model:** 90% Shared Team Grade + 10% Individual Oral Defense + up to 5% Bonus
+
+---
+
+## 1. Comprehensive Work Allocation Matrix
+
+| Member | Official Role | Owned Modules & Notebooks | Core Pure NumPy Implementations ($\ge 2$ Required) | Key Executed Experiments & Results | PR Peer-Review Duties | Report & Defense Roles |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Mariam** *(Member 1)* | **Team Leader, Metrics, Frequency Masks, Integration & UI** | `src/config.py`, `src/metrics.py`, `src/frequency_masks.py`, `src/pipeline.py`, `src/evaluate.py`, `src/run_pipeline.py`, `configs/*.yaml`, `app/streamlit_app.py`, `.github/workflows/ci.yml`, `notebooks/00_SolarEye_Final_Colab.ipynb` | 1. `compute_mse`, `compute_psnr`, `compute_iou`, `compute_dice`, precision/recall (`0.0` diff vs `skimage`)<br>2. `ideal_frequency_mask`, `butterworth_frequency_mask`, `gaussian_frequency_mask`, `vertical_axis_notch_mask` | Full Dev (`N=1,004`) & Frozen Held-Out Test (`N=503`) integration (`Pipeline C Test IoU=0.2384, Dice=0.3216`); total 5-pipeline Test CPU time `454.59s (< 10 min)`; `4.81x` speedup & Streamlit UI | Reviews PRs from Fatma, Fatima, Habiba *(Mariam's own PRs reviewed by Fatma or Habiba)* | Pitch Intro + Live Demo Lead; Abstract, Sec I, Sec VIII–X; Defends metrics edge cases, integration & Colab timing |
+| **Fatma** *(Member 2)* | **Data Engineering, Validation, Noise, Restoration & Frequency Filtering** | `data/download_dataset.py`, `data/validate_dataset.py`, `data/splits/`, `src/data.py`, `src/restoration.py`, `src/frequency.py`, `src/compression.py` | 1. Deterministic noise generators (`seed=42`)<br>2. `median_filter_numpy` (`np.partition` O(K)) & `alpha_trimmed_mean_filter_numpy`<br>3. `dft2_numpy` / `idft2_numpy` (`8.29e-14` vs `fft2`) & Huffman/RLE | Validated `1,507` MSPS pairs (`0` leakage); S&P restoration `45.52 dB` (Median `3x3`); $D_0=60$ Butterworth LPF `35.11 dB`; `3x3` robustness; Huffman `5,244.7x` (GT) | Primary peer reviewer for Mariam (`metrics.py`, `frequency_masks.py`) & Fatima (`enhancement.py`) | Dataset Audit, Noise Models, Restoration & Frequency Sec II & Sec V; Defends split hygiene, order-stats & ringing |
+| **Fatima** *(Member 3)* | **Image Analysis, Spatial Enhancement & Visualization** | `notebooks/01_image_analysis.ipynb`, `notebooks/02_results.ipynb`, `src/enhancement.py`, `tests/test_enhancement.py`, `experiments/figures/` | 1. `convolve2d_numpy` (`0.0` diff vs `cv2.BORDER_REFLECT_101`)<br>2. `histogram_equalization_numpy` (`1`-LSB IEEE rounding diff vs `cv2.equalizeHist`) | Dev EDA (`1,004` stats, FFT spectra, resolution & `256->4` quantization); Enhancement study (`N=40`, showing why global HE drops IoU to `0.0010` vs `flatten_clahe`); Publication figures | Peer reviewer for Habiba (`segmentation.py`, `morphology.py`) & Fatma (`restoration.py`) | Exploratory & Enhancement Sec III & Sec VI; Defends *fidelity vs. detectability*, `reflect` border parity & CDF LUTs |
+| **Habiba** *(Member 4)* | **Baselines, Segmentation, Morphology, Quantification & Failure Analysis** | `src/segmentation.py`, `src/morphology.py`, `tests/test_segmentation.py`, `tests/test_morphology.py`, `tests/test_baselines.py` | 1. `otsu_threshold_numpy` & `sobel_gradients_numpy` (`0.0` diff vs `cv2.Sobel`)<br>2. `sauvola_threshold_numpy` + O(HW) `binary_erosion_numpy` / `binary_dilation_numpy` (`exact parity cv2`) | Pure Baseline 0 (`0.0011` Test IoU) & Baseline 1 (`0.0017`); 3x3 morphology sweeps; `4.81x` O(HW) erosion speedup (`ksize=13`); `>=20`-case Test Failure Taxonomy + Diagnostic Fix | Peer reviewer for Fatima (`enhancement.py`) & Mariam (`pipeline.py`) | Baselines, Seg/Morphology & Failure Analysis Sec IV, Sec VII, Sec VIII; Defends polarity, Otsu/Sobel/Sauvola & failure cases |
+
+---
+
+## 2. Explicit Scope Notes & Academic Disclosure
+
+1. **Pending Instructor Consolidation Approval:** Roles are allocated across four members; instructor approval and evidence of each member’s implementation are still required.
+2. **GitHub Live History Verification:** Automated CI checks (`.github/workflows/ci.yml`), `<=95` char line limits, and all `41` pytest checks pass locally; final live commits, cross-member GitHub PR reviews, and release tags (`m1..m4`, `v1.0`) must be pushed directly to `https://github.com/mariam123ahmed/SolarEye` by each member's GitHub account.
+3. **Academic AI-Assistance Transparency:** AI tooling assisted with repository scaffolding, algorithm and pipeline implementation, tests, experiment execution, documentation and formatting; all numerical derivations, unit assertions, and experimental executions are reproducible directly from code in this repo.

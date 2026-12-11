@@ -1,0 +1,7 @@
+{
+  "mode": "msps",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "frozen_verified": true
+}

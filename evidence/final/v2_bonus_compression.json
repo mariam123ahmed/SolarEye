@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\COMPUMARTS\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "experiments.v2_bonus",
+    "--mode",
+    "compression",
+    "--data-root",
+    "../dataset"
+  ],
+  "started_at_utc": "2026-12-04T22:41:40.170963+00:00",
+  "config_sha256": "cd1d2e07739e9fa60e92a535f03cc663effe8b2d04b2275bc6cc031c331716aa",
+  "operator": "AI-assisted execution for genuine team review",
+  "returncode": 0,
+  "wall_s": 7.278465900046285,
+  "finished_at_utc": "2026-12-04T22:41:47.449909+00:00"
+}

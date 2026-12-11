@@ -1,3 +1,5 @@
+**Historical guidance. Follow README.md and docs/M04_UPLOAD.md for this release.**
+
 # SolarEye — Fatima | Image Analysis Engineer
 
 This package is a private learning/reference package derived from the AI-assisted Phase 1 repository. Do not upload this ZIP, its folder structure, or untouched generated code as independent student work. Disclose AI assistance. Implement/adapt, understand and test your own changes.

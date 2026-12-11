@@ -1,0 +1,19 @@
+Using existing archive: /mnt/data/MSPS.zip
+Archive size: 360415905 bytes (360.42 MB)
+Archive MD5 : 25d8fdaa8c9f2f7cf114d9c1f44c0bce
+Extracting archive to data/raw/msps...
+Extraction complete.
+........................................................                 [100%]
+56 passed in 5.89s
+17 hand calculations and reference checks passed.
+Validation status   : PASSED
+Matched pairs       : 1507
+Unmatched images    : 0
+Unmatched masks     : 0
+Dimension mismatches: 0
+Mask unique vals    : [0, 1]
+Mask unique colors  : []
+Image shapes        : {'(590, 640, 3)': 1507}
+Report written      : data/validation_report.json
+Dev 1/40
+Dev 2/40

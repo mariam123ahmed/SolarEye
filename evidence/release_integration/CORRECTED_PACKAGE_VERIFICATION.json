@@ -1,0 +1,51 @@
+{
+  "status": "passed_after_delivery_reconstruction",
+  "canonical_source_archive_sha256": "c7fa8a450854aa8e82c4817fcdd76b59107bb79bbaf8be254e5c4d42d0074365",
+  "base_commit": "217a9d667881a0d2a3b4a1ce8add22a40b24690d",
+  "base_git_blobs_verified": 56,
+  "merge_order": [
+    "Fatma",
+    "Fatima",
+    "Habiba",
+    "Mariam"
+  ],
+  "old_mariam_stale_paths": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "docs/INTEGRATION_CONTRACT.md",
+    "evidence/final/github_ci_success.json",
+    "evidence/v2/final_integration_tests.xml",
+    "experiments/v2/report_data.json",
+    "experiments/v2/speed_per_image.csv",
+    "experiments/v2/speed_summary.json",
+    "experiments/v2/speed_trials.csv",
+    "experiments/v2_bonus.py",
+    "src/evaluate.py",
+    "src/run_pipeline.py",
+    "tests/test_pipelines_and_cli.py"
+  ],
+  "old_mariam_extra_paths": [
+    "evidence/team_github_m03/main/.gitignore"
+  ],
+  "unchanged_members": {
+    "Fatma": {
+      "file": "Fatma_Final_GitHub_Upload.zip",
+      "files": 31,
+      "sha256": "d619b6ef41f7955e001b7b42c22de7ad042048cbb4d450dfb8c228a248c6afaf"
+    },
+    "Fatima": {
+      "file": "Fatima_Final_GitHub_Upload.zip",
+      "files": 29,
+      "sha256": "494c8bed2380844a10392fd9a05b7bad547f75278bc7b71fa452474656bd1741"
+    },
+    "Habiba": {
+      "file": "Habiba_Final_GitHub_Upload.zip",
+      "files": 181,
+      "sha256": "14db5e263a43f6bbc8501896e99eac64e3f195b10c8d01c18d1279b1d9b3e760"
+    }
+  },
+  "corrected_mariam_files": 698,
+  "pipeline_implementation_configs_tests_and_measured_evidence_changed": false,
+  "completed_experiments_rerun": false,
+  "fresh_remote_CI_claimed": false
+}

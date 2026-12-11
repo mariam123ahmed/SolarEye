@@ -1,0 +1,304 @@
+{
+  "refs": {
+    "origin/FatimaM03": {
+      "commit": "68d7d615808e8703f7c133091ea91eb8df7ab40d",
+      "files": 52,
+      "matches_archive": 27,
+      "different_from_main": 8
+    },
+    "origin/Fatimaa": {
+      "commit": "f5ac0ab3205f6d4706e9982d15470b1e50fe0292",
+      "files": 46,
+      "matches_archive": 23,
+      "different_from_main": 14
+    },
+    "origin": {
+      "commit": "217a9d667881a0d2a3b4a1ce8add22a40b24690d",
+      "files": 56,
+      "matches_archive": 34,
+      "different_from_main": 0
+    },
+    "origin/Habiba_SolarEye": {
+      "commit": "662691a12cd0257a8db4a2086f9333b129882c9d",
+      "files": 71,
+      "matches_archive": 23,
+      "different_from_main": 39
+    },
+    "origin/fatemahayman4-M3": {
+      "commit": "ba8f37aa524ed3839ed7aa3c9a35ec2b9c8e841e",
+      "files": 47,
+      "matches_archive": 23,
+      "different_from_main": 13
+    },
+    "origin/feature/m01-fatma-data": {
+      "commit": "4dcec9b6edf27cac0abaccdca199a84d8731d01b",
+      "files": 55,
+      "matches_archive": 15,
+      "different_from_main": 51
+    },
+    "origin/feature/m01-mariam-foundation": {
+      "commit": "8649ecff454224d262e32ccded5e607c801f8493",
+      "files": 24,
+      "matches_archive": 10,
+      "different_from_main": 48
+    },
+    "origin/feature/m03-habiba-seg-morph": {
+      "commit": "19ba4d17fbed8de8b9015b6fd2391ff876525734",
+      "files": 56,
+      "matches_archive": 34,
+      "different_from_main": 0
+    },
+    "origin/feature/m03-mariam-integration": {
+      "commit": "6cd28b94a8e950c3df0904f60f015c98ad7e685c",
+      "files": 103,
+      "matches_archive": 61,
+      "different_from_main": 50
+    },
+    "origin/feature/m04-final-integration": {
+      "commit": "43b3750f6c576c7d19353fd6e3d8370ba98b085a",
+      "files": 128,
+      "matches_archive": 118,
+      "different_from_main": 85
+    },
+    "origin/fix/repository-structure": {
+      "commit": "7716bbb5613a8b6b8aa20288a860d948ca97ba5f",
+      "files": 47,
+      "matches_archive": 23,
+      "different_from_main": 15
+    },
+    "origin/integration/m04-team-reviewed": {
+      "commit": "217a9d667881a0d2a3b4a1ce8add22a40b24690d",
+      "files": 56,
+      "matches_archive": 34,
+      "different_from_main": 0
+    },
+    "origin/main": {
+      "commit": "217a9d667881a0d2a3b4a1ce8add22a40b24690d",
+      "files": 56,
+      "matches_archive": 34,
+      "different_from_main": 0
+    },
+    "origin/restore-old-version": {
+      "commit": "66815c37d492469832aebe2913258770e9ee5143",
+      "files": 46,
+      "matches_archive": 23,
+      "different_from_main": 14
+    }
+  },
+  "prior_packages": {
+    "Fatma": {
+      "count": 31,
+      "matches": 31,
+      "sha256": "d619b6ef41f7955e001b7b42c22de7ad042048cbb4d450dfb8c228a248c6afaf"
+    },
+    "Fatima": {
+      "count": 29,
+      "matches": 29,
+      "sha256": "494c8bed2380844a10392fd9a05b7bad547f75278bc7b71fa452474656bd1741"
+    },
+    "Habiba": {
+      "count": 181,
+      "matches": 181,
+      "sha256": "14db5e263a43f6bbc8501896e99eac64e3f195b10c8d01c18d1279b1d9b3e760"
+    },
+    "Mariam": {
+      "count": 698,
+      "matches": 698,
+      "sha256": "d6bb1090a24961888e417cf4faad915af763d6f9f31e5fa03e0155760867c9a0"
+    }
+  },
+  "github": {
+    "prs": [
+      {
+        "number": 2,
+        "title": "feat: M1/M2 project foundation, metrics and baseline evaluation",
+        "base": "main",
+        "head": "feature/m01-mariam-foundation",
+        "head_sha": "8649ecff454224d262e32ccded5e607c801f8493",
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "url": "https://github.com/mariam123ahmed/SolarEye/pull/2"
+      },
+      {
+        "number": 11,
+        "title": "Restore original project version",
+        "base": "main",
+        "head": "restore-old-version",
+        "head_sha": "66815c37d492469832aebe2913258770e9ee5143",
+        "state": "closed",
+        "merged": true,
+        "draft": false,
+        "url": "https://github.com/mariam123ahmed/SolarEye/pull/11"
+      },
+      {
+        "number": 12,
+        "title": "Add files via upload",
+        "base": "main",
+        "head": "fatemahayman4-M3",
+        "head_sha": "ba8f37aa524ed3839ed7aa3c9a35ec2b9c8e841e",
+        "state": "closed",
+        "merged": true,
+        "draft": false,
+        "url": "https://github.com/mariam123ahmed/SolarEye/pull/12"
+      },
+      {
+        "number": 13,
+        "title": "Add files via upload",
+        "base": "main",
+        "head": "FatimaM03",
+        "head_sha": "68d7d615808e8703f7c133091ea91eb8df7ab40d",
+        "state": "closed",
+        "merged": true,
+        "draft": false,
+        "url": "https://github.com/mariam123ahmed/SolarEye/pull/13"
+      },
+      {
+        "number": 14,
+        "title": "Add files via upload",
+        "base": "main",
+        "head": "feature/m03-habiba-seg-morph",
+        "head_sha": "19ba4d17fbed8de8b9015b6fd2391ff876525734",
+        "state": "closed",
+        "merged": true,
+        "draft": false,
+        "url": "https://github.com/mariam123ahmed/SolarEye/pull/14"
+      },
+      {
+        "number": 15,
+        "title": "Final integration candidate: recover DIP modules, frozen D and executable CI",
+        "base": "main",
+        "head": "feature/m04-final-integration",
+        "head_sha": "43b3750f6c576c7d19353fd6e3d8370ba98b085a",
+        "state": "open",
+        "merged": false,
+        "draft": true,
+        "url": "https://github.com/mariam123ahmed/SolarEye/pull/15"
+      }
+    ],
+    "ci": {
+      "jobs": [
+        {
+          "id": 145432314949,
+          "name": "lint-and-test (3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47445066987,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Set up Python 3.13",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Install dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Enforce <=95 char line length and zero ML imports",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Compile-check all Python files",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run pytest suite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Retain genuine test results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Set up Python 3.13",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Check out repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        }
+      ]
+    },
+    "branches": {
+      "branches": [
+        {
+          "branch": "FatimaM03"
+        },
+        {
+          "branch": "Fatimaa"
+        },
+        {
+          "branch": "Habiba_SolarEye"
+        },
+        {
+          "branch": "fatemahayman4-M3"
+        },
+        {
+          "branch": "feature/m01-fatma-data"
+        },
+        {
+          "branch": "feature/m01-mariam-foundation"
+        },
+        {
+          "branch": "feature/m03-habiba-seg-morph"
+        },
+        {
+          "branch": "feature/m03-mariam-integration"
+        },
+        {
+          "branch": "feature/m04-final-integration"
+        },
+        {
+          "branch": "fix/repository-structure"
+        },
+        {
+          "branch": "integration/m04-team-reviewed"
+        },
+        {
+          "branch": "main"
+        },
+        {
+          "branch": "restore-old-version"
+        }
+      ],
+      "cursor": "MTM"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+MSPS-development-validation
+276
+                 iou      dice  precision    recall
+pipeline                                           
+E13         0.386106  0.494050   0.601522  0.537763
+pipeline_c  0.237737  0.318531   0.324631  0.515690
+pipeline_d  0.299030  0.386267   0.472830  0.543362
+Relative vs C and D (%) [62.40885135 29.11944927]
+276 packed foreground counts and historical C/D IoUs match
+PVEL-S-screened
+215
+                 iou      dice  precision    recall
+pipeline                                           
+E13         0.043938  0.079282   0.186674  0.200628
+pipeline_c  0.022017  0.040961   0.057574  0.172504
+pipeline_d  0.045330  0.081571   0.188205  0.208634
+Relative vs C and D (%) [99.56088834 -3.07165499]
+improved_d [0. 1.] 128
+ELPV AUC 0.617919921875
+original_c [0. 1.] 128
+ELPV AUC 0.5855712890625
+D median speedup 1.1658185200465347
+Same host median seconds pipeline
+E13           0.102741
+pipeline_c    0.131167
+pipeline_d    0.088546
+Name: runtime_s, dtype: float64

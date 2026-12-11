@@ -1,0 +1,756 @@
+PAGE 1
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 1 of 11 
+Digital Image Processing Course Project 
+Project Specification 
+Team size 
+5 to 6 students 
+Duration 
+Week 9 to Week 14 
+Final discussion 
+Week 14 
+ 
+1. Project overview and problem statement 
+Your team is a newly formed imaging engineering squad of 5 to 6 engineers. A client has a real problem and 
+real, imperfect images, and has asked you to deliver a working image-processing pipeline, the evidence that 
+it works, and an honest account of where it fails. 
+A good-looking output image is not the goal. The goal is to show that you can run the full engineering lifecycle: 
+frame the problem, understand the images, build a baseline, design the enhancement, restoration, 
+segmentation and morphology stages, experiment systematically, analyse failures, and ship a pipeline that 
+someone else can run. 
+What you will be able to do by the end 
+• Turn a vague real-world need into a precise image-processing task with a justified metric. 
+• Diagnose what is wrong with an image from its histogram, its noise and its frequency spectrum. 
+• Design, implement and justify every stage of a pipeline: enhancement, restoration, segmentation and 
+morphological refinement, in NumPy and in OpenCV / scikit-image. 
+• Run controlled experiments and ablation studies, and report them so that others can reproduce 
+them. 
+• Explain why a pipeline fails on specific images, not only how often. 
+• Work as a team with version control, code review and clear ownership. 
+Choose your own problem 
+Each team chooses its own problem and dataset. Any domain is welcome (health, agriculture, industry, 
+documents, transport, infrastructure) as long as the dataset meets all of the criteria below. If you are unsure 
+whether a dataset qualifies, you may ask the TA to check it. 
+Criterion 
+Minimum requirement 
+Size 
+At least 100 real images, or at least 20 images that each come with a pixel-level 
+ground-truth mask. 
+Ground truth 
+A reference answer for every image in the test set: a mask, a clean reference 
+image, a bounding box or a count. It may come with the dataset or be labelled 
+by the team. 
+Task difficulty 
+The final output is a measurement or a decision (a count, an area, a location, 
+pass or fail, a clean binary image), and reaching it requires separating objects 
+from the background. 
+
+PAGE 2
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 2 of 11 
+Criterion 
+Minimum requirement 
+Real-world mess 
+At least two of: low contrast, uneven illumination, noise, blur, and holes, gaps or 
+touching objects after thresholding. 
+Not a toy 
+Built-in sample images (cameraman, coins, Lena and similar) and purely 
+synthetic images are not allowed as the main dataset. A problem solved by one 
+threshold or one filter is not accepted. 
+Licence 
+Publicly available with a licence that permits academic use. Cite the source. 
+Feasibility 
+The full pipeline processes the whole test set in under 10 minutes on a free 
+Google Colab CPU. 
+ 
+Scope 
+• In scope: classical image processing: point operations and histogram processing, spatial filtering 
+(smoothing and sharpening), frequency-domain filtering, noise modelling and restoration filters, 
+point, line and edge detection, thresholding, edge linking and the Hough transform, and binary 
+morphology. 
+• Out of scope: training neural networks or any other machine-learning model. Projects whose result 
+depends on a learned model will not be accepted. 
+• Framework: Python 3 with NumPy, OpenCV, scikit-image, SciPy and Matplotlib. 
+2. Suggested datasets (inspiration only) 
+These five datasets are recommendations, not requirements. Teams are encouraged to propose their own 
+dataset from Kaggle, Mendeley Data, Hugging Face or another reliable source. You do not need approval for 
+your choice, but you are welcome to ask the TA for an opinion before you start. 
+Dataset 
+Task 
+Size and ground 
+truth 
+Why it is a good project 
+Natural pipeline 
+Denoising Dirty 
+Documents (Kaggle 
+/ Hugging Face) 
+Remove stains, 
+creases and shading 
+from scanned text 
+pages 
+144 noisy training 
+pages; cleaned 
+pages are 
+published as a 
+separate set 
+Uneven illumination 
+defeats a single global 
+threshold, so the 
+thresholding methods can 
+be compared fairly; a clean 
+reference allows PSNR 
+Background 
+correction, 
+smoothing, adaptive 
+threshold, opening 
+Concrete Crack 
+Segmentation 
+(Mendeley Data) 
+Mark the cracked 
+pixels in photos of 
+concrete and report 
+the cracked area 
+458 high-
+resolution images, 
+each with a binary 
+crack mask 
+Thin dark structures on a 
+textured, unevenly lit 
+surface; thresholding 
+leaves noise and broken 
+cracks that morphology 
+must repair 
+Contrast 
+enhancement, 
+smoothing, edge 
+detection or 
+threshold, closing, 
+small-object 
+removal 
+
+PAGE 3
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 3 of 11 
+Dataset 
+Task 
+Size and ground 
+truth 
+Why it is a good project 
+Natural pipeline 
+DRIVE retinal 
+images (Grand 
+Challenge) 
+Extract the blood 
+vessels from photos 
+of the retina 
+40 images; the 20 
+training images 
+have a manual 
+vessel mask 
+Low-contrast thin vessels 
+of different widths; a 
+classic test of line 
+detection and of 
+structuring-element shape 
+and size 
+Green channel, 
+contrast 
+enhancement, line 
+masks or LoG, 
+threshold, opening 
+Car License Plate 
+Detection (Kaggle) 
+Locate the license 
+plate in a photo of 
+a car 
+433 images with 
+471 plate 
+bounding boxes 
+Varied lighting, angles and 
+backgrounds; the plate is 
+found from its dense 
+vertical edges, which 
+makes the gradient and 
+morphology stages 
+essential 
+Smoothing, Sobel 
+gradient, threshold, 
+wide closing, object 
+filtering by area and 
+shape 
+PCB Defect (Kaggle 
+/ Peking University) 
+Locate defects such 
+as missing holes, 
+open circuits and 
+shorts on circuit 
+boards 
+1,386 images, 693 
+of them labelled; 
+6 defect classes 
+with bounding 
+boxes 
+Fine regular structures 
+where one missing pixel 
+matters; hole filling and 
+object counting give direct, 
+checkable measurements 
+Enhancement, 
+threshold, erosion 
+and dilation, hole 
+filling, connected-
+object analysis 
+ 
+Sizes are as stated on the linked dataset pages on 11 Nov 2026. Verify them, and the licence, yourself before 
+you start; the PCB Defect page, for example, does not state a licence, and the DRIVE test images come without 
+public vessel masks. 
+3. Core technical requirements 
+Every requirement below is mandatory unless marked optional. 
+3.1 Problem formulation and image analysis 
+• State the problem in one paragraph: who the user is, what the pipeline outputs, and what a wrong 
+output costs. 
+• Define the input (image size, colour or grayscale, bit depth), the output, and the primary metric, and 
+justify the metric from the cost of errors (for example IoU for a mask, PSNR against a clean reference, 
+absolute count error for a counting task). 
+• Explore the images before designing anything: size, data type and intensity range, histograms of 
+typical and difficult images, visible noise, illumination across the image, and the centred log-
+magnitude Fourier spectrum of sample images. 
+• Show on one image what happens when the spatial resolution and the number of gray levels are 
+reduced, and state the lowest setting at which the task is still possible. 
+• End the analysis with a short list of findings and the design decision each one leads to. 
+3.2 Data preparation and ground truth 
+• Splitting: separate a development set and a test set (for example 70 / 30). All tuning is done on the 
+development set. The test set is used once, at the end. 
+
+PAGE 4
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 4 of 11 
+• Ground truth: every test image has a reference answer. If the team labels images itself, describe the 
+labelling procedure and have a second member check it. 
+• Consistent loading: one loading function for the whole project: convert BGR to RGB or to grayscale, 
+fix the data type and intensity range, and resize if needed. No stage reloads images in its own way. 
+• Controlled degradation: from clean images, generate degraded copies with a known noise type and 
+level (Gaussian, salt-and-pepper, speckle, Poisson) using a fixed random seed. These are used to 
+measure restoration quality and robustness. 
+• Metrics module: write MSE, PSNR and IoU once, test them on small arrays worked by hand, and use 
+the same functions everywhere. 
+3.3 Baseline pipelines 
+Build the benchmark before any design work. You need two: 
+1. A trivial baseline: a fixed global threshold of 127 on the raw grayscale image for segmentation tasks, 
+or the unprocessed input for restoration tasks. 
+2. A simple baseline: Otsu thresholding followed by one 3 × 3 opening for segmentation tasks, or a 3 × 
+3 median filter for restoration tasks. 
+Every later pipeline is reported as an improvement over these numbers. A complex pipeline that does not 
+beat the baseline is a finding to explain, not a failure to hide. 
+3.4 Pipeline design and implementation 
+Implement at least three complete pipelines of increasing sophistication: 
+Track 
+Pipeline A 
+Pipeline B 
+Pipeline C 
+Segmentation 
+and 
+measurement 
+Spatial enhancement, 
+global or Otsu threshold 
+Adds noise removal, adaptive 
+thresholding or edge-based 
+segmentation 
+Adds tuned morphological 
+refinement, hole filling and 
+object measurement 
+Restoration and 
+clean-up 
+One spatial smoothing filter 
+Filter chosen per noise type, 
+compared with a frequency-
+domain filter 
+Adds contrast correction, 
+thresholding and morphological 
+clean-up of the result 
+Detection and 
+localization 
+Gradient magnitude and 
+threshold 
+Adds smoothing, LoG or 
+direction-specific masks, edge 
+linking or Hough transform 
+Adds morphological grouping 
+and selection of objects by area 
+and shape 
+ 
+Across the three pipelines, the following stages must all appear, each with the listed methods compared on 
+your own data: 
+Stage 
+Methods to implement and compare 
+What to report 
+Spatial enhancement 
+Negative, log and power-law (gamma) 
+transformations, contrast stretching, histogram 
+equalization; mean, Gaussian and median 
+smoothing; Laplacian and gradient sharpening 
+Histograms before and after; 
+which defect each method 
+corrects 
+
+PAGE 5
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 5 of 11 
+Stage 
+Methods to implement and compare 
+What to report 
+Restoration 
+Mean-type filters and order-statistic filters (median, 
+max, min, midpoint, alpha-trimmed) against at least 
+two noise models 
+MSE and PSNR per noise type, 
+noise level and filter 
+Frequency domain 
+DFT, centred spectrum, inverse DFT; ideal, 
+Butterworth and Gaussian filters, low-pass or high-
+pass 
+Spectra, effect of the cutoff 
+frequency D0, blurring and 
+ringing, comparison with the 
+equivalent spatial filter 
+Segmentation 
+Roberts, Prewitt and Sobel gradients, Laplacian and 
+LoG; global, Otsu and adaptive thresholding; point or 
+line masks, edge linking or Hough transform where 
+the task needs them 
+Primary metric against ground 
+truth for each method 
+Morphology 
+Erosion, dilation, opening, closing with structuring 
+elements of different shape and size; hole filling; 
+removal of small objects; connecting broken objects 
+Primary metric before and 
+after; effect of structuring-
+element shape and size 
+Measurement 
+Connected-object labelling, count, area, bounding 
+box, and the final decision rule 
+Output table for every test 
+image 
+ 
+For each pipeline you must: 
+• Draw the block diagram and give the data type and value range of the image passed between every 
+pair of stages (for example uint8 0–255 in, binary 0/1 out). 
+• Implement in NumPy first. Each work package contains at least two operations written by the team 
+in NumPy (for example convolution, histogram equalization, a Butterworth filter, the median filter, 
+Sobel magnitude, Otsu threshold, erosion and dilation, hole filling), each checked against the OpenCV 
+or scikit-image function with np.array_equal or the maximum absolute difference. 
+• Work one small example by hand for every NumPy implementation (a 3 × 3 or 5 × 5 patch) and show 
+that the code prints the same values. Use the standard formulas: output size = (N − F + 2P) / S + 1; 
+PSNR = 10 log10(255² / MSE); IoU = |A ∩ B| / |A ∪ B|. 
+• Justify each choice in one or two sentences: kernel type and size, cutoff frequency and filter order, 
+threshold method, structuring-element shape and size, order of operations. 
+• State the border handling of every neighbourhood operation (zero padding, replication, reflection) 
+and make it identical in the NumPy and the library version. 
+• Choose the smoothing filter from evidence: compare at least mean, Gaussian and median on your 
+own images under each noise type. 
+• Demonstrate understanding of the frequency domain: for one image, show the spectrum before and 
+after filtering and explain which image structures were removed. 
+Histogram matching, inverse or Wiener filtering for blurred images, and boundary extraction are strongly 
+recommended additions and count as ablations in 3.5. 
+3.5 Experiment tracking, parameter tuning and ablation studies 
+• Log every run in one experiment table (a CSV file in the repository): run ID, date, author, pipeline, 
+stage, method, parameters, random seed, processing time, and the metric on the development set. 
+
+PAGE 6
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 6 of 11 
+• Tune systematically, changing one factor at a time from a fixed reference configuration. Cover at 
+least: smoothing kernel size (3 values), cutoff frequency D0 (3 values), threshold method (3), and 
+structuring-element size (3 values) and shape (2). 
+• Ablation studies: at least four, each answering one question with everything else fixed. Examples: 
+with vs without enhancement; spatial vs frequency-domain smoothing; mean vs median under salt-
+and-pepper noise; Sobel vs LoG; global vs Otsu vs adaptive threshold; with vs without morphology; 
+opening then closing vs closing then opening. 
+• Report honestly: show the intermediate image of every stage for the important runs and identify 
+over-smoothing, lost detail or merged objects. Test the final pipeline at 3 noise levels with 3 random 
+seeds each and report mean ± standard deviation. Select methods and parameters on the 
+development set only. 
+3.6 Evaluation and failure analysis 
+On the held-out test set, for the final pipeline and the baselines: 
+• Segmentation and detection: IoU per image, with the mean, the standard deviation, the best and the 
+worst image; for counting tasks, the absolute count error per image. 
+• Restoration: MSE and PSNR per image against the clean reference, compared with the unprocessed 
+input, with input, output and reference shown side by side. 
+• Failure analysis: inspect at least 20 of the worst test images (or all of them if the test set is smaller). 
+Group them into failure categories, show examples with the intermediate image of every stage, and 
+explain why the pipeline failed on them (uneven lighting, low contrast, touching objects, heavy noise, 
+unusual scale). 
+• Identify the most common failure, name the stage that causes it, and propose one concrete fix; test 
+the fix if time allows. 
+3.7 Runnable pipeline and demo 
+• Save the final configuration: every method and parameter of the final pipeline in one file. 
+• Provide a single entry point, run_pipeline.py or a function, that takes a raw image file, applies the 
+full pipeline, and returns the output image together with the final measurement or decision. 
+• Build a small live demo on top of it: a Gradio or Streamlit app, a notebook that shows the image after 
+every stage, or a clean command-line tool. 
+• Measure and report the processing time per image and the time taken by each stage. 
+4. Team structure and role distribution 
+Each member owns one work package and is the person examined on it, but every member also writes at 
+least two NumPy implementations and reports at least one experiment. Nobody is "only the report writer" 
+or "only the slides person". 
+
+PAGE 7
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 7 of 11 
+Role 
+Work package (owner) 
+Code they must write 
+Image-processing contribution 
+1. Tech Lead 
+Problem formulation, 
+repository structure, 
+integration, code review, final 
+pipeline selection 
+Project skeleton, config 
+file, pipeline.py, 
+merges 
+Runs the final pipeline at 3 
+noise levels and 3 seeds and 
+owns the final results table 
+2. Data and 
+Baseline Engineer 
+Image loading, splitting, 
+ground truth, controlled 
+degradation, metrics, both 
+baselines 
+data.py, metrics.py, 
+baseline scripts 
+Runs the resolution and gray-
+level study and compares 
+Pipeline A with the baselines 
+3. Enhancement 
+Engineer 
+Histogram analysis, point 
+transformations, histogram 
+equalization, smoothing and 
+sharpening filters 
+enhancement.py 
+Runs the enhancement 
+comparison and the kernel-size 
+study 
+4. Restoration and 
+Frequency 
+Engineer 
+Noise models, restoration 
+filters, DFT and frequency-
+domain filters 
+restoration.py, 
+frequency.py 
+Runs the PSNR study per noise 
+type and the spatial vs 
+frequency ablation 
+5. Segmentation 
+Engineer 
+Edge, point and line detection, 
+thresholding, edge linking or 
+Hough transform 
+segmentation.py 
+Runs the detector and 
+threshold-method studies 
+6. Morphology and 
+Evaluation 
+Engineer 
+Morphological refinement, 
+measurement, test-set 
+evaluation, failure analysis, 
+demo 
+morphology.py, 
+evaluate.py, 
+run_pipeline.py, 
+demo app 
+Runs the structuring-element 
+studies and produces the 
+failure-case analysis for every 
+pipeline 
+ 
+Teams of five: merge roles 1 and 2; the Tech Lead also owns the data, the metrics and the baselines. 
+Shared responsibilities 
+• Everyone commits code under their own GitHub account, on feature branches, merged through pull 
+requests reviewed by a different member. 
+• Everyone writes the report section for their work package and presents it. 
+• Everyone must be able to explain the whole pipeline in the individual defense, not only their own 
+part. 
+• The report includes a contribution table (member, work package, files, experiments run). 
+5. Suggested work plan and final discussion 
+The full project is submitted once and examined in a final discussion in Week 14. There are no graded 
+intermediate submissions. The plan below is only a suggestion for organizing the six weeks from Week 9 to 
+Week 14; teams are free to arrange their work differently. 
+
+PAGE 8
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 8 of 11 
+ 
+Figure 1: Suggested work plan, Weeks 9 to 14 
+Suggested checkpoint 
+Week 
+A team on track has 
+1. Topic settled 
+End of Week 9 
+Chosen the problem and dataset, checked it against the criteria, 
+fixed the primary metric, assigned roles, created the repository 
+2. Baselines ready 
+End of Week 10 
+Finished the image analysis, fixed the development and test sets 
+with ground truth, tested the metric functions, and measured both 
+baselines 
+3. Stages working 
+End of Week 12 
+Three pipelines running end to end, NumPy implementations 
+checked against the library, hand-worked examples done, 
+experiment log started 
+4. Results frozen 
+End of Week 13 
+Completed tuning and ablations, chosen the final pipeline on 
+development data, evaluated on the test set, drafted the failure 
+analysis and the report 
+Final discussion 
+Week 14 
+Submitted everything: tagged repository, report PDF, slides. 
+Presents, runs the live demo, and each member is examined 
+individually 
+ 
+The four checkpoints are for your own planning: nothing is collected or graded at them. The only fixed date 
+is the Week 14 discussion, where the whole project is received and graded. Asking the TA for feedback, on 
+your dataset or anything else, is optional and welcome at any point. 
+6. Deliverables and submission guidelines 
+Three deliverables are graded: a GitHub repository, a technical report, and a final presentation with a live 
+demo. 
+6.1 GitHub repository 
+The code must be modular. A single monolithic notebook will not be accepted; notebooks are for image 
+analysis and for presenting results, and they import from src/. 
+
+PAGE 9
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 9 of 11 
+project-name/ 
+├── README.md            problem, results table, setup and run instructions 
+├── requirements.txt     pinned package versions 
+├── configs/             one file per pipeline configuration 
+├── data/                download script and README (no large raw data in git) 
+├── notebooks/           01_image_analysis.ipynb, 02_results.ipynb 
+├── src/ 
+│   ├── data.py          loading, splitting, controlled degradation 
+│   ├── metrics.py       MSE, PSNR, IoU, count error 
+│   ├── enhancement.py   point operations, histograms, spatial filters 
+│   ├── restoration.py   noise models and restoration filters 
+│   ├── frequency.py     DFT, spectrum, frequency-domain filters 
+│   ├── segmentation.py  edge detection, thresholding, Hough transform 
+│   ├── morphology.py    morphological operations, hole filling, measurement 
+│   ├── pipeline.py      baselines and Pipelines A, B, C 
+│   ├── evaluate.py      test-set metrics and failure analysis 
+│   └── run_pipeline.py  full pipeline on a raw image 
+├── experiments/         experiment log (CSV) and saved figures 
+├── app/                 demo application 
+└── report/              report PDF and slides 
+ 
+• README.md: problem statement, dataset link, final results table, and exact commands to install, run 
+the experiments, evaluate and run the demo. 
+• Reproducibility: fixed random seeds, pinned versions, and one command that reproduces the final 
+pipeline's test metrics. 
+• Commit history: meaningful commits from every member's own account throughout the project. A 
+repository uploaded in one commit at the deadline loses the code-quality marks. 
+• Code quality: functions with docstrings, lines of at most 95 characters, no hard-coded paths, no 
+warnings in the output, and BGR converted to RGB before any image is displayed. 
+6.2 Technical report 
+A PDF of 8 to 10 pages in IEEE conference format (or an equivalent corporate white-paper layout), excluding 
+references and appendix. 
+1. Abstract 
+2. Introduction and problem statement 
+3. Dataset and image analysis 
+4. Methodology: data preparation, baselines, pipeline stages with hand-worked examples and 
+justifications 
+5. Experiments: setup, parameter studies, ablation studies 
+6. Results and failure analysis 
+7. Deployment: runnable pipeline and demo 
+8. Limitations, ethical considerations and future work 
+9. Team contributions table 
+10. References 
+Every figure and table is numbered, captioned and discussed in the text. Input and output images are shown 
+side by side with titles. Every number in the report must be reproducible from the repository. 
+
+PAGE 10
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 10 of 11 
+6.3 Final presentation and live demo 
+• Pitch: 10 minutes, every member speaks. Problem, images, approach, key experiments, results, 
+failures, lessons. 
+• Live demo: It will be reviewed on Canvas to save time during the discussion.   
+• Defense: 10 minutes of individual questions (see the rubric). 
+6.4 How to submit 
+Submit one link to the repository and tag the final commit v1.0. The report PDF and slides must be inside 
+report/. The full project is received once, at your team's final discussion in Week 14; work pushed after that 
+is not graded. 
+7. Grading rubric 
+The project is marked out of 100: 90 % for the team's work and 10 % for each member's individual defense. 
+Rigor and honest analysis earn more than an impressive output image. 
+Criterion 
+Weight 
+Full marks look like 
+Marks are lost when 
+Problem formulation 
+and image analysis 
+10 % 
+Clear task, metric justified by error 
+costs, analysis findings linked to 
+design decisions 
+Generic histograms with no 
+conclusions; metric chosen without 
+justification 
+Data preparation and 
+baselines 
+10 % 
+Fixed development and test sets 
+with ground truth, tested metric 
+functions, controlled degradation, 
+two baselines reported 
+Parameters tuned on the test set; 
+no ground truth; no baseline 
+Pipeline design and 
+technical depth 
+20 % 
+Three pipelines, all stages present, 
+NumPy implementations match the 
+library, hand-worked examples 
+match the code, every choice 
+justified 
+Library calls copied without 
+explanation; cannot justify kernel, 
+cutoff, threshold or structuring 
+element 
+Experimentation and 
+ablation studies 
+15 % 
+Complete experiment log, one-
+factor-at-a-time tuning, four 
+ablations, intermediate images 
+interpreted, results over 3 noise 
+levels and 3 seeds 
+Unlogged trial and error; 
+parameters picked by eye; single 
+lucky image 
+Evaluation and failure 
+analysis 
+10 % 
+Per-image metrics on the test set, 
+failure categories with examples 
+and explanations, a proposed fix 
+A few hand-picked good results 
+only; no inspection of failures 
+Code quality and 
+reproducibility 
+10 % 
+Modular repository, README 
+commands work on a clean 
+machine, pinned versions, commits 
+from all members 
+Monolithic notebook; results cannot 
+be reproduced; one-commit upload 
+Technical report 
+10 % 
+Correct structure, precise writing, 
+figures discussed, numbers match 
+the repository 
+Missing sections; screenshots of 
+code; unexplained tables 
+
+PAGE 11
+Alamein International University 
+Faculty of Computer Science & Engineering 
+Digital Image Processing 
+Course Code: CSE281 
+ 
+CSE281 Course Project Specification   |   Page 11 of 11 
+Criterion 
+Weight 
+Full marks look like 
+Marks are lost when 
+Presentation and live 
+demo 
+5 % 
+Clear story within the time limit, 
+demo runs on unseen images and 
+shows a failure case 
+Demo is a recorded video or fails; 
+one member presents everything 
+Individual Q&A defense 
+10 % 
+Explains own work package in depth 
+and any other part of the pipeline 
+correctly 
+Cannot explain own code or the 
+team's main results 
+Total 
+100 % 
+ 
+ 
+ 
+Individual adjustment 
+The team mark (90 %) is shared, with one exception. A member who cannot explain their own work package, 
+or who has no meaningful commits, receives a reduced share of the team mark, down to 50 % of it. The 
+contribution table, the commit history and the defense are the evidence. 
+Bonus (up to 5 %) 
+Awarded for work beyond the requirements that is done properly: a deployed public demo, unit tests with 
+continuous integration, a second dataset used to test generalization, lossless compression of the final output 
+(run-length or Huffman coding) with the measured compression ratio, or speed optimization with measured 
+results. 
+8. Project rules 
+• Original work: you may read public notebooks for ideas, but the code, experiments and analysis you 
+submit must be your own. Cite every external source, including code snippets and datasets. 
+• Library functions: OpenCV, scikit-image and SciPy functions are allowed everywhere, but the 
+required NumPy implementations must be written by the team and compared with them. A one-call 
+solution that hides the whole task (a ready-made detector or segmenter) is not accepted; if you are 
+unsure about a function, ask the TA. 
+• AI coding assistants: allowed as a help, not as an author. You are examined on every line in your 
+repository; code you cannot explain counts against you in the defense. State in the report where 
+such tools were used. 
+• Test set discipline: any sign that the test set was used for tuning or method selection costs the 
+experimentation marks. 
+• Compute: the project must run on free Google Colab. Paid compute gives no advantage in grading. 
+• Data ethics: no private or scraped personal data. For sensitive domains such as health, state the 
+limitations clearly; your pipeline is a course project, not a diagnostic tool. 

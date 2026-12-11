@@ -1,0 +1,14 @@
+{"pipeline": "pipeline_e", "noise": "gaussian", "level": 5.0, "seed": 7, "mean_iou": 0.26300379779570193}
+{"pipeline": "pipeline_e", "noise": "gaussian", "level": 5.0, "seed": 42, "mean_iou": 0.2579151061469101}
+{"pipeline": "pipeline_e", "noise": "gaussian", "level": 5.0, "seed": 2026, "mean_iou": 0.24710236257946397}
+{"pipeline": "pipeline_e", "noise": "gaussian", "level": 10.0, "seed": 7, "mean_iou": 0.18310261465188105}
+{"pipeline": "pipeline_e", "noise": "gaussian", "level": 10.0, "seed": 42, "mean_iou": 0.17640959568872994}
+{"pipeline": "pipeline_e", "noise": "gaussian", "level": 10.0, "seed": 2026, "mean_iou": 0.1798389340225964}
+{"pipeline": "pipeline_e", "noise": "gaussian", "level": 20.0, "seed": 7, "mean_iou": 0.1095255599218203}
+{"pipeline": "pipeline_e", "noise": "gaussian", "level": 20.0, "seed": 42, "mean_iou": 0.10472624830465475}
+{"pipeline": "pipeline_e", "noise": "gaussian", "level": 20.0, "seed": 2026, "mean_iou": 0.10261685005769042}
+{"pipeline": "pipeline_e", "noise": "salt_pepper", "level": 0.01, "seed": 7, "mean_iou": 0.25150789349623165}
+{"pipeline": "pipeline_e", "noise": "salt_pepper", "level": 0.01, "seed": 42, "mean_iou": 0.2506131975457576}
+{"pipeline": "pipeline_e", "noise": "salt_pepper", "level": 0.01, "seed": 2026, "mean_iou": 0.25823129411595375}
+{"pipeline": "pipeline_e", "noise": "salt_pepper", "level": 0.03, "seed": 7, "mean_iou": 0.2552366416087152}
+{"pipeline": "pipeline_e", "noise": "salt_pepper", "level": 0.03, "seed": 42, "mean_iou": 0.24782435086365637}

@@ -1,0 +1,634 @@
+﻿2026-12-04T23:14:18.2103277Z Current runner version: '2.338.2'
+2026-12-04T23:14:18.2125780Z ##[group]Runner Image Provisioner
+2026-12-04T23:14:18.2126829Z Hosted Compute Agent
+2026-12-04T23:14:18.2127377Z Version: 20261111.635
+2026-12-04T23:14:18.2127928Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T23:14:18.2128527Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T23:14:18.2129155Z Worker ID: {1c289666-5d05-4add-89e5-3a20579b82df}
+2026-12-04T23:14:18.2129765Z Region: westus2
+2026-12-04T23:14:18.2130253Z Cloud: Azure
+2026-12-04T23:14:18.2130720Z ##[endgroup]
+2026-12-04T23:14:18.2132204Z ##[group]Operating System
+2026-12-04T23:14:18.2132797Z Ubuntu
+2026-12-04T23:14:18.2133242Z 26.04.1
+2026-12-04T23:14:18.2133653Z LTS
+2026-12-04T23:14:18.2134148Z ##[endgroup]
+2026-12-04T23:14:18.2134611Z ##[group]Runner Image
+2026-12-04T23:14:18.2135224Z Image: ubuntu-26.04
+2026-12-04T23:14:18.2135696Z Version: 20261129.15.1
+2026-12-04T23:14:18.2137412Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T23:14:18.2138696Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T23:14:18.2139514Z ##[endgroup]
+2026-12-04T23:14:18.2140484Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T23:14:18.2142442Z Contents: read
+2026-12-04T23:14:18.2142969Z Metadata: read
+2026-12-04T23:14:18.2143421Z Packages: read
+2026-12-04T23:14:18.2143943Z ##[endgroup]
+2026-12-04T23:14:18.2145737Z Secret source: Actions
+2026-12-04T23:14:18.2146862Z Cache mode: write
+2026-12-04T23:14:18.2147579Z Prepare workflow directory
+2026-12-04T23:14:18.2431074Z Prepare all required actions
+2026-12-04T23:14:18.2490166Z Getting action download info
+2026-12-04T23:14:18.6205018Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T23:14:18.7078481Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-04T23:14:18.8360873Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T23:14:19.1509553Z Complete job name: lint-and-test (3.13)
+2026-12-04T23:14:19.2260185Z ##[group]Run actions/checkout@v4
+2026-12-04T23:14:19.2260955Z with:
+2026-12-04T23:14:19.2261347Z   repository: mariam123ahmed/SolarEye
+2026-12-04T23:14:19.2264852Z   token: ***
+2026-12-04T23:14:19.2265215Z   ssh-strict: true
+2026-12-04T23:14:19.2265575Z   ssh-user: git
+2026-12-04T23:14:19.2265951Z   persist-credentials: true
+2026-12-04T23:14:19.2266511Z   clean: true
+2026-12-04T23:14:19.2266886Z   sparse-checkout-cone-mode: true
+2026-12-04T23:14:19.2267318Z   fetch-depth: 1
+2026-12-04T23:14:19.2267676Z   fetch-tags: false
+2026-12-04T23:14:19.2268049Z   show-progress: true
+2026-12-04T23:14:19.2268422Z   lfs: false
+2026-12-04T23:14:19.2268763Z   submodules: false
+2026-12-04T23:14:19.2269137Z   set-safe-directory: true
+2026-12-04T23:14:19.2269551Z   allow-unsafe-pr-checkout: false
+2026-12-04T23:14:19.2270164Z ##[endgroup]
+2026-12-04T23:14:19.6620753Z Syncing repository: mariam123ahmed/SolarEye
+2026-12-04T23:14:19.6623902Z ##[group]Getting Git version info
+2026-12-04T23:14:19.6625160Z Working directory is '/home/runner/work/SolarEye/SolarEye'
+2026-12-04T23:14:19.6627322Z [command]/usr/bin/git version
+2026-12-04T23:14:19.6628083Z git version 2.56.1
+2026-12-04T23:14:19.6639412Z ##[endgroup]
+2026-12-04T23:14:19.6655539Z Temporarily overriding HOME='/home/runner/work/_temp/4f0a9a3a-f5b5-40b9-af7f-0d898ad736f1' before making global git config changes
+2026-12-04T23:14:19.6657093Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T23:14:19.6662647Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SolarEye/SolarEye
+2026-12-04T23:14:19.6730493Z Deleting the contents of '/home/runner/work/SolarEye/SolarEye'
+2026-12-04T23:14:19.6736762Z ##[group]Initializing the repository
+2026-12-04T23:14:19.6742695Z [command]/usr/bin/git init /home/runner/work/SolarEye/SolarEye
+2026-12-04T23:14:19.6830321Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T23:14:19.6831959Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T23:14:19.6832792Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T23:14:19.6833475Z hint: call:
+2026-12-04T23:14:19.6833841Z hint:
+2026-12-04T23:14:19.6834340Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T23:14:19.6834911Z hint:
+2026-12-04T23:14:19.6835420Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T23:14:19.6836892Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T23:14:19.6837840Z hint:
+2026-12-04T23:14:19.6838223Z hint: 	git branch -m <name>
+2026-12-04T23:14:19.6838868Z hint:
+2026-12-04T23:14:19.6839969Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T23:14:19.6858713Z Initialized empty Git repository in /home/runner/work/SolarEye/SolarEye/.git/
+2026-12-04T23:14:19.6866535Z [command]/usr/bin/git remote add origin https://github.com/mariam123ahmed/SolarEye
+2026-12-04T23:14:19.6938526Z ##[endgroup]
+2026-12-04T23:14:19.6939771Z ##[group]Disabling automatic garbage collection
+2026-12-04T23:14:19.6941211Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T23:14:19.6993445Z ##[endgroup]
+2026-12-04T23:14:19.6994651Z ##[group]Setting up auth
+2026-12-04T23:14:19.7001156Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T23:14:19.7051122Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T23:14:19.7531248Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T23:14:19.7574919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T23:14:19.7847272Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T23:14:19.7890914Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T23:14:19.8204056Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T23:14:19.8251671Z ##[endgroup]
+2026-12-04T23:14:19.8252492Z ##[group]Fetching the repository
+2026-12-04T23:14:19.8260087Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +43b3750f6c576c7d19353fd6e3d8370ba98b085a:refs/remotes/origin/feature/m04-final-integration
+2026-12-04T23:14:20.3986452Z From https://github.com/mariam123ahmed/SolarEye
+2026-12-04T23:14:20.3988483Z  * [new ref]         43b3750f6c576c7d19353fd6e3d8370ba98b085a -> origin/feature/m04-final-integration
+2026-12-04T23:14:20.3993437Z ##[endgroup]
+2026-12-04T23:14:20.3995235Z ##[group]Determining the checkout info
+2026-12-04T23:14:20.3997280Z ##[endgroup]
+2026-12-04T23:14:20.3999541Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T23:14:20.4059304Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T23:14:20.4099317Z ##[group]Checking out the ref
+2026-12-04T23:14:20.4104645Z [command]/usr/bin/git checkout --progress --force -B feature/m04-final-integration refs/remotes/origin/feature/m04-final-integration
+2026-12-04T23:14:20.4331115Z Switched to a new branch 'feature/m04-final-integration'
+2026-12-04T23:14:20.4334445Z branch 'feature/m04-final-integration' set up to track 'origin/feature/m04-final-integration'.
+2026-12-04T23:14:20.4343463Z ##[endgroup]
+2026-12-04T23:14:20.4392813Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T23:14:20.4423732Z 43b3750f6c576c7d19353fd6e3d8370ba98b085a
+2026-12-04T23:14:20.4836913Z ##[group]Run actions/setup-python@v5
+2026-12-04T23:14:20.4838236Z with:
+2026-12-04T23:14:20.4838994Z   python-version: 3.13
+2026-12-04T23:14:20.4839842Z   check-latest: false
+2026-12-04T23:14:20.4848758Z   token: ***
+2026-12-04T23:14:20.4849557Z   update-environment: true
+2026-12-04T23:14:20.4850477Z   allow-prereleases: false
+2026-12-04T23:14:20.4851366Z   freethreaded: false
+2026-12-04T23:14:20.4852161Z ##[endgroup]
+2026-12-04T23:14:20.6294161Z ##[group]Installed versions
+2026-12-04T23:14:20.6407410Z (node:2187) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T23:14:20.6410316Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T23:14:20.6412175Z Successfully set up CPython (3.13.18)
+2026-12-04T23:14:20.6414592Z ##[endgroup]
+2026-12-04T23:14:20.6659742Z ##[group]Run python -m pip install --upgrade pip
+2026-12-04T23:14:20.6662454Z [36;1mpython -m pip install --upgrade pip[0m
+2026-12-04T23:14:20.6664099Z [36;1mpip install -r requirements-app.txt[0m
+2026-12-04T23:14:20.6736859Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:14:20.6738320Z env:
+2026-12-04T23:14:20.6739653Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:20.6741762Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-04T23:14:20.6743875Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:20.6745763Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:20.6747872Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:20.6749916Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-04T23:14:20.6751631Z ##[endgroup]
+2026-12-04T23:14:21.4716547Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (26.3)
+2026-12-04T23:14:22.2996755Z Collecting numpy==2.3.5 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 2))
+2026-12-04T23:14:22.3322156Z   Downloading numpy-2.3.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-04T23:14:22.4842319Z Collecting scipy==1.17.0 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 3))
+2026-12-04T23:14:22.4913892Z   Downloading scipy-1.17.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-04T23:14:22.5444379Z Collecting opencv-python-headless==4.13.0.92 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 4))
+2026-12-04T23:14:22.5548804Z   Downloading opencv_python_headless-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+2026-12-04T23:14:22.6128535Z Collecting scikit-image==0.26.0 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 5))
+2026-12-04T23:14:22.6203041Z   Downloading scikit_image-0.26.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (15 kB)
+2026-12-04T23:14:22.7456574Z Collecting matplotlib==3.10.8 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 6))
+2026-12-04T23:14:22.7532499Z   Downloading matplotlib-3.10.8-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (52 kB)
+2026-12-04T23:14:22.8580314Z Collecting pandas==2.2.3 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 7))
+2026-12-04T23:14:22.8660328Z   Downloading pandas-2.2.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+2026-12-04T23:14:23.0137699Z Collecting pillow==12.3.0 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 8))
+2026-12-04T23:14:23.0208836Z   Downloading pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-12-04T23:14:23.0576077Z Collecting PyYAML==6.0.3 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 9))
+2026-12-04T23:14:23.0651699Z   Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+2026-12-04T23:14:23.0901335Z Collecting pytest==9.0.2 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 10))
+2026-12-04T23:14:23.0975660Z   Downloading pytest-9.0.2-py3-none-any.whl.metadata (7.6 kB)
+2026-12-04T23:14:23.1247343Z Collecting nbformat==5.10.4 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 11))
+2026-12-04T23:14:23.1316759Z   Downloading nbformat-5.10.4-py3-none-any.whl.metadata (3.6 kB)
+2026-12-04T23:14:23.1583772Z Collecting nbclient==0.10.4 (from -r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 12))
+2026-12-04T23:14:23.1657104Z   Downloading nbclient-0.10.4-py3-none-any.whl.metadata (8.3 kB)
+2026-12-04T23:14:23.1970363Z Collecting streamlit==1.67.0 (from -r requirements-app.txt (line 3))
+2026-12-04T23:14:23.2044494Z   Downloading streamlit-1.67.0-py3-none-any.whl.metadata (10 kB)
+2026-12-04T23:14:23.2509332Z Collecting networkx>=3.0 (from scikit-image==0.26.0->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 5))
+2026-12-04T23:14:23.2584965Z   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+2026-12-04T23:14:23.2892725Z Collecting imageio!=2.35.0,>=2.33 (from scikit-image==0.26.0->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 5))
+2026-12-04T23:14:23.2965992Z   Downloading imageio-2.38.2-py3-none-any.whl.metadata (9.7 kB)
+2026-12-04T23:14:23.3342559Z Collecting tifffile>=2022.8.12 (from scikit-image==0.26.0->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 5))
+2026-12-04T23:14:23.3425507Z   Downloading tifffile-2026.11.26-py3-none-any.whl.metadata (32 kB)
+2026-12-04T23:14:23.4028847Z Collecting packaging>=21 (from scikit-image==0.26.0->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 5))
+2026-12-04T23:14:23.4100340Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-04T23:14:23.4252550Z Collecting lazy-loader>=0.4 (from scikit-image==0.26.0->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 5))
+2026-12-04T23:14:23.4325522Z   Downloading lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+2026-12-04T23:14:23.4961519Z Collecting contourpy>=1.0.1 (from matplotlib==3.10.8->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 6))
+2026-12-04T23:14:23.5038153Z   Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-12-04T23:14:23.5201953Z Collecting cycler>=0.10 (from matplotlib==3.10.8->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 6))
+2026-12-04T23:14:23.5283723Z   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-04T23:14:23.6723821Z Collecting fonttools>=4.22.0 (from matplotlib==3.10.8->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 6))
+2026-12-04T23:14:23.6805667Z   Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+2026-12-04T23:14:23.7450189Z Collecting kiwisolver>=1.3.1 (from matplotlib==3.10.8->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 6))
+2026-12-04T23:14:23.7531578Z   Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+2026-12-04T23:14:23.7887494Z Collecting pyparsing>=3 (from matplotlib==3.10.8->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 6))
+2026-12-04T23:14:23.7964549Z   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+2026-12-04T23:14:23.8136873Z Collecting python-dateutil>=2.7 (from matplotlib==3.10.8->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 6))
+2026-12-04T23:14:23.8218272Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-04T23:14:23.8562458Z Collecting pytz>=2020.1 (from pandas==2.2.3->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 7))
+2026-12-04T23:14:23.8635713Z   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-12-04T23:14:23.8904330Z Collecting tzdata>=2022.7 (from pandas==2.2.3->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 7))
+2026-12-04T23:14:23.8977153Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-04T23:14:23.9350402Z Collecting iniconfig>=1.0.1 (from pytest==9.0.2->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 10))
+2026-12-04T23:14:23.9422022Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-04T23:14:23.9591649Z Collecting pluggy<2,>=1.5 (from pytest==9.0.2->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 10))
+2026-12-04T23:14:23.9664344Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-04T23:14:23.9970220Z Collecting pygments>=2.7.2 (from pytest==9.0.2->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 10))
+2026-12-04T23:14:24.0046209Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-04T23:14:24.0298392Z Collecting fastjsonschema>=2.15 (from nbformat==5.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 11))
+2026-12-04T23:14:24.0378532Z   Downloading fastjsonschema-2.22.3-py3-none-any.whl.metadata (2.1 kB)
+2026-12-04T23:14:24.1042820Z Collecting jsonschema>=2.6 (from nbformat==5.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 11))
+2026-12-04T23:14:24.1114838Z   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+2026-12-04T23:14:24.1375004Z Collecting jupyter-core!=5.0.*,>=4.12 (from nbformat==5.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 11))
+2026-12-04T23:14:24.1449644Z   Downloading jupyter_core-5.9.1-py3-none-any.whl.metadata (1.5 kB)
+2026-12-04T23:14:24.1644439Z Collecting traitlets>=5.1 (from nbformat==5.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 11))
+2026-12-04T23:14:24.1721954Z   Downloading traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)
+2026-12-04T23:14:24.1963803Z Collecting jupyter-client>=6.1.12 (from nbclient==0.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 12))
+2026-12-04T23:14:24.2039196Z   Downloading jupyter_client-8.10.0-py3-none-any.whl.metadata (8.5 kB)
+2026-12-04T23:14:24.2282473Z Collecting altair!=5.4.0,!=5.4.1,<7,>=5.0.0 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.2354547Z   Downloading altair-6.3.0-py3-none-any.whl.metadata (11 kB)
+2026-12-04T23:14:24.2954802Z Collecting click<9,>=7.0 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.3028652Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-04T23:14:24.3229932Z Collecting pydeck<1,>=0.8.0b4 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.3320146Z   Downloading pydeck-0.9.3-py2.py3-none-any.whl.metadata (4.2 kB)
+2026-12-04T23:14:24.4446101Z Collecting protobuf<8,>=5.26.1 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.4519088Z   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+2026-12-04T23:14:24.5227286Z Collecting pyarrow!=25.0.0,<27,>=12.0.0 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.5306389Z   Downloading pyarrow-26.0.1-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+2026-12-04T23:14:24.5517677Z Collecting requests<3,>=2.27 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.5599348Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-04T23:14:24.5779969Z Collecting typing-extensions<5,>=4.10.0 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.5856583Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-04T23:14:24.6104385Z Collecting starlette<2,>=0.46.0 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.6202053Z   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+2026-12-04T23:14:24.6465433Z Collecting uvicorn<1,>=0.30.0 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.6542513Z   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-04T23:14:24.6752053Z Collecting anyio<5,>=4.0.0 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.6826112Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-04T23:14:24.6999004Z Collecting python-multipart<1,>=0.0.10 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.7075848Z   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+2026-12-04T23:14:24.8397738Z Collecting websockets<18,>=12.0.0 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.8488724Z   Downloading websockets-17.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-04T23:14:24.8642558Z Collecting itsdangerous<3,>=2.1.2 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.8725326Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-04T23:14:24.9434337Z Collecting watchdog<8,>=2.1.5 (from streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.9512257Z   Downloading watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl.metadata (69 kB)
+2026-12-04T23:14:24.9734618Z Collecting jinja2 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:24.9809721Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-04T23:14:25.0135307Z Collecting narwhals>=2.4.0 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:25.0207410Z   Downloading narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
+2026-12-04T23:14:25.1565954Z Collecting idna>=2.8 (from anyio<5,>=4.0.0->streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:25.1667208Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-04T23:14:25.4073788Z Collecting charset_normalizer<4,>=2 (from requests<3,>=2.27->streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:25.4150082Z   Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-04T23:14:25.7143014Z Collecting urllib3<3,>=1.26 (from requests<3,>=2.27->streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:25.7223711Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-04T23:14:25.9380902Z Collecting certifi>=2023.5.7 (from requests<3,>=2.27->streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:25.9456560Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-04T23:14:26.0163135Z Collecting h11>=0.8 (from uvicorn<1,>=0.30.0->streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:26.0390857Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-04T23:14:26.0925880Z Collecting MarkupSafe>=2.0 (from jinja2->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.67.0->-r requirements-app.txt (line 3))
+2026-12-04T23:14:26.1009548Z   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-04T23:14:26.1182378Z Collecting attrs>=22.2.0 (from jsonschema>=2.6->nbformat==5.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 11))
+2026-12-04T23:14:26.1280845Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-04T23:14:26.1683873Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=2.6->nbformat==5.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 11))
+2026-12-04T23:14:26.1762327Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+2026-12-04T23:14:26.1985023Z Collecting referencing>=0.28.4 (from jsonschema>=2.6->nbformat==5.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 11))
+2026-12-04T23:14:26.2069980Z   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+2026-12-04T23:14:26.4099168Z Collecting rpds-py>=0.25.0 (from jsonschema>=2.6->nbformat==5.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 11))
+2026-12-04T23:14:26.4169669Z   Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+2026-12-04T23:14:26.5896830Z Collecting pyzmq>=25.0 (from jupyter-client>=6.1.12->nbclient==0.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 12))
+2026-12-04T23:14:26.5968398Z   Downloading pyzmq-27.3.0-cp312-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-12-04T23:14:26.6504192Z Collecting tornado>=6.4.1 (from jupyter-client>=6.1.12->nbclient==0.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 12))
+2026-12-04T23:14:26.6583890Z   Downloading tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (2.6 kB)
+2026-12-04T23:14:26.7023289Z Collecting platformdirs>=2.5 (from jupyter-core!=5.0.*,>=4.12->nbformat==5.10.4->-r /home/runner/work/SolarEye/SolarEye/requirements.txt (line 11))
+2026-12-04T23:14:26.7094931Z   Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+2026-12-04T23:14:26.7321630Z Downloading numpy-2.3.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-12-04T23:14:26.8915175Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 106.0 MB/s  0:00:00
+2026-12-04T23:14:26.9048257Z Downloading scipy-1.17.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.0 MB)
+2026-12-04T23:14:27.4098444Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.0/35.0 MB 69.1 MB/s  0:00:00
+2026-12-04T23:14:27.4169250Z Downloading opencv_python_headless-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl (60.4 MB)
+2026-12-04T23:14:27.8697976Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.4/60.4 MB 133.4 MB/s  0:00:00
+2026-12-04T23:14:27.8773852Z Downloading scikit_image-0.26.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (13.7 MB)
+2026-12-04T23:14:28.0272540Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 90.8 MB/s  0:00:00
+2026-12-04T23:14:28.0358496Z Downloading matplotlib-3.10.8-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.7 MB)
+2026-12-04T23:14:28.1032073Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 130.7 MB/s  0:00:00
+2026-12-04T23:14:28.1113248Z Downloading pandas-2.2.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.7 MB)
+2026-12-04T23:14:28.2900700Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 70.5 MB/s  0:00:00
+2026-12-04T23:14:28.2970039Z Downloading pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+2026-12-04T23:14:28.3499575Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 131.7 MB/s  0:00:00
+2026-12-04T23:14:28.3571168Z Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+2026-12-04T23:14:28.3658020Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 84.3 MB/s  0:00:00
+2026-12-04T23:14:28.3729321Z Downloading pytest-9.0.2-py3-none-any.whl (374 kB)
+2026-12-04T23:14:28.4469048Z Downloading nbformat-5.10.4-py3-none-any.whl (78 kB)
+2026-12-04T23:14:28.4575421Z Downloading nbclient-0.10.4-py3-none-any.whl (25 kB)
+2026-12-04T23:14:28.4850659Z Downloading streamlit-1.67.0-py3-none-any.whl (11.2 MB)
+2026-12-04T23:14:28.6286864Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.2/11.2 MB 77.6 MB/s  0:00:00
+2026-12-04T23:14:28.6358821Z Downloading altair-6.3.0-py3-none-any.whl (797 kB)
+2026-12-04T23:14:28.6438589Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 797.2/797.2 kB 91.8 MB/s  0:00:00
+2026-12-04T23:14:28.6510028Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-04T23:14:28.6608143Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-04T23:14:28.6699581Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-04T23:14:28.7398837Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-04T23:14:28.7489847Z Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+2026-12-04T23:14:28.7602399Z Downloading pyarrow-26.0.1-cp313-cp313-manylinux_2_28_x86_64.whl (55.0 MB)
+2026-12-04T23:14:29.2246868Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 118.5 MB/s  0:00:00
+2026-12-04T23:14:29.2324165Z Downloading pydeck-0.9.3-py2.py3-none-any.whl (11.4 MB)
+2026-12-04T23:14:29.3323748Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.4/11.4 MB 114.6 MB/s  0:00:00
+2026-12-04T23:14:29.3401403Z Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+2026-12-04T23:14:29.3547654Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-04T23:14:29.3709931Z Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+2026-12-04T23:14:29.3843904Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-04T23:14:29.3939394Z Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+2026-12-04T23:14:29.4116549Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-04T23:14:29.4266688Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-04T23:14:29.4362413Z Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+2026-12-04T23:14:29.4473736Z Downloading watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl (116 kB)
+2026-12-04T23:14:29.5065353Z Downloading websockets-17.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-04T23:14:29.5173398Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-04T23:14:29.5275837Z Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (384 kB)
+2026-12-04T23:14:29.5394209Z Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+2026-12-04T23:14:29.5491602Z Downloading fastjsonschema-2.22.3-py3-none-any.whl (28 kB)
+2026-12-04T23:14:29.5713532Z Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+2026-12-04T23:14:29.6691624Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 68.7 MB/s  0:00:00
+2026-12-04T23:14:29.6763945Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-04T23:14:29.6859826Z Downloading imageio-2.38.2-py3-none-any.whl (328 kB)
+2026-12-04T23:14:29.6977600Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-04T23:14:29.7075217Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-04T23:14:29.7192153Z Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+2026-12-04T23:14:29.7306801Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-04T23:14:29.7879678Z Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+2026-12-04T23:14:29.7973114Z Downloading jupyter_client-8.10.0-py3-none-any.whl (110 kB)
+2026-12-04T23:14:29.8090665Z Downloading jupyter_core-5.9.1-py3-none-any.whl (29 kB)
+2026-12-04T23:14:29.8202792Z Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+2026-12-04T23:14:29.8418208Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 63.3 MB/s  0:00:00
+2026-12-04T23:14:29.8490166Z Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+2026-12-04T23:14:29.8590843Z Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+2026-12-04T23:14:29.8691350Z Downloading narwhals-2.30.0-py3-none-any.whl (510 kB)
+2026-12-04T23:14:29.8815072Z Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+2026-12-04T23:14:29.9340471Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 37.4 MB/s  0:00:00
+2026-12-04T23:14:29.9439917Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-04T23:14:29.9542022Z Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+2026-12-04T23:14:29.9648614Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-04T23:14:29.9790791Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 95.7 MB/s  0:00:00
+2026-12-04T23:14:29.9867041Z Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+2026-12-04T23:14:30.0132496Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-04T23:14:30.0236691Z Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-12-04T23:14:30.0358707Z Downloading pyzmq-27.3.0-cp312-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (855 kB)
+2026-12-04T23:14:30.0581547Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 855.2/855.2 kB 29.8 MB/s  0:00:00
+2026-12-04T23:14:30.0661359Z Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+2026-12-04T23:14:30.0774387Z Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (370 kB)
+2026-12-04T23:14:30.0909423Z Downloading tifffile-2026.11.26-py3-none-any.whl (281 kB)
+2026-12-04T23:14:30.1060218Z Downloading tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (542 kB)
+2026-12-04T23:14:30.1129598Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 542.5/542.5 kB 60.0 MB/s  0:00:00
+2026-12-04T23:14:30.1202290Z Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+2026-12-04T23:14:30.1305990Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-04T23:14:30.6496472Z Installing collected packages: pytz, websockets, watchdog, urllib3, tzdata, typing-extensions, traitlets, tornado, rpds-py, pyzmq, PyYAML, python-multipart, pyparsing, pygments, pyarrow, protobuf, pluggy, platformdirs, pillow, packaging, numpy, networkx, narwhals, MarkupSafe, kiwisolver, itsdangerous, iniconfig, idna, h11, fonttools, fastjsonschema, cycler, click, charset_normalizer, certifi, attrs, uvicorn, tifffile, scipy, requests, referencing, python-dateutil, pytest, opencv-python-headless, lazy-loader, jupyter-core, jinja2, imageio, contourpy, anyio, starlette, scikit-image, pydeck, pandas, matplotlib, jupyter-client, jsonschema-specifications, jsonschema, nbformat, altair, streamlit, nbclient
+2026-12-04T23:14:54.0144938Z 
+2026-12-04T23:14:54.0193218Z Successfully installed MarkupSafe-3.0.4 PyYAML-6.0.3 altair-6.3.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 contourpy-1.4.0 cycler-0.12.1 fastjsonschema-2.22.3 fonttools-4.69.1 h11-0.16.0 idna-3.21 imageio-2.38.2 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-client-8.10.0 jupyter-core-5.9.1 kiwisolver-1.5.1 lazy-loader-0.6 matplotlib-3.10.8 narwhals-2.30.0 nbclient-0.10.4 nbformat-5.10.4 networkx-3.7 numpy-2.3.5 opencv-python-headless-4.13.0.92 packaging-26.4 pandas-2.2.3 pillow-12.3.0 platformdirs-4.14.9 pluggy-1.7.0 protobuf-7.36.2 pyarrow-26.0.1 pydeck-0.9.3 pygments-2.21.0 pyparsing-3.3.3 pytest-9.0.2 python-dateutil-4.0.0 python-multipart-0.0.34 pytz-2026.6 pyzmq-27.3.0 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 scikit-image-0.26.0 scipy-1.17.0 starlette-1.10.0 streamlit-1.67.0 tifffile-2026.11.26 tornado-6.6.2 traitlets-5.16.1 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.55.0 watchdog-7.1.1 websockets-17.4
+2026-12-04T23:14:54.4028388Z ##[group]Run python - << 'EOF'
+2026-12-04T23:14:54.4028676Z [36;1mpython - << 'EOF'[0m
+2026-12-04T23:14:54.4028887Z [36;1mfrom pathlib import Path[0m
+2026-12-04T23:14:54.4029102Z [36;1mimport sys[0m
+2026-12-04T23:14:54.4029277Z [36;1m[0m
+2026-12-04T23:14:54.4029437Z [36;1merrors = [][0m
+2026-12-04T23:14:54.4029715Z [36;1mforbidden = ("torch", "tensorflow", "keras", "timm", "ultralytics")[0m
+2026-12-04T23:14:54.4030065Z [36;1mfor folder in ("src", "data", "tests", "app"):[0m
+2026-12-04T23:14:54.4030363Z [36;1m    for path in sorted(Path(folder).rglob("*.py")):[0m
+2026-12-04T23:14:54.4030835Z [36;1m        text = path.read_text(encoding="utf-8")[0m
+2026-12-04T23:14:54.4031148Z [36;1m        for lineno, line in enumerate(text.splitlines(), start=1):[0m
+2026-12-04T23:14:54.4031436Z [36;1m            if len(line) > 95:[0m
+2026-12-04T23:14:54.4031716Z [36;1m                errors.append(f"{path}:{lineno} len={len(line)} > 95")[0m
+2026-12-04T23:14:54.4032083Z [36;1m            if line.lstrip().startswith(("import ", "from ")):[0m
+2026-12-04T23:14:54.4032363Z [36;1m                for pkg in forbidden:[0m
+2026-12-04T23:14:54.4032624Z [36;1m                    if f" {pkg}" in line or f"{pkg}." in line:[0m
+2026-12-04T23:14:54.4032963Z [36;1m                        errors.append(f"{path}:{lineno} forbidden ML import {pkg}")[0m
+2026-12-04T23:14:54.4033278Z [36;1mif errors:[0m
+2026-12-04T23:14:54.4033467Z [36;1m    print("\n".join(errors))[0m
+2026-12-04T23:14:54.4033686Z [36;1m    sys.exit(1)[0m
+2026-12-04T23:14:54.4033942Z [36;1mprint("Line-length and zero-ML policy checks passed.")[0m
+2026-12-04T23:14:54.4034214Z [36;1mEOF[0m
+2026-12-04T23:14:54.4065967Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:14:54.4066183Z env:
+2026-12-04T23:14:54.4066633Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.4066987Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-04T23:14:54.4067345Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.4067659Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.4067968Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.4068272Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-04T23:14:54.4068544Z ##[endgroup]
+2026-12-04T23:14:54.4334265Z Line-length and zero-ML policy checks passed.
+2026-12-04T23:14:54.4401059Z ##[group]Run python -m compileall -q src data tests app
+2026-12-04T23:14:54.4401405Z [36;1mpython -m compileall -q src data tests app[0m
+2026-12-04T23:14:54.4433524Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:14:54.4433778Z env:
+2026-12-04T23:14:54.4434015Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.4434366Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-04T23:14:54.4434703Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.4435018Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.4435319Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.4435617Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-04T23:14:54.4435881Z ##[endgroup]
+2026-12-04T23:14:54.5417140Z ##[group]Run python -m pytest -v --junitxml=evidence/ci_tests.xml
+2026-12-04T23:14:54.5417540Z [36;1mpython -m pytest -v --junitxml=evidence/ci_tests.xml[0m
+2026-12-04T23:14:54.5449198Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:14:54.5449404Z env:
+2026-12-04T23:14:54.5449625Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.5449969Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-04T23:14:54.5450322Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.5450629Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.5450931Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:14:54.5451228Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-04T23:14:54.5451488Z ##[endgroup]
+2026-12-04T23:14:56.0595697Z ============================= test session starts ==============================
+2026-12-04T23:14:56.0597158Z platform linux -- Python 3.13.18, pytest-9.0.2, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+2026-12-04T23:14:56.0597788Z cachedir: .pytest_cache
+2026-12-04T23:14:56.0598114Z rootdir: /home/runner/work/SolarEye/SolarEye
+2026-12-04T23:14:56.0598491Z configfile: pytest.ini
+2026-12-04T23:14:56.0598781Z testpaths: tests
+2026-12-04T23:14:56.0599086Z plugins: anyio-4.16.0, platformdirs-4.14.9
+2026-12-04T23:14:58.1538442Z collecting ... collected 176 items
+2026-12-04T23:14:58.1538770Z 
+2026-12-04T23:14:58.1605527Z tests/test_baselines.py::TestBaselines::test_baseline_0_detects_dark_defect_below_127 PASSED [  0%]
+2026-12-04T23:14:58.1622708Z tests/test_baselines.py::TestBaselines::test_baseline_1_removes_isolated_1px_speckle PASSED [  1%]
+2026-12-04T23:14:58.1751049Z tests/test_baselines.py::TestBaselines::test_evaluate_manifest_integration_on_synthetic_dev_split PASSED [  1%]
+2026-12-04T23:14:58.1761628Z tests/test_bonus_evidence.py::test_rank_auc PASSED                       [  2%]
+2026-12-04T23:14:58.1781493Z tests/test_bonus_evidence.py::test_speed_reference PASSED                [  2%]
+2026-12-04T23:14:58.1884036Z tests/test_bonus_evidence.py::test_demo_inference_hook PASSED            [  3%]
+2026-12-04T23:14:58.1895981Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-empty-shape0] PASSED [  3%]
+2026-12-04T23:14:58.1905905Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-empty-shape1] PASSED [  4%]
+2026-12-04T23:14:58.1918405Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-empty-shape2] PASSED [  5%]
+2026-12-04T23:14:58.3089978Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-empty-shape3] PASSED [  5%]
+2026-12-04T23:14:58.3100561Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-full-shape0] PASSED [  6%]
+2026-12-04T23:14:58.3111117Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-full-shape1] PASSED [  6%]
+2026-12-04T23:14:58.3120550Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-full-shape2] PASSED [  7%]
+2026-12-04T23:14:58.3155721Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-full-shape3] PASSED [  7%]
+2026-12-04T23:14:58.3165451Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-sparse-shape0] PASSED [  8%]
+2026-12-04T23:14:58.3175311Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-sparse-shape1] PASSED [  9%]
+2026-12-04T23:14:58.3187461Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-sparse-shape2] PASSED [  9%]
+2026-12-04T23:14:58.3333225Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-sparse-shape3] PASSED [ 10%]
+2026-12-04T23:14:58.3343997Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-checkerboard-shape0] PASSED [ 10%]
+2026-12-04T23:14:58.3353498Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-checkerboard-shape1] PASSED [ 11%]
+2026-12-04T23:14:58.3368264Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-checkerboard-shape2] PASSED [ 11%]
+2026-12-04T23:14:58.8507881Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[rle-checkerboard-shape3] PASSED [ 12%]
+2026-12-04T23:14:58.8522336Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-empty-shape0] PASSED [ 13%]
+2026-12-04T23:14:58.8532732Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-empty-shape1] PASSED [ 13%]
+2026-12-04T23:14:58.8542954Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-empty-shape2] PASSED [ 14%]
+2026-12-04T23:14:58.8587868Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-empty-shape3] PASSED [ 14%]
+2026-12-04T23:14:58.8599542Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-full-shape0] PASSED [ 15%]
+2026-12-04T23:14:58.8609531Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-full-shape1] PASSED [ 15%]
+2026-12-04T23:14:58.8619247Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-full-shape2] PASSED [ 16%]
+2026-12-04T23:14:58.8657745Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-full-shape3] PASSED [ 17%]
+2026-12-04T23:14:58.8687427Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-sparse-shape0] PASSED [ 17%]
+2026-12-04T23:14:58.8688233Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-sparse-shape1] PASSED [ 18%]
+2026-12-04T23:14:58.8688943Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-sparse-shape2] PASSED [ 18%]
+2026-12-04T23:14:58.9006054Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-sparse-shape3] PASSED [ 19%]
+2026-12-04T23:14:58.9018984Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-checkerboard-shape0] PASSED [ 19%]
+2026-12-04T23:14:58.9030474Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-checkerboard-shape1] PASSED [ 20%]
+2026-12-04T23:14:58.9047910Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-checkerboard-shape2] PASSED [ 21%]
+2026-12-04T23:14:59.5129369Z tests/test_bonus_v2.py::test_actual_codec_roundtrip[huffman-checkerboard-shape3] PASSED [ 21%]
+2026-12-04T23:14:59.5140042Z tests/test_bonus_v2.py::test_roc_auc_rank_ties PASSED                    [ 22%]
+2026-12-04T23:14:59.5152939Z tests/test_bonus_v2.py::test_local_statistic_response_equivalence[shape0] PASSED [ 22%]
+2026-12-04T23:14:59.5364750Z tests/test_bonus_v2.py::test_local_statistic_response_equivalence[shape1] PASSED [ 23%]
+2026-12-04T23:14:59.5375298Z tests/test_classical_v2.py::test_reflect_median[3-shape0] PASSED         [ 23%]
+2026-12-04T23:14:59.5384648Z tests/test_classical_v2.py::test_reflect_median[3-shape1] PASSED         [ 24%]
+2026-12-04T23:14:59.5394488Z tests/test_classical_v2.py::test_reflect_median[3-shape2] PASSED         [ 25%]
+2026-12-04T23:14:59.5403489Z tests/test_classical_v2.py::test_reflect_median[5-shape0] PASSED         [ 25%]
+2026-12-04T23:14:59.5412239Z tests/test_classical_v2.py::test_reflect_median[5-shape1] PASSED         [ 26%]
+2026-12-04T23:14:59.5423802Z tests/test_classical_v2.py::test_reflect_median[5-shape2] PASSED         [ 26%]
+2026-12-04T23:14:59.5432771Z tests/test_classical_v2.py::test_reflect_median[7-shape0] PASSED         [ 27%]
+2026-12-04T23:14:59.5441755Z tests/test_classical_v2.py::test_reflect_median[7-shape1] PASSED         [ 27%]
+2026-12-04T23:14:59.5454198Z tests/test_classical_v2.py::test_reflect_median[7-shape2] PASSED         [ 28%]
+2026-12-04T23:14:59.5466397Z tests/test_classical_v2.py::test_reconstruction_library[0] PASSED        [ 28%]
+2026-12-04T23:14:59.5478831Z tests/test_classical_v2.py::test_reconstruction_library[1] PASSED        [ 29%]
+2026-12-04T23:14:59.5491043Z tests/test_classical_v2.py::test_reconstruction_library[2] PASSED        [ 30%]
+2026-12-04T23:14:59.5502263Z tests/test_classical_v2.py::test_reconstruction_library[3] PASSED        [ 30%]
+2026-12-04T23:14:59.5513214Z tests/test_classical_v2.py::test_reconstruction_library[4] PASSED        [ 31%]
+2026-12-04T23:14:59.5526898Z tests/test_classical_v2.py::test_reconstruction_library[5] PASSED        [ 31%]
+2026-12-04T23:14:59.5541559Z tests/test_classical_v2.py::test_reconstruction_library[6] PASSED        [ 32%]
+2026-12-04T23:14:59.5553215Z tests/test_classical_v2.py::test_reconstruction_library[7] PASSED        [ 32%]
+2026-12-04T23:14:59.5569165Z tests/test_classical_v2.py::test_hysteresis_backends[0] PASSED           [ 33%]
+2026-12-04T23:14:59.5587004Z tests/test_classical_v2.py::test_hysteresis_backends[1] PASSED           [ 34%]
+2026-12-04T23:14:59.5598327Z tests/test_classical_v2.py::test_hysteresis_backends[2] PASSED           [ 34%]
+2026-12-04T23:14:59.5613199Z tests/test_classical_v2.py::test_hysteresis_backends[3] PASSED           [ 35%]
+2026-12-04T23:14:59.5629023Z tests/test_classical_v2.py::test_hysteresis_backends[4] PASSED           [ 35%]
+2026-12-04T23:14:59.5636863Z tests/test_classical_v2.py::test_thin_crack_survives_reconstruction PASSED [ 36%]
+2026-12-04T23:14:59.5651942Z tests/test_classical_v2.py::test_constant_residual_and_no_defect[directional] PASSED [ 36%]
+2026-12-04T23:14:59.5667001Z tests/test_classical_v2.py::test_constant_residual_and_no_defect[blackhat] PASSED [ 37%]
+2026-12-04T23:14:59.5687170Z tests/test_classical_v2.py::test_constant_residual_and_no_defect[combined] PASSED [ 38%]
+2026-12-04T23:14:59.5717219Z tests/test_classical_v2.py::test_constant_residual_and_no_defect[gaussian] PASSED [ 38%]
+2026-12-04T23:14:59.5727213Z tests/test_classical_v2.py::test_constant_residual_and_no_defect[tophat] PASSED [ 39%]
+2026-12-04T23:14:59.5727906Z tests/test_classical_v2.py::test_dark_spot_directional_response PASSED   [ 39%]
+2026-12-04T23:14:59.5728540Z tests/test_classical_v2.py::test_invalid_marker PASSED                   [ 40%]
+2026-12-04T23:14:59.5733742Z tests/test_compression.py::TestCompression::test_rle_and_huffman_round_trip_and_ratio PASSED [ 40%]
+2026-12-04T23:14:59.5819659Z tests/test_contracts.py::TestRepositoryContracts::test_all_yaml_configs_load_and_honor_contracts PASSED [ 41%]
+2026-12-04T23:14:59.5827727Z tests/test_contracts.py::TestRepositoryContracts::test_experiment_log_header_schema PASSED [ 42%]
+2026-12-04T23:14:59.5834841Z tests/test_contracts.py::TestRepositoryContracts::test_invalid_config_values_raise_value_error PASSED [ 42%]
+2026-12-04T23:14:59.6002652Z tests/test_contracts.py::TestRepositoryContracts::test_streamlit_app_helpers_smoke PASSED [ 43%]
+2026-12-04T23:14:59.6052511Z tests/test_contracts.py::TestRepositoryContracts::test_validate_dataset_catches_mismatch_missing_and_rgb_masks PASSED [ 43%]
+2026-12-04T23:14:59.6079018Z tests/test_contracts.py::TestRepositoryContracts::test_validate_dataset_on_synthetic_el_samples PASSED [ 44%]
+2026-12-04T23:15:00.6137853Z tests/test_dashboard.py::test_real_example_processing_and_downloads PASSED [ 44%]
+2026-12-04T23:15:00.6146384Z tests/test_data.py::TestDataModule::test_bgr_to_rgb_swaps_outer_channels PASSED [ 45%]
+2026-12-04T23:15:00.6355712Z tests/test_data.py::TestDataModule::test_invalid_corrupt_and_mismatched_dimensions_raise PASSED [ 46%]
+2026-12-04T23:15:00.6367143Z tests/test_data.py::TestDataModule::test_load_image_grayscale_returns_2d_uint8 PASSED [ 46%]
+2026-12-04T23:15:00.6386533Z tests/test_data.py::TestDataModule::test_load_mask_decodes_gray_rgb_palette_and_nearest PASSED [ 47%]
+2026-12-04T23:15:00.6400948Z tests/test_data.py::TestDataModule::test_noise_generators_are_deterministic_and_bounded PASSED [ 47%]
+2026-12-04T23:15:00.6432383Z tests/test_data.py::TestDataModule::test_split_preserves_official_and_blocks_sha_leakage PASSED [ 48%]
+2026-12-04T23:15:00.6443605Z tests/test_enhancement.py::TestEnhancement::test_convolve2d_identity_kernel_reflect PASSED [ 48%]
+2026-12-04T23:15:00.6453819Z tests/test_enhancement.py::TestEnhancement::test_convolve2d_matches_opencv_reflect101 PASSED [ 49%]
+2026-12-04T23:15:00.6461817Z tests/test_enhancement.py::TestEnhancement::test_histogram_equalization_matches_opencv PASSED [ 50%]
+2026-12-04T23:15:00.6482607Z tests/test_enhancement.py::TestEnhancement::test_point_and_spatial_ops_on_constant_and_small_images PASSED [ 50%]
+2026-12-04T23:15:00.6488888Z tests/test_extended_metrics.py::test_manual_confusion PASSED             [ 51%]
+2026-12-04T23:15:00.6496950Z tests/test_extended_metrics.py::test_shared_metric_consistency[0] PASSED [ 51%]
+2026-12-04T23:15:00.6504579Z tests/test_extended_metrics.py::test_shared_metric_consistency[1] PASSED [ 52%]
+2026-12-04T23:15:00.6511602Z tests/test_extended_metrics.py::test_shared_metric_consistency[2] PASSED [ 52%]
+2026-12-04T23:15:00.6518965Z tests/test_extended_metrics.py::test_shared_metric_consistency[3] PASSED [ 53%]
+2026-12-04T23:15:00.6525897Z tests/test_extended_metrics.py::test_shared_metric_consistency[4] PASSED [ 53%]
+2026-12-04T23:15:00.6533096Z tests/test_extended_metrics.py::test_shared_metric_consistency[5] PASSED [ 54%]
+2026-12-04T23:15:00.6540291Z tests/test_extended_metrics.py::test_shared_metric_consistency[6] PASSED [ 55%]
+2026-12-04T23:15:00.6547507Z tests/test_extended_metrics.py::test_shared_metric_consistency[7] PASSED [ 55%]
+2026-12-04T23:15:00.6554346Z tests/test_extended_metrics.py::test_shared_metric_consistency[8] PASSED [ 56%]
+2026-12-04T23:15:00.6561481Z tests/test_extended_metrics.py::test_shared_metric_consistency[9] PASSED [ 56%]
+2026-12-04T23:15:00.6567581Z tests/test_extended_metrics.py::test_empty_metrics PASSED                [ 57%]
+2026-12-04T23:15:00.6590100Z tests/test_final_integration.py::test_canonical_all_pipeline_contracts[baseline_0] PASSED [ 57%]
+2026-12-04T23:15:00.6618693Z tests/test_final_integration.py::test_canonical_all_pipeline_contracts[baseline_1] PASSED [ 58%]
+2026-12-04T23:15:00.6662370Z tests/test_final_integration.py::test_canonical_all_pipeline_contracts[pipeline_a] PASSED [ 59%]
+2026-12-04T23:15:00.6700438Z tests/test_final_integration.py::test_canonical_all_pipeline_contracts[pipeline_b] PASSED [ 59%]
+2026-12-04T23:15:00.6796219Z tests/test_final_integration.py::test_canonical_all_pipeline_contracts[pipeline_c] PASSED [ 60%]
+2026-12-04T23:15:00.6862516Z tests/test_final_integration.py::test_canonical_all_pipeline_contracts[pipeline_d] PASSED [ 60%]
+2026-12-04T23:15:00.6873683Z tests/test_final_integration.py::test_library_median_border_extremes[shape0] PASSED [ 61%]
+2026-12-04T23:15:00.6883173Z tests/test_final_integration.py::test_library_median_border_extremes[shape1] PASSED [ 61%]
+2026-12-04T23:15:00.6896381Z tests/test_final_integration.py::test_library_median_border_extremes[shape2] PASSED [ 62%]
+2026-12-04T23:15:00.6906560Z tests/test_final_integration.py::test_ui_actual_compression[False] PASSED [ 63%]
+2026-12-04T23:15:00.6915840Z tests/test_final_integration.py::test_ui_actual_compression[True] PASSED [ 63%]
+2026-12-04T23:15:00.6922808Z tests/test_final_integration.py::test_experimental_decision[0-0-No region] PASSED [ 64%]
+2026-12-04T23:15:00.6929610Z tests/test_final_integration.py::test_experimental_decision[5-0.2-Localized] PASSED [ 64%]
+2026-12-04T23:15:00.6935895Z tests/test_final_integration.py::test_experimental_decision[30-1.0-Extended] PASSED [ 65%]
+2026-12-04T23:15:00.6943492Z tests/test_final_integration.py::test_byte_freeze_identity PASSED        [ 65%]
+2026-12-04T23:15:00.6955553Z tests/test_frequency.py::TestFrequencyDomain::test_all_pass_and_homomorphic_filtering PASSED [ 66%]
+2026-12-04T23:15:00.6964962Z tests/test_frequency.py::TestFrequencyDomain::test_dft2_and_idft2_numpy_match_fft2 PASSED [ 67%]
+2026-12-04T23:15:00.6974256Z tests/test_frequency.py::TestFrequencyDomain::test_ideal_butterworth_gaussian_and_notch_masks PASSED [ 67%]
+2026-12-04T23:15:00.6981340Z tests/test_image_analysis.py::test_quantization_lattice_and_fixed_endpoints[2] PASSED [ 68%]
+2026-12-04T23:15:00.6989146Z tests/test_image_analysis.py::test_quantization_lattice_and_fixed_endpoints[4] PASSED [ 68%]
+2026-12-04T23:15:00.6995383Z tests/test_image_analysis.py::test_quantization_lattice_and_fixed_endpoints[8] PASSED [ 69%]
+2026-12-04T23:15:00.7001818Z tests/test_image_analysis.py::test_quantization_lattice_and_fixed_endpoints[16] PASSED [ 69%]
+2026-12-04T23:15:00.7008396Z tests/test_image_analysis.py::test_quantization_lattice_and_fixed_endpoints[32] PASSED [ 70%]
+2026-12-04T23:15:00.7014638Z tests/test_image_analysis.py::test_quantization_lattice_and_fixed_endpoints[64] PASSED [ 71%]
+2026-12-04T23:15:00.7021226Z tests/test_image_analysis.py::test_quantization_lattice_and_fixed_endpoints[128] PASSED [ 71%]
+2026-12-04T23:15:00.7028146Z tests/test_image_analysis.py::test_quantization_lattice_and_fixed_endpoints[256] PASSED [ 72%]
+2026-12-04T23:15:00.7034794Z tests/test_image_analysis.py::test_sampling_hand_example_and_alignment PASSED [ 72%]
+2026-12-04T23:15:00.7041141Z tests/test_image_analysis.py::test_invalid_quantization_rejected[1] PASSED [ 73%]
+2026-12-04T23:15:00.7047113Z tests/test_image_analysis.py::test_invalid_quantization_rejected[257] PASSED [ 73%]
+2026-12-04T23:15:00.7052798Z tests/test_image_analysis.py::test_invalid_quantization_rejected[4.5] PASSED [ 74%]
+2026-12-04T23:15:00.7063035Z tests/test_image_analysis.py::test_invalid_scale_rejected[0] PASSED      [ 75%]
+2026-12-04T23:15:00.7069174Z tests/test_image_analysis.py::test_invalid_scale_rejected[-0.5] PASSED   [ 75%]
+2026-12-04T23:15:00.7074818Z tests/test_image_analysis.py::test_invalid_scale_rejected[1.1] PASSED    [ 76%]
+2026-12-04T23:15:00.7081331Z tests/test_image_analysis.py::test_invalid_scale_rejected[nan] PASSED    [ 76%]
+2026-12-04T23:15:00.7093109Z tests/test_metrics.py::TestMetrics::test_empty_mask_edge_cases_and_invalid_inputs PASSED [ 77%]
+2026-12-04T23:15:00.7101148Z tests/test_metrics.py::TestMetrics::test_iou_dice_precision_recall_hand_worked PASSED [ 77%]
+2026-12-04T23:15:00.7108092Z tests/test_metrics.py::TestMetrics::test_mse_and_psnr_hand_worked_4x4 PASSED [ 78%]
+2026-12-04T23:15:00.7114092Z tests/test_metrics.py::TestMetrics::test_mse_avoids_uint8_wraparound PASSED [ 78%]
+2026-12-04T23:15:00.7121421Z tests/test_metrics.py::TestMetrics::test_psnr_identical_images_returns_inf PASSED [ 79%]
+2026-12-04T23:15:00.7130985Z tests/test_morphology.py::TestMorphology::test_erosion_and_dilation_hand_worked_5x5 PASSED [ 80%]
+2026-12-04T23:15:00.7148149Z tests/test_morphology.py::TestMorphology::test_hole_fill_pruning_boundary_and_quantification PASSED [ 80%]
+2026-12-04T23:15:00.7173375Z tests/test_morphology.py::TestMorphology::test_numpy_erosion_dilation_opening_closing_match_opencv PASSED [ 81%]
+2026-12-04T23:15:00.7182338Z tests/test_packed_masks.py::test_roundtrip[mask0-rle] PASSED             [ 81%]
+2026-12-04T23:15:00.7191182Z tests/test_packed_masks.py::test_roundtrip[mask0-huffman] PASSED         [ 82%]
+2026-12-04T23:15:00.7198987Z tests/test_packed_masks.py::test_roundtrip[mask1-rle] PASSED             [ 82%]
+2026-12-04T23:15:00.7207205Z tests/test_packed_masks.py::test_roundtrip[mask1-huffman] PASSED         [ 83%]
+2026-12-04T23:15:00.7215671Z tests/test_packed_masks.py::test_roundtrip[mask2-rle] PASSED             [ 84%]
+2026-12-04T23:15:00.7224947Z tests/test_packed_masks.py::test_roundtrip[mask2-huffman] PASSED         [ 84%]
+2026-12-04T23:15:00.7233692Z tests/test_packed_masks.py::test_roundtrip[mask3-rle] PASSED             [ 85%]
+2026-12-04T23:15:00.7244470Z tests/test_packed_masks.py::test_roundtrip[mask3-huffman] PASSED         [ 85%]
+2026-12-04T23:15:00.7251149Z tests/test_packed_masks.py::test_reject_nonbinary PASSED                 [ 86%]
+2026-12-04T23:15:01.0270169Z tests/test_pipelines_and_cli.py::TestPipelinesAndCLI::test_cli_single_image_and_failure_analysis PASSED [ 86%]
+2026-12-04T23:15:01.0394254Z tests/test_pipelines_and_cli.py::TestPipelinesAndCLI::test_pipelines_a_b_c_end_to_end PASSED [ 87%]
+2026-12-04T23:15:01.0408889Z tests/test_refined_pipeline.py::test_sauvola_integral_and_box_filter[3-shape0] PASSED [ 88%]
+2026-12-04T23:15:01.0425330Z tests/test_refined_pipeline.py::test_sauvola_integral_and_box_filter[3-shape1] PASSED [ 88%]
+2026-12-04T23:15:01.1028399Z tests/test_refined_pipeline.py::test_sauvola_integral_and_box_filter[3-shape2] PASSED [ 89%]
+2026-12-04T23:15:01.1042554Z tests/test_refined_pipeline.py::test_sauvola_integral_and_box_filter[15-shape0] PASSED [ 89%]
+2026-12-04T23:15:01.1060164Z tests/test_refined_pipeline.py::test_sauvola_integral_and_box_filter[15-shape1] PASSED [ 90%]
+2026-12-04T23:15:01.1753244Z tests/test_refined_pipeline.py::test_sauvola_integral_and_box_filter[15-shape2] PASSED [ 90%]
+2026-12-04T23:15:01.1767915Z tests/test_refined_pipeline.py::test_sauvola_integral_and_box_filter[25-shape0] PASSED [ 91%]
+2026-12-04T23:15:01.1786669Z tests/test_refined_pipeline.py::test_sauvola_integral_and_box_filter[25-shape1] PASSED [ 92%]
+2026-12-04T23:15:01.2503066Z tests/test_refined_pipeline.py::test_sauvola_integral_and_box_filter[25-shape2] PASSED [ 92%]
+2026-12-04T23:15:01.2581788Z tests/test_refined_pipeline.py::test_refined_c_no_gt_and_export PASSED   [ 93%]
+2026-12-04T23:15:01.2591544Z tests/test_refined_pipeline.py::test_invalid_upload PASSED               [ 93%]
+2026-12-04T23:15:01.2602408Z tests/test_restoration.py::TestRestoration::test_alpha_trimmed_mean_rejects_salt_and_pepper_pair PASSED [ 94%]
+2026-12-04T23:15:01.2615946Z tests/test_restoration.py::TestRestoration::test_median_filter_removes_spike_and_matches_scipy PASSED [ 94%]
+2026-12-04T23:15:01.2632329Z tests/test_restoration.py::TestRestoration::test_order_stat_gaussian_bilateral_and_wiener PASSED [ 95%]
+2026-12-04T23:15:01.2657146Z tests/test_segmentation.py::TestSegmentation::test_edges_hough_roi_and_busbar_suppression PASSED [ 96%]
+2026-12-04T23:15:01.2667190Z tests/test_segmentation.py::TestSegmentation::test_otsu_matches_opencv_on_textured_array PASSED [ 96%]
+2026-12-04T23:15:01.2674918Z tests/test_segmentation.py::TestSegmentation::test_otsu_separates_bimodal_dark_defect_patch PASSED [ 97%]
+2026-12-04T23:15:01.2683826Z tests/test_segmentation.py::TestSegmentation::test_sauvola_and_adaptive_recover_crack_under_gradient PASSED [ 97%]
+2026-12-04T23:15:01.2694729Z tests/test_segmentation.py::TestSegmentation::test_sobel_matches_opencv_and_highlights_vertical_edge PASSED [ 98%]
+2026-12-04T23:15:01.2728535Z tests/test_supplementary_evidence.py::test_patch_verification PASSED     [ 98%]
+2026-12-04T23:15:01.2766569Z tests/test_supplementary_evidence.py::test_one_factor_variants PASSED    [ 99%]
+2026-12-04T23:15:04.4676015Z tests/test_supplementary_evidence.py::test_export_and_dev_smoke PASSED   [100%]
+2026-12-04T23:15:04.4676642Z 
+2026-12-04T23:15:04.4676943Z - generated xml file: /home/runner/work/SolarEye/SolarEye/evidence/ci_tests.xml -
+2026-12-04T23:15:04.4677618Z ============================= 176 passed in 7.76s ==============================
+2026-12-04T23:15:04.9997628Z ##[group]Run actions/upload-artifact@v4
+2026-12-04T23:15:04.9997880Z with:
+2026-12-04T23:15:04.9998064Z   name: pytest-results
+2026-12-04T23:15:04.9998253Z   path: evidence/ci_tests.xml
+2026-12-04T23:15:04.9998455Z   if-no-files-found: warn
+2026-12-04T23:15:04.9998646Z   compression-level: 6
+2026-12-04T23:15:04.9998843Z   overwrite: false
+2026-12-04T23:15:04.9999018Z   include-hidden-files: false
+2026-12-04T23:15:04.9999209Z env:
+2026-12-04T23:15:04.9999411Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:15:04.9999751Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-04T23:15:05.0000086Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:15:05.0000383Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:15:05.0000844Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-04T23:15:05.0001145Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-04T23:15:05.0001446Z ##[endgroup]
+2026-12-04T23:15:05.1498857Z (node:2305) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T23:15:05.1499756Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T23:15:05.1540391Z With the provided path, there will be 1 file uploaded
+2026-12-04T23:15:05.1557306Z Artifact name is valid!
+2026-12-04T23:15:05.1587555Z Root directory input is valid!
+2026-12-04T23:15:05.5313861Z Beginning upload of artifact content to blob storage
+2026-12-04T23:15:05.5508664Z (node:2305) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T23:15:05.8187666Z Uploaded bytes 2669
+2026-12-04T23:15:05.8921614Z Finished uploading artifact content to blob storage!
+2026-12-04T23:15:05.8922364Z SHA256 digest of uploaded artifact zip is b4430e798fa6258988b427b9454647cb3657c8251303204422461be1f7853ae7
+2026-12-04T23:15:05.8923002Z Finalizing artifact upload
+2026-12-04T23:15:06.3277357Z Artifact pytest-results.zip successfully finalized. Artifact ID 15899033822
+2026-12-04T23:15:06.3278164Z Artifact pytest-results has been successfully uploaded! Final size is 2669 bytes. Artifact ID is 15899033822
+2026-12-04T23:15:06.3278838Z Artifact download URL: https://github.com/mariam123ahmed/SolarEye/actions/runs/47445066987/artifacts/15899033822
+2026-12-04T23:15:06.3452639Z Post job cleanup.
+2026-12-04T23:15:06.4486754Z (node:2317) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T23:15:06.4487407Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T23:15:06.4650998Z Post job cleanup.
+2026-12-04T23:15:06.5487443Z [command]/usr/bin/git version
+2026-12-04T23:15:06.5524249Z git version 2.56.1
+2026-12-04T23:15:06.5561791Z Temporarily overriding HOME='/home/runner/work/_temp/2cb492ae-545f-4fc7-918f-11d508c941e3' before making global git config changes
+2026-12-04T23:15:06.5563050Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T23:15:06.5568653Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SolarEye/SolarEye
+2026-12-04T23:15:06.5625795Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T23:15:06.5673828Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T23:15:06.6059617Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T23:15:06.6090031Z http.https://github.com/.extraheader
+2026-12-04T23:15:06.6105481Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T23:15:06.6156024Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T23:15:06.6557065Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T23:15:06.6596923Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T23:15:06.7028137Z Cleaning up orphan processes
+2026-12-04T23:15:06.7370015Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

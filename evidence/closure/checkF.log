@@ -1,0 +1,33 @@
+development_validation
+                 iou      dice  precision    recall
+pipeline                                           
+E13         0.386106  0.494050   0.601522  0.537763
+baseline_0  0.001402  0.002780   0.001414  0.125498
+baseline_1  0.002048  0.004063   0.002056  0.243101
+pipeline_a  0.002958  0.005884   0.002962  0.604014
+pipeline_b  0.005303  0.010447   0.005390  0.270395
+pipeline_c  0.237737  0.318531   0.324631  0.515690
+pipeline_d  0.299030  0.386267   0.472830  0.543362
+pipeline_e  0.332492  0.418055   0.527587  0.384640
+pipeline_f  0.445730  0.560659   0.693251  0.530696
+F wins / E13 wins / ties 151 100 25
+Zero IoU {'E13': 40, 'baseline_0': 150, 'baseline_1': 126, 'pipeline_a': 23, 'pipeline_b': 98, 'pipeline_c': 64, 'pipeline_d': 36, 'pipeline_e': 103, 'pipeline_f': 44}
+official_test
+                 iou      dice  precision    recall
+pipeline                                           
+baseline_0  0.001099  0.002186   0.001107  0.133463
+baseline_1  0.001699  0.003376   0.001707  0.235690
+pipeline_a  0.002722  0.005415   0.002726  0.618630
+pipeline_b  0.005185  0.010214   0.005265  0.290679
+pipeline_c  0.238354  0.321622   0.331655  0.538383
+pipeline_d  0.295691  0.376248   0.439315  0.558161
+pipeline_e  0.339808  0.422446   0.490938  0.414187
+pipeline_f  0.472597  0.585683   0.673360  0.577186
+ELPV pipeline_c 0.54617425015303
+ELPV pipeline_d 0.5743396523900502
+ELPV pipeline_e 0.6071186770788893
+ELPV pipeline_f 0.6010378215948508
+F exact historical speed ratio 1.1879238220760302
+Huffman ratio 2739.627569528416
+E CV 0.34241578932453215
+Seam CV 0.46550856477888336

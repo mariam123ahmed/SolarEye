@@ -1,0 +1,217 @@
+{
+  "Mariam_Metrics_FreqMasks": {
+    "mse_4x4": 2.0,
+    "skimage_mse_diff": 0.0,
+    "psnr_4x4": 45.12050365203929,
+    "skimage_psnr_diff": 0.0,
+    "psnr_identical": "inf",
+    "iou_4x4": 0.6,
+    "dice_4x4": 0.75,
+    "precision_4x4": 0.75,
+    "recall_4x4": 0.75,
+    "empty_mask_iou": 1.0,
+    "area_err_pct_4x4": 0.0,
+    "count_err_4x4": 0,
+    "ideal_5x5_d0_1.5": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "butterworth_5x5_d0_1.5_n2": [
+      [
+        0.0733,
+        0.1684,
+        0.2404,
+        0.1684,
+        0.0733
+      ],
+      [
+        0.1684,
+        0.5586,
+        0.8351,
+        0.5586,
+        0.1684
+      ],
+      [
+        0.2404,
+        0.8351,
+        1.0,
+        0.8351,
+        0.2404
+      ],
+      [
+        0.1684,
+        0.5586,
+        0.8351,
+        0.5586,
+        0.1684
+      ],
+      [
+        0.0733,
+        0.1684,
+        0.2404,
+        0.1684,
+        0.0733
+      ]
+    ],
+    "gaussian_5x5_d0_1.5": [
+      [
+        0.169,
+        0.3292,
+        0.4111,
+        0.3292,
+        0.169
+      ],
+      [
+        0.3292,
+        0.6412,
+        0.8007,
+        0.6412,
+        0.3292
+      ],
+      [
+        0.4111,
+        0.8007,
+        1.0,
+        0.8007,
+        0.4111
+      ],
+      [
+        0.3292,
+        0.6412,
+        0.8007,
+        0.6412,
+        0.3292
+      ],
+      [
+        0.169,
+        0.3292,
+        0.4111,
+        0.3292,
+        0.169
+      ]
+    ]
+  },
+  "Fatma_Noise_Restoration_DFT": {
+    "gauss_s15_emp_mean": 127.7095,
+    "gauss_s15_emp_std": 14.969,
+    "sp_0.05_salt_frac": 0.02173,
+    "sp_0.05_pepper_frac": 0.02637,
+    "median_center_spike_255": 100,
+    "median_parity_scipy_mirror": true,
+    "alpha_trimmed_center_0_255_d2": 100,
+    "dft_dc_real": 400.0,
+    "dft_dc_imag": 0.0,
+    "dft_max_abs_diff_vs_fft2": 8.286281022897839e-14,
+    "idft_roundtrip_max_err": 1.0120036884387327e-14
+  },
+  "Fatima_Conv_HistEq": {
+    "conv_top_left_corner": 43.333333,
+    "conv_center_1_1": 60.0,
+    "conv_max_diff_vs_cv2_reflect101": 2.842170943040401e-14,
+    "he_numpy_4x4": [
+      [
+        0,
+        0,
+        73,
+        73
+      ],
+      [
+        73,
+        73,
+        128,
+        128
+      ],
+      [
+        128,
+        164,
+        164,
+        200
+      ],
+      [
+        200,
+        219,
+        237,
+        255
+      ]
+    ],
+    "he_cv2_4x4": [
+      [
+        0,
+        0,
+        73,
+        73
+      ],
+      [
+        73,
+        73,
+        127,
+        127
+      ],
+      [
+        127,
+        164,
+        164,
+        200
+      ],
+      [
+        200,
+        219,
+        237,
+        255
+      ]
+    ],
+    "he_max_abs_diff_vs_cv2_u8": 1
+  },
+  "Habiba_Otsu_Sobel_Morph": {
+    "otsu_bimodal_threshold": 119,
+    "otsu_tex_numpy": 119,
+    "otsu_tex_cv2": 50,
+    "otsu_tex_mask_parity": true,
+    "sobel_step_gx_row2": [
+      0.0,
+      0.0,
+      400.0,
+      400.0,
+      0.0
+    ],
+    "sobel_gx_max_diff_vs_cv2": 0.0,
+    "sobel_gy_max_diff_vs_cv2": 0.0,
+    "erosion_noise_dot_sum": 0,
+    "dilation_crack_bridge_center": 1,
+    "erosion_exact_parity_cv2": true,
+    "dilation_exact_parity_cv2": true
+  }
+}
