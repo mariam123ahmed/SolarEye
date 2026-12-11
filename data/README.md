@@ -1,12 +1,13 @@
-# MSPS dataset — M1/M2
+# Data provenance and alignment
 
-AI-assisted reference handoff. Source: https://zenodo.org/records/21549573 and https://github.com/wch313/MSPS-Dataset (CC BY 4.0; attribution required). Archived validation report records 1,507 matched pairs (1,004 official train/development and 503 official test), 640×590 images, uint8 identical RGB channels, binary masks and no exact SHA-256 duplicates. Preserve official splits; no test tuning. Raw data is not included in Git.
-
-From repository root:
-
-```bash
-python data/download_dataset.py --dataset msps --out_dir data/raw/msps
-python data/validate_dataset.py --data_dir data/raw/msps --out_report data/validation_report.json
-```
-
-See `docs/DATASET_VALIDATION.md` and `data/validation_report.json`. The included reports and manifests come from the earlier AI-assisted Phase 1 run; rerun and review them before claiming personal verification.
+MSPS images/masks: https://zenodo.org/records/21549573 (CC BY 4.0).
+Archive MD5: 25d8fdaa8c9f2f7cf114d9c1f44c0bce; 360415905 bytes.
+The shared loader accepts the supplied 0/1 masks and 0/255 masks and returns uint8
+{0,1}. It validates alignment without silently resizing ground truth.
+The immutable original split has 1004 development / 503 test images. New grouped
+subsets exclude 95 development images related to original test captures, leaving
+633 tuning and 276 development-validation images. These are not fresh independent tests.
+Grouping uses capture stems and conservative near-duplicate screening. True panel IDs
+are unavailable, so grouping reduces rather than proves absence of related-image leakage.
+Scripts: download_dataset.py, validate_dataset.py, experiments/v2_prepare.py.
+Original source and audit receipts are retained under evidence/ and experiments/v2/.
