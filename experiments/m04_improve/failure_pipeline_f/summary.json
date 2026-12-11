@@ -1,0 +1,12 @@
+{
+  "test_images": 503,
+  "low_iou_images(<0.1)": 84,
+  "category_counts": {
+    "ranking_dropped": 35,
+    "below_threshold": 31,
+    "empty_prediction": 9,
+    "roi_excluded": 7,
+    "false_positive_only": 2
+  },
+  "most_common": "ranking_dropped"
+}

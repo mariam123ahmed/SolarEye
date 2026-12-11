@@ -1,0 +1,11 @@
+{
+  "frozen_at_utc": "2026-12-10T22:24:48Z",
+  "config": "configs/pipeline_f.yaml",
+  "config_sha256": "c784634830d07e90449518c3f74768413ed596f685dd37f10d5068a00db1aeae",
+  "selection_data": "experiments/v2/development_tuning_manifest.csv (633 images, grouped)",
+  "validation_opened_for_selection": false,
+  "legacy_test_opened_for_selection": false,
+  "test_informed_design": true,
+  "note": "The seam-suppression idea was confirmed by inspecting Pipeline E failures on the official test split (spec 3.6 asks for a proposed fix). All parameters were chosen on tuning images only. Because the design was informed by test inspection, F's test score is reported as a tested fix, and validation is reported alongside it.",
+  "operator": "AI-assisted execution for team review"
+}

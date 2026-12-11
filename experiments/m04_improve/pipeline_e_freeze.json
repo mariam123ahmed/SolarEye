@@ -1,0 +1,10 @@
+{
+  "frozen_at_utc": "2026-12-10T22:09:34Z",
+  "config": "configs/pipeline_e.yaml",
+  "config_sha256": "604ba7e3af4415900f20118362e2734c877157b556d897ecc60353f4e0c519d4",
+  "selection_data": "experiments/v2/development_tuning_manifest.csv (633 images, grouped)",
+  "validation_opened_for_selection": false,
+  "legacy_test_opened_for_selection": false,
+  "note": "Validation (276) and legacy test (503) were evaluated once each after this freeze. The 276 validation set was already used to compare C and D in earlier milestones; it is reused development evidence, not an untouched test set.",
+  "operator": "AI-assisted execution for team review"
+}
