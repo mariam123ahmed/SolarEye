@@ -1,0 +1,14 @@
+{
+  "median_numpy": 0.01772235002135858,
+  "median_opencv": 0.0004396500007715076,
+  "pipeline_numpy": 0.25009730001329444,
+  "pipeline_opencv": 0.2102539500046987,
+  "operation_speedup": 42.07627048743258,
+  "full_pipeline_speedup": 1.1658185200465347,
+  "images": 16,
+  "trials_per_image_per_method": 9,
+  "opencv_threads": 1,
+  "equivalence": "np.array_equal on all 16 reference/optimized pairs",
+  "final_D_restoration": "none",
+  "comparison": "Standalone 3x3 median timing is separate: final D omits median. Full D compares NumPy statistics/reconstruction with the equivalent OpenCV backend using identical frozen parameters, not a C-to-D accuracy comparison."
+}

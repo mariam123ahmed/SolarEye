@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "compressed_images": 32,
+  "serialized_files": 128,
+  "validation": {
+    "pipeline_c": {
+      "n": 276,
+      "mean_iou": 0.23773698694794942,
+      "mean_dice": 0.31853100043641985,
+      "mean_precision": 0.32463114852434993,
+      "mean_recall": 0.51568964344425,
+      "mean_runtime_s": 0.3963496529008346
+    },
+    "pipeline_d": {
+      "n": 276,
+      "mean_iou": 0.29903001595906425,
+      "mean_dice": 0.3862665981351328,
+      "mean_precision": 0.47282954806125693,
+      "mean_recall": 0.5433616074817847,
+      "mean_runtime_s": 0.22767658477992433
+    }
+  },
+  "experiments_rerun": false
+}

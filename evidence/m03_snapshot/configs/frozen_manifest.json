@@ -1,0 +1,227 @@
+{
+  "frozen_before_test_evaluation": true,
+  "calibration_split": "data/splits/dev_manifest.csv",
+  "test_split": "data/splits/test_manifest.csv",
+  "configs": {
+    "baseline_0.yaml": {
+      "sha256": "623e26ddb08a880758ce0c28db7e7a21a7a101e0f0998e75cbc351cdc6be2f77",
+      "parsed": {
+        "run_id": "EXP-M2-B0",
+        "milestone": "M2",
+        "pipeline": "baseline_0",
+        "random_seed": 42,
+        "dark_defects": true,
+        "mask_values": [
+          0,
+          1
+        ],
+        "border_mode": "reflect",
+        "dataset": {
+          "manifest": "data/splits/dev_manifest.csv",
+          "grayscale": true,
+          "target_size": null
+        },
+        "noise": {
+          "type": "clean",
+          "params": {}
+        },
+        "segmentation": {
+          "method": "fixed_threshold",
+          "threshold": 127
+        },
+        "morphology": {
+          "enabled": false
+        }
+      }
+    },
+    "baseline_1.yaml": {
+      "sha256": "9a2165c5515e5f7f51f79d5cdf66830360b62d4ca7f7a5d964490980a05d52b7",
+      "parsed": {
+        "run_id": "EXP-M2-B1",
+        "milestone": "M2",
+        "pipeline": "baseline_1",
+        "random_seed": 42,
+        "dark_defects": true,
+        "mask_values": [
+          0,
+          1
+        ],
+        "border_mode": "reflect",
+        "dataset": {
+          "manifest": "data/splits/dev_manifest.csv",
+          "grayscale": true,
+          "target_size": null
+        },
+        "noise": {
+          "type": "clean",
+          "params": {}
+        },
+        "segmentation": {
+          "method": "otsu_numpy"
+        },
+        "morphology": {
+          "enabled": true,
+          "opening_ksize": 3,
+          "opening_shape": "rect"
+        }
+      }
+    },
+    "pipeline_a.yaml": {
+      "sha256": "30529b9eed70bb598a82b2ca59a9b621b65251a65d50b98caef3bf3046e23991",
+      "parsed": {
+        "run_id": "EXP-M3-PA",
+        "milestone": "M3",
+        "pipeline": "pipeline_a",
+        "random_seed": 42,
+        "dark_defects": true,
+        "mask_values": [
+          0,
+          1
+        ],
+        "border_mode": "reflect",
+        "dataset": {
+          "manifest": "data/splits/dev_manifest.csv",
+          "grayscale": true,
+          "target_size": null
+        },
+        "noise": {
+          "type": "clean",
+          "params": {}
+        },
+        "enhancement": {
+          "method": "flatten_clahe",
+          "illum_sigma": 35.0,
+          "clip_limit": 2.0,
+          "tile_grid_size": [
+            8,
+            8
+          ]
+        },
+        "segmentation": {
+          "method": "otsu_numpy",
+          "threshold": 127
+        },
+        "morphology": {
+          "enabled": false
+        }
+      }
+    },
+    "pipeline_b.yaml": {
+      "sha256": "cc5ab557bbf27cc17d1221ae85cb7a68f955d897547c82a21a82980729cf486b",
+      "parsed": {
+        "run_id": "EXP-M3-PB",
+        "milestone": "M3",
+        "pipeline": "pipeline_b",
+        "random_seed": 42,
+        "dark_defects": true,
+        "mask_values": [
+          0,
+          1
+        ],
+        "border_mode": "reflect",
+        "dataset": {
+          "manifest": "data/splits/dev_manifest.csv",
+          "grayscale": true,
+          "target_size": null
+        },
+        "noise": {
+          "type": "clean",
+          "params": {}
+        },
+        "restoration": {
+          "method": "median",
+          "ksize": 3
+        },
+        "frequency": {
+          "enabled": true,
+          "method": "busbar_notch",
+          "dc_radius": 8.0,
+          "half_width": 2.5
+        },
+        "segmentation": {
+          "method": "adaptive",
+          "block_size": 41,
+          "c_offset": 18.0,
+          "adaptive_type": "gaussian"
+        },
+        "morphology": {
+          "enabled": false
+        }
+      }
+    },
+    "pipeline_c.yaml": {
+      "sha256": "ef243679dd2388bb5c665785b76031cf71222f79ac2dd6a0c9b8ede63d0daf5c",
+      "parsed": {
+        "run_id": "EXP-M4-PC",
+        "milestone": "M4",
+        "pipeline": "pipeline_c",
+        "random_seed": 42,
+        "dark_defects": true,
+        "mask_values": [
+          0,
+          1
+        ],
+        "border_mode": "reflect",
+        "dataset": {
+          "manifest": "data/splits/dev_manifest.csv",
+          "grayscale": true,
+          "target_size": null
+        },
+        "noise": {
+          "type": "clean",
+          "params": {}
+        },
+        "restoration": {
+          "method": "median",
+          "ksize": 3
+        },
+        "frequency": {
+          "enabled": true,
+          "method": "busbar_notch",
+          "dc_radius": 8.0,
+          "half_width": 2.5
+        },
+        "enhancement": {
+          "method": "flatten_clahe",
+          "illum_sigma": 35.0,
+          "clip_limit": 2.0,
+          "tile_grid_size": [
+            8,
+            8
+          ]
+        },
+        "roi": {
+          "enabled": true,
+          "border_margin": 13,
+          "keep_top_k": 2
+        },
+        "segmentation": {
+          "method": "sauvola",
+          "window_size": 25,
+          "k": 0.2,
+          "r_dyn": 128.0,
+          "suppress_busbars": true,
+          "busbar_min_aspect": 8.0,
+          "busbar_max_height": 6,
+          "busbar_min_length": 40
+        },
+        "morphology": {
+          "enabled": true,
+          "shape": "rect",
+          "order": "open_close",
+          "open_ksize": 3,
+          "close_ksize": 3,
+          "fill_holes": true,
+          "min_area_px": 40,
+          "bridge_ksize": 0
+        },
+        "quantification": {
+          "connectivity": 8,
+          "area_grade_a_max_pct": 0.01,
+          "area_grade_b_max_pct": 0.1,
+          "count_warning": 3
+        }
+      }
+    }
+  }
+}

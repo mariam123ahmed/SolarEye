@@ -1,0 +1,12 @@
+                mean       median
+codec                            
+huffman  1923.468877  1434.935441
+rle      1296.433420   628.536768
+                   naive_ms  integral_ms    speedup
+kernel operator                                    
+3      dilation   26.584020    11.333234   2.345669
+       erosion    24.590473    10.665224   2.305669
+7      dilation   69.733801    11.408093   6.112660
+       erosion    57.995630    11.808968   4.911151
+13     dilation  137.366219    13.661442  10.055031
+       erosion   102.854027    12.353897   8.325635

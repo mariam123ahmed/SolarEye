@@ -1,0 +1,223 @@
+{
+  "MSE": {
+    "calculation": "One squared error 9 / 9 = 1.",
+    "hand_expected": 1,
+    "actual": 1.0,
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "PSNR": {
+    "calculation": "10 log10(255^2 / 1).",
+    "hand_expected": 48.1308036086791,
+    "actual": 48.1308036086791,
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "IoU": {
+    "calculation": "Intersection 1, union 3.",
+    "hand_expected": 0.3333333333333333,
+    "actual": 0.3333333333333333,
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "Median": {
+    "calculation": "Sorted center window median = 40.",
+    "hand_expected": 40,
+    "actual": 40,
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "Alpha-trimmed": {
+    "calculation": "Remove 0 and 255; sum 10..70 = 280; /7 = 40.",
+    "hand_expected": 40,
+    "actual": 40,
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "Convolution": {
+    "calculation": "Center sum 535 / 9.",
+    "hand_expected": 59.44444444444444,
+    "actual": 59.44444444444444,
+    "max_abs_reference_error": 7.105427357601002e-15,
+    "tolerance": 1e-09
+  },
+  "Histogram equalization": {
+    "calculation": "CDF counts 3,6,9; scale (CDF-3)/6*255.",
+    "hand_expected": [
+      0,
+      128,
+      255
+    ],
+    "actual": [
+      0,
+      128,
+      255
+    ],
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "DFT": {
+    "calculation": "DC = 9*10; other bins cancel.",
+    "hand_expected": [
+      [
+        90.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "actual": [
+      [
+        90.0,
+        8.334810343734604e-15,
+        2.3383310606740735e-14
+      ],
+      [
+        1.0843872863719266e-14,
+        9.937499914762359e-31,
+        2.7612332657802305e-30
+      ],
+      [
+        2.0574802143987327e-14,
+        1.995738676371589e-30,
+        5.048526826754377e-30
+      ]
+    ],
+    "max_abs_reference_error": 2.3383310606740735e-14,
+    "tolerance": 1e-09
+  },
+  "IDFT": {
+    "calculation": "DC/9 = 10 everywhere.",
+    "hand_expected": [
+      [
+        10,
+        10,
+        10
+      ],
+      [
+        10,
+        10,
+        10
+      ],
+      [
+        10,
+        10,
+        10
+      ]
+    ],
+    "actual": [
+      [
+        10.000000000000002,
+        9.999999999999998,
+        10.000000000000002
+      ],
+      [
+        10.0,
+        9.999999999999996,
+        10.0
+      ],
+      [
+        10.000000000000002,
+        9.999999999999998,
+        10.000000000000002
+      ]
+    ],
+    "max_abs_reference_error": 1.7763568394002505e-15,
+    "tolerance": 1e-09
+  },
+  "Ideal": {
+    "calculation": "D=0,1,sqrt(2); D0=1; Butterworth order=2.",
+    "hand_expected": [
+      1,
+      1,
+      0
+    ],
+    "actual": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "Butterworth": {
+    "calculation": "D=0,1,sqrt(2); D0=1; Butterworth order=2.",
+    "hand_expected": [
+      1.0,
+      0.5,
+      0.2
+    ],
+    "actual": [
+      1.0,
+      0.5,
+      0.19999999999999996
+    ],
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "Gaussian": {
+    "calculation": "D=0,1,sqrt(2); D0=1; Butterworth order=2.",
+    "hand_expected": [
+      1.0,
+      0.6065306597126334,
+      0.36787944117144233
+    ],
+    "actual": [
+      1.0,
+      0.6065306597126334,
+      0.3678794411714422
+    ],
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "Otsu": {
+    "calculation": "All 40..199 maximize variance; mean truncates to 119. OpenCV selects 40.",
+    "hand_expected": 119,
+    "actual": 119,
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "Sobel": {
+    "calculation": "Center horizontal response = (1+2+1)*100=400; vertical=0.",
+    "hand_expected": [
+      400,
+      0
+    ],
+    "actual": [
+      400.0,
+      0.0
+    ],
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "Sauvola": {
+    "calculation": "Center mean 800/9, std sqrt(80000/9-mean^2); 0<T.",
+    "hand_expected": 1,
+    "actual": 1,
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "Dilation": {
+    "calculation": "One central dot expands to 3x3 = 9 pixels.",
+    "hand_expected": 9,
+    "actual": 9,
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  },
+  "Erosion": {
+    "calculation": "No complete 3x3 foreground window; zero pixels.",
+    "hand_expected": 0,
+    "actual": 0,
+    "max_abs_reference_error": 0.0,
+    "tolerance": 1e-09
+  }
+}

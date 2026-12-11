@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "checks": [
+    "Exact frozen D configuration bytes and selection declaration",
+    "All five original configurations unchanged",
+    "633/276 disjoint image and capture-proxy groups",
+    "1656 paired full-image confusion-count/metric records independently reconciled",
+    "432 robustness and 168 final controlled-ablation observations",
+    "128 actual output files, full headers and reference reconstruction",
+    "26 saved independent hand/library comparisons within declared tolerance",
+    "External transfer remains image-level and uses identical fixed 128 images",
+    "Forty exported and visually examined worst cases; no post-validation retuning"
+  ],
+  "config_sha256": "cd1d2e07739e9fa60e92a535f03cc663effe8b2d04b2275bc6cc031c331716aa",
+  "limitations": [
+    "Capture grouping uses proxies, not verified panel identities.",
+    "Original test was previously inspected; validation remains development evidence.",
+    "Actual free-Colab/browser hosting requires external access and verification."
+  ]
+}

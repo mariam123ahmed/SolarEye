@@ -1,0 +1,19 @@
+276 stored masks matched MSPS references and recorded metrics.
+17 integrated outputs matched frozen bits. Stride 17 in manifest order.
+MSPS/train/First_101_20210705081503_3
+MSPS/train/First__20210508161026_1
+MSPS/train/First__20210511170607_5
+MSPS/train/First__20210511184552_1
+MSPS/train/First__20210512012421_3
+MSPS/train/First__20210512050434_1
+MSPS/train/Fourth__20210509162053_2
+MSPS/train/Fourth__20210509224747_3
+MSPS/train/Fourth__20210510001810_4
+MSPS/train/Fourth__20210510034022_2
+MSPS/train/Second_102_20210707123152_1
+MSPS/train/Second__20210510114047_3
+MSPS/train/Second__20210510164239_1
+MSPS/train/Second__20210511144049_3
+MSPS/train/Third__20210509000736_1
+MSPS/train/Third__20210509124221_5
+MSPS/train/Third__20210509150419_3

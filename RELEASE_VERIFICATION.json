@@ -1,0 +1,119 @@
+{
+  "release": "SolarEye final complete integration, 2026-12-05",
+  "status": "verified_code_report_and_bonus_evidence",
+  "base_commit": "217a9d667881a0d2a3b4a1ce8add22a40b24690d",
+  "merge_order": [
+    "Fatma",
+    "Fatima",
+    "Habiba",
+    "Mariam"
+  ],
+  "automated_tests": {
+    "tests": 176,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "saved_evidence_files_hash_verified": 95,
+  "frozen_pipeline_d_config_sha256": "cd1d2e07739e9fa60e92a535f03cc663effe8b2d04b2275bc6cc031c331716aa",
+  "validation_protocol": "Same 276 grouped development-validation images; per-image macro means; not untouched testing.",
+  "validation": {
+    "pipeline_c": {
+      "n": 276,
+      "mean_iou": 0.23773698694794942,
+      "mean_dice": 0.31853100043641985,
+      "mean_precision": 0.32463114852434993,
+      "mean_recall": 0.51568964344425,
+      "mean_runtime_s": 0.3963496529008346
+    },
+    "pipeline_d": {
+      "n": 276,
+      "mean_iou": 0.29903001595906425,
+      "mean_dice": 0.3862665981351328,
+      "mean_precision": 0.47282954806125693,
+      "mean_recall": 0.5433616074817847,
+      "mean_runtime_s": 0.22767658477992433
+    }
+  },
+  "paired_iou_delta": 0.061293029011114816,
+  "saved_group_bootstrap_ci95": [
+    0.0333857073910206,
+    0.08763374150671367
+  ],
+  "compression": {
+    "bitpacked": {
+      "images": 32,
+      "ratio_including_headers": 7.997966618656274,
+      "raw_bytes": 12083200,
+      "encoded_file_bytes": 1510784
+    },
+    "huffman": {
+      "images": 32,
+      "ratio_including_headers": 1212.4423038330324,
+      "raw_bytes": 12083200,
+      "encoded_file_bytes": 9966
+    },
+    "rle": {
+      "images": 32,
+      "ratio_including_headers": 352.23880597014926,
+      "raw_bytes": 12083200,
+      "encoded_file_bytes": 34304
+    },
+    "uint8": {
+      "images": 32,
+      "ratio_including_headers": 0.9999682213488978,
+      "raw_bytes": 12083200,
+      "encoded_file_bytes": 12083584
+    }
+  },
+  "speed": {
+    "images": 16,
+    "trials_per_method_per_image": 9,
+    "standalone_median_operation_speedup": 42.07627048743258,
+    "full_pipeline_median_speedup": 1.1658185200465347,
+    "pixel_equivalence_verified": true,
+    "caveat": "Final D omits median filtering; standalone median speedup is not the full-pipeline gain."
+  },
+  "external_elpv": {
+    "images": 128,
+    "original_c_image_level_roc_auc": 0.5855712890625,
+    "final_d_image_level_roc_auc": 0.617919921875,
+    "pixel_iou_available": false
+  },
+  "report": {
+    "path": "report/SolarEye_FINAL_TECHNICAL_REPORT.pdf",
+    "pages": 13,
+    "numerical_claims_reconciled": true
+  },
+  "member_archives_regenerated": {
+    "Mariam": true,
+    "Fatma": false,
+    "Fatima": false,
+    "Habiba": false
+  },
+  "completed_experiments_rerun": false,
+  "remaining_blockers": [
+    "Public hosted demo has no currently verified deployment URL.",
+    "Google Colab execution itself has not yet been externally verified.",
+    "Student review, meaningful individual commits, the v1.0 release tag and Canvas submission remain human/team actions.",
+    "Validation is grouped development evidence; physical instance-count labels and a new untouched test set are unavailable."
+  ],
+  "following_delivery_batches": [
+    "Final slides",
+    "Final Colab notebook",
+    "Demo bundle and deployment status",
+    "Four defense packages",
+    "GitHub merge guide",
+    "Canvas guide",
+    "Rubric audit"
+  ],
+  "standalone_bonus_tests": {
+    "tests": 176,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "bonus_saved_file_verifier": "passed",
+  "package_delivery_revision": "2026-12-06-integration-metadata-r2",
+  "package_integrity": "Corrected Mariam delta plus three unchanged member deltas reconstruct this exact tree."
+}

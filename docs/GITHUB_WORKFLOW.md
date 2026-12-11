@@ -1,3 +1,5 @@
+**Historical guidance. Follow README.md and docs/M04_UPLOAD.md for this release.**
+
 # SolarEye GitHub Workflow, Branching & Issue Catalog
 
 **Document Owner:** Member 1 (Tech Lead) & Planner  

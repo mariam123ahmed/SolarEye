@@ -1,0 +1,10 @@
+2026-12-10 21:13:53.920 Uvicorn server started on 127.0.0.1:18651
+2026-12-10 21:13:56.020 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Loopback HTTP 200 ok
+E13 � MSPS validation 0.7592592592592593 5
+SolarEye V2 (D) 0.00803134182174339 5
+Original SolarEye (C) 0.0735042735042735 5
+Pipeline B 0.0032491645005569996 5
+Pipeline A 0.0 5
+Otsu + opening baseline 0.0 5
+Fixed 127 baseline 0.0 5

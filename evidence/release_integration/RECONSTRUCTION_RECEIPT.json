@@ -1,0 +1,374 @@
+{
+  "base_commit": "217a9d667881a0d2a3b4a1ce8add22a40b24690d",
+  "base_files_verified": 56,
+  "merge_order": [
+    "Fatma",
+    "Fatima",
+    "Habiba",
+    "Mariam"
+  ],
+  "member_archives": [
+    {
+      "member": "Fatma",
+      "file": "Fatma_Final_GitHub_Upload.zip",
+      "sha256": "d619b6ef41f7955e001b7b42c22de7ad042048cbb4d450dfb8c228a248c6afaf",
+      "files_applied": 31,
+      "files_removed": [
+        "docs/team_milestones/fatma_M03.md"
+      ]
+    },
+    {
+      "member": "Fatima",
+      "file": "Fatima_Final_GitHub_Upload.zip",
+      "sha256": "494c8bed2380844a10392fd9a05b7bad547f75278bc7b71fa452474656bd1741",
+      "files_applied": 29,
+      "files_removed": []
+    },
+    {
+      "member": "Habiba",
+      "file": "Habiba_Final_GitHub_Upload.zip",
+      "sha256": "14db5e263a43f6bbc8501896e99eac64e3f195b10c8d01c18d1279b1d9b3e760",
+      "files_applied": 181,
+      "files_removed": []
+    },
+    {
+      "member": "Mariam",
+      "file": "Mariam_Final_GitHub_Upload.zip",
+      "sha256": "5ef99e36f612e9e6a828e1c09ebdbec54ee54366b71b8f39ea94ff50c347528f",
+      "files_applied": 626,
+      "files_removed": [
+        "M01_WORKSHEET.md",
+        "REFERENCE_WORK_PACKAGE.md",
+        "START_HERE.md",
+        "docs/BASELINE_DESIGN.md",
+        "docs/DATASET_VALIDATION.md",
+        "docs/GITHUB_WORKFLOW.md"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "experiments_rerun": false,
+  "verified_reconstructed_files": 901,
+  "later_workspace_differences": [
+    {
+      "path": ".gitattributes",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "a3b23d20f7a5eccb4d95791312a69e0ff361dedd30100531aa8278bfef563adc"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "kind": "changed",
+      "package_sha256": "5a41b15abf46db9c840d036e14044343c665396893b85c7b6985113e0b18e90c",
+      "workspace_sha256": "08fcaffb9a94c06d91dcb2fc825aee9f6ed027bc2fb75fb34ab64190f995fb18"
+    },
+    {
+      "path": ".gitignore",
+      "kind": "changed",
+      "package_sha256": "6ff60ba0e968948055809f33dfedaf4a02a7b00731027dd69bc28ab844d02c56",
+      "workspace_sha256": "c819473242320b7da333fda2469610d16ee45205de689843db1b545558794ca7"
+    },
+    {
+      "path": "docs/INTEGRATION_CONTRACT.md",
+      "kind": "changed",
+      "package_sha256": "8456db816956d6530a0e1c36883245507ad704b27f4237cb94daf89582522e94",
+      "workspace_sha256": "b1d2581939712b6fb868a1022628913f0cb967ca43157c118d4cc870902e90f4"
+    },
+    {
+      "path": "evidence/final/demo_example_1_outputs.zip",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "1e00f0593ffd4901f1379bc88413ba05660367c21a013e5861cdae2835c08c32"
+    },
+    {
+      "path": "evidence/final/demo_example_1_overlay.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "887cbe9795367088abfd75416e54eb13982062b5b1ebfccf1bda19d9b5be13ca"
+    },
+    {
+      "path": "evidence/final/demo_example_2_outputs.zip",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "9cd5b31c2fe9b03af41a225ef4910016190f6128b1010e6c3418476ded8f3129"
+    },
+    {
+      "path": "evidence/final/demo_example_2_overlay.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "bfc6477d8f4cc5ec1a01e049a68345c7a4af0d9489ea0a082a36a22928fe6954"
+    },
+    {
+      "path": "evidence/final/demo_example_3_outputs.zip",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "52b88e57b611dd9c9572c624cf88cb0840f9a16dc2d7ebe74dc9c29eb8c69f8f"
+    },
+    {
+      "path": "evidence/final/demo_example_3_overlay.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "2fb9655f7db52e9cf3be453ebaf5489450163d34fe2c0c15cf6fd5300e6d183e"
+    },
+    {
+      "path": "evidence/final/demo_example_4_outputs.zip",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "b3b149bd4ee5e6b59e87354f3d61ae0fd52d18a57acdeb917d297fb054809caf"
+    },
+    {
+      "path": "evidence/final/demo_example_4_overlay.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "b7fc05bbd1d43cbd0eb4c63014d26ea79462c40e6f40f7b344ad57fa07c6cc56"
+    },
+    {
+      "path": "evidence/final/demo_examples.csv",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "55bf6e393972440ffa04376c682cf0b871830c4b2a5c7ae6394dbb3dd7c48cc9"
+    },
+    {
+      "path": "evidence/final/github_ci_176_job.log",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "d9a6bb430df30cb5befc9ef6e655a96a58dc95133ec4d5f92dd163133fcaf815"
+    },
+    {
+      "path": "evidence/final/github_ci_success.json",
+      "kind": "changed",
+      "package_sha256": "7eee1b01c40c5e3dcece7b1e3bbc5cc821c0039dc3be4e507ad4d364c4740e46",
+      "workspace_sha256": "e13e3c6a2355166a976366789c92e6fbcf0302a8fd3e96fdaa713dd2b8d27c49"
+    },
+    {
+      "path": "evidence/final/presentation_fft.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "20b51b4e0a8bf6e79153ee2772a831422f1b8f12fb4d6ed6295c1e98d16f6667"
+    },
+    {
+      "path": "evidence/final/presentation_raw.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "23bfc5fa699eb059074b6e472aed623a85add7756fc2e799b9441a859ccf7baf"
+    },
+    {
+      "path": "evidence/final/quality_gate.json",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "0536b51dc460f23d1e28767f3013d3930eb1215e795604b38e94a070032c1c56"
+    },
+    {
+      "path": "evidence/team_github_m03/main/.gitignore",
+      "kind": "absent_from_workspace",
+      "package_sha256": "579337f4c8f03f178308fd05d3647939cae53af927d111ace3b69c6f37d85ab2",
+      "workspace_sha256": null
+    },
+    {
+      "path": "evidence/team_github_m03/main/.gitignore.reference",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "579337f4c8f03f178308fd05d3647939cae53af927d111ace3b69c6f37d85ab2"
+    },
+    {
+      "path": "evidence/v2/final_integration_tests.xml",
+      "kind": "changed",
+      "package_sha256": "4c70f24f04b4a54cbf31b7f32cdab36adea905192fae9f5405803aefb0ed8728",
+      "workspace_sha256": "86a201cbd529dcf61b3c08470d2b32d0e9145b8a2dcdae1ce0ffc1dd6f707bfa"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/development_validation/review_01_04.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "01606c5b74100e69a41f853460df750e950d79310a31f06cd7e7efbbaca9ae76"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/development_validation/review_05_08.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "9f11b27423d6b7debca81a99e75ff3914f4f9d653380b2141263327d01634f00"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/development_validation/review_09_12.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "230cb63ecf5a2c07f1011afd39b5292aeaac5ffcefe136f50d0c3788d9ef34f7"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/development_validation/review_13_16.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "1d6bc911d2fc6741199757e48b378d4b3f0f5dfddba18d6bc208e886ece1b50b"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/development_validation/review_17_20.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "5bde534f6649d0a2452c5b696fa328beab7f6a4054ed3c1740d51b72b9cb2c71"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/legacy_test/review_01_04.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "f3c60df054e9b5cf6174f8ed583660fd5aff354473998fcd8464d8cc57d4d7f6"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/legacy_test/review_05_08.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "d5761822955645e3c10e8fbe01e6c7e3ccf0a75fced996766bfbe6fa514da375"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/legacy_test/review_09_12.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "3bdb6d6f02ddd9bf4e12a79b1355f34b99ba203b723ccdab467c8f4565af231d"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/legacy_test/review_13_16.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "0cf8c164ea981a643b48c78ce754c914b870f1b7a7de1e27b6a8b05114d4df50"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/legacy_test/review_17_20.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "409759f0848d6a251b3adcefc1427dba573e9f800a4373c42e4a371f49365acd"
+    },
+    {
+      "path": "experiments/v2/failure_atlas/visual_review_40_cases.csv",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "71b210b2713ee7e02dd479aeb4054cbed0aa74570845839569807de237d44617"
+    },
+    {
+      "path": "experiments/v2/figures/failure_comparison.png",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "a3e26a6ee774c6b2bd897270b36c912315811e655d520a08020a052228cd0f0d"
+    },
+    {
+      "path": "experiments/v2/report_data.json",
+      "kind": "changed",
+      "package_sha256": "2edaabfa6f089a8a77d5e42db6cb9c6e77c51b840713f972416aa6f6564ad397",
+      "workspace_sha256": "28a9adf3ff6895a30a422612bcbbba328ebcafd91a2867929c4f30e562192495"
+    },
+    {
+      "path": "experiments/v2/speed_per_image.csv",
+      "kind": "changed",
+      "package_sha256": "dd90338ebb45bc3cc0b7793b9cf89960957025cd5a48a5d0892cf4da0cfc9fc7",
+      "workspace_sha256": "3b3adebdb9a551886fddb646164ce8f2c6384e1f93340f97ba54ba1394e07098"
+    },
+    {
+      "path": "experiments/v2/speed_summary.json",
+      "kind": "changed",
+      "package_sha256": "b19157a007fde3c2b7c2095eb0bbae8816b84a52d83d5543ff4d8450867e1378",
+      "workspace_sha256": "b33035ad1011e8ec61a459d97f05e05eee8fb40419e3f5d44844eda7955d237b"
+    },
+    {
+      "path": "experiments/v2/speed_trials.csv",
+      "kind": "changed",
+      "package_sha256": "f4ebf43b3dfe89ccea0a0cb51278cd63b1f3fc6cd616617f1a011817a2c4e392",
+      "workspace_sha256": "ebd0304ed99fdfd5e6e9a4b13834bc89eabcdd87686ebad241ae7133f28d03b3"
+    },
+    {
+      "path": "experiments/v2_bonus.py",
+      "kind": "changed",
+      "package_sha256": "8530b6d4ced8ca578b1db232e6d700d4b9bb2d39627a656c89b7cbea4538a3c2",
+      "workspace_sha256": "36c014b3ed899e97ff59e8eaae4749ba3447b4de6aed1c9084aaaf3879cbf124"
+    },
+    {
+      "path": "experiments/v2_final_qa.py",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "add19595600270289b7d1815b307ae7e09477580b7c54b9cfae0d111b12bbc1b"
+    },
+    {
+      "path": "report/NUMERICAL_CLAIMS.json",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "7004ce26321d60a6c0a74f378f7b1927c37cfb00cc19c8f225cfc09cc39e1a60"
+    },
+    {
+      "path": "report/REPORT_PAGE_MAP.json",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "6df0e0431ddb5989dd8e72b895dd67a0b5d97a07d49eb7f1c5c8cb089d768c10"
+    },
+    {
+      "path": "report/SolarEye_FINAL_TECHNICAL_REPORT.md",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "b88caf27aae7f7c2c0e29a3c7ad1d08cf1aa5d8e823d4f6ac56454ccfc99cd18"
+    },
+    {
+      "path": "report/SolarEye_FINAL_TECHNICAL_REPORT.pdf",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "cffbd4e2dd7c28900b75df680f9b4f3c19792ce01994d21fbeab624836792f84"
+    },
+    {
+      "path": "report/build_final_presentation.mjs",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "f1fe0a7da9ca2ddc02e028482b3cb280bc773aeb5571731c7df2668cc7c7a678"
+    },
+    {
+      "path": "report/build_final_report.py",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "10a6ecb66e694ebb4bc2caa408dbba1b7d713eda0a908cc2821d4d235df5943d"
+    },
+    {
+      "path": "report/build_supporting_figures.py",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "8d9755add40ecef2d0bb41b52ca285150638baa24a295c51148d05a7f98b16ad"
+    },
+    {
+      "path": "report/prepare_presentation_data.py",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "5dd73b0926fe732ea7d7c1a222a7804029544aa37f014b6f2ec6a2fb0bebefb6"
+    },
+    {
+      "path": "report/presentation_data.json",
+      "kind": "new_in_workspace",
+      "package_sha256": null,
+      "workspace_sha256": "6fe6c2de6aab2505a0eb085f10dbd7b489972b5f44ab69f8cb9a3e992e7ee0b2"
+    },
+    {
+      "path": "src/evaluate.py",
+      "kind": "changed",
+      "package_sha256": "02cbf60290b64f8a63f24d2539238ec5c3f7d8199c35654a9c24993daf2108a0",
+      "workspace_sha256": "88a9a323244aa04c1509d55d3c6edc2dd8f58581f7d1caa89d1d6d4a864e4bc0"
+    },
+    {
+      "path": "src/run_pipeline.py",
+      "kind": "changed",
+      "package_sha256": "e6099bea39024bd12df5ada21f1ea680a6db3533428080ecc84cb641f4b4002a",
+      "workspace_sha256": "12a460c78d6fa508620594c88f33a49332eb9b4ec35b6cf64e6bb0022b641dbc"
+    },
+    {
+      "path": "tests/test_pipelines_and_cli.py",
+      "kind": "changed",
+      "package_sha256": "bd70da94682a2b77e3dbae053c1bf248276691beca53d758d052445a84a4c687",
+      "workspace_sha256": "a575b19742c110560887ba9211c0676848aa469f6e25f8bad2fd73a09b43925c"
+    }
+  ],
+  "post_package_corrections": {
+    "changes": 51,
+    "algorithms_and_frozen_configs_changed": false,
+    "source_corrections": {
+      "src/evaluate.py": "Physical instance-count error is unavailable for semantic masks; do not infer authorship.",
+      "src/run_pipeline.py": "Accept the actual operator explicitly for experiment provenance.",
+      "experiments/v2_bonus.py": "Describe saved full-D and standalone median benchmarks separately.",
+      "experiments/v2_final_qa.py": "Verify existing frozen evidence without rerunning experiments.",
+      "tests/test_pipelines_and_cli.py": "Assert the corrected unavailable-instance-count contract."
+    },
+    "member_archives_regenerated": false,
+    "experiments_rerun": false,
+    "other_changes": "Recovered report, figures, failure exports, CI records, documentation and completed isolated speed measurements."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "run_id": "M04-E-FROZEN",
+  "milestone": "M4",
+  "pipeline": "pipeline_e",
+  "random_seed": 42,
+  "dark_defects": true,
+  "mask_values": [
+    0,
+    1
+  ],
+  "border_mode": "reflect",
+  "v2": {
+    "backend": "opencv",
+    "border_kernel": 13,
+    "clip_limit": 2.0,
+    "close_size": 3,
+    "dc_radius": 8.0,
+    "engine": "refined_c",
+    "enhancement": "flatten_clahe",
+    "fill_holes": true,
+    "half_width": 2.5,
+    "high": 0.19,
+    "hysteresis": true,
+    "illum_sigma": 35.0,
+    "low_ratio": 1.0,
+    "margin": 5,
+    "max_area": 377600,
+    "min_area": 40,
+    "notch": true,
+    "open_size": 3,
+    "restoration": "none",
+    "roi_method": "convex",
+    "shape": "rect",
+    "window": 25
+  },
+  "ranking": {
+    "score": "max",
+    "keep_top": 2,
+    "rel_cut": 0.85
+  },
+  "selection": {
+    "protocol": "5-fold grouped CV on 633 development-tuning images only",
+    "grid": "2 ROI margins x 3 thresholds x 2 low ratios x 2 min areas x 28 ranking rules = 672",
+    "cv_outer_mean_iou": 0.3424,
+    "cv_outer_mean_iou_D": 0.3051,
+    "folds_selecting_this_config": "5/5",
+    "frozen_before_validation": true
+  }
+}

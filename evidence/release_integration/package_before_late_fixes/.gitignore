@@ -1,0 +1,39 @@
+# Raw & processed datasets (never commit 360+ MB MSPS archives)
+data/raw/
+data/processed/
+data/validation_report.json
+data/validation_report.md
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Experiment outputs & large generated artifacts
+outputs/
+# Research figures and small attributed demonstration images are versioned.
+
+# Jupyter & IDE files
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep reviewed research artifacts referenced by report and notebooks.
+!experiments/results/**/*.png
+!experiments/figures/**/*.png
+!experiments/results/**/*.jpg
+!experiments/figures/**/*.jpg
+!experiments/v2/figures/**/*.png
+!app/examples/*.png

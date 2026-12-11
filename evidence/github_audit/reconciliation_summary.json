@@ -1,0 +1,21 @@
+{
+  "sources": {
+    "main": "final_work\\github_snapshots\\main",
+    "Mariam": "final_work\\github_snapshots\\Mariam",
+    "Fatma": "final_work\\github_snapshots\\Fatma",
+    "Fatima": "final_work\\github_snapshots\\Fatima",
+    "Habiba": "final_work\\github_snapshots\\Habiba",
+    "executed_original": "original_project\\SolarEye",
+    "verified_local_M03": "SolarEye",
+    "Mariam_verified_package": "milestone_packages\\SolarEye_Mariam_M03",
+    "Fatma_verified_package": "milestone_packages\\SolarEye_Fatma_M03",
+    "Fatima_verified_package": "milestone_packages\\SolarEye_Fatima_M03",
+    "Habiba_verified_package": "milestone_packages\\SolarEye_Habiba_M03",
+    "canonical": "SolarEye_FINAL"
+  },
+  "files_compared": 538,
+  "functions_compared": 2604,
+  "unique_divergent_uploads_preserved": 40,
+  "authorship": "Uploader identity is not proof of authorship. AI-assisted integration needs member review.",
+  "pr2": "Open foundation PR is superseded by complete canonical integration; do not merge its old code after final PRs."
+}

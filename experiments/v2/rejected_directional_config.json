@@ -1,0 +1,27 @@
+{
+  "run_id": "V2-DEV-FROZEN",
+  "milestone": "M3",
+  "pipeline": "pipeline_d",
+  "random_seed": 42,
+  "dark_defects": true,
+  "mask_values": [
+    0,
+    1
+  ],
+  "border_mode": "reflect",
+  "v2": {
+    "backend": "opencv",
+    "fill_holes": false,
+    "high": 0.2,
+    "low_ratio": 0.55,
+    "margin": 3,
+    "max_area": 6000,
+    "method": "directional",
+    "min_area": 40,
+    "relative": true,
+    "restoration": "none",
+    "roi": true,
+    "sigma": 0.6,
+    "size": 17
+  }
+}

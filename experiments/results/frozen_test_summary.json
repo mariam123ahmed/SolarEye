@@ -1,0 +1,131 @@
+{
+  "total_wall_clock_s": 602.0357347999234,
+  "pipelines": [
+    {
+      "pipeline": "baseline_0",
+      "split": "test",
+      "num_images": 503,
+      "mean_iou": 0.001099096288968234,
+      "std_iou": 0.0021846008028843463,
+      "min_iou": 0.0,
+      "max_iou": 0.01617070934400267,
+      "mean_dice": 0.002186332467468354,
+      "mean_precision": 0.0011072559932573532,
+      "mean_recall": 0.13346277575247628,
+      "mean_pixel_accuracy": 0.9400848773882131,
+      "mean_area_error_pct": 5.909837058159518,
+      "mean_count_error": 22.1272365805169,
+      "mean_runtime_s": 0.004654637372878493,
+      "total_runtime_s": 2.341282598557882,
+      "stage_runtimes": {
+        "threshold_mean_s": 0.004654637372878493,
+        "threshold_total_s": 2.341282598557882
+      },
+      "per_image_csv": "C:/Users/COMPUMARTS/.gemini/antigravity/scratch/SolarEye/experiments/results/baseline_0_test_per_image.csv"
+    },
+    {
+      "pipeline": "baseline_1",
+      "split": "test",
+      "num_images": 503,
+      "mean_iou": 0.0016987426977888558,
+      "std_iou": 0.0027838295077632826,
+      "min_iou": 0.0,
+      "max_iou": 0.01853451661038247,
+      "mean_dice": 0.0033764162296106024,
+      "mean_precision": 0.0017069475829374077,
+      "mean_recall": 0.23569016998300454,
+      "mean_pixel_accuracy": 0.9295691476143141,
+      "mean_area_error_pct": 6.972524492873269,
+      "mean_count_error": 11.065606361829026,
+      "mean_runtime_s": 0.030310000796806045,
+      "total_runtime_s": 15.24593040079344,
+      "stage_runtimes": {
+        "otsu_and_opening_mean_s": 0.030310000796806045,
+        "otsu_and_opening_total_s": 15.24593040079344
+      },
+      "per_image_csv": "C:/Users/COMPUMARTS/.gemini/antigravity/scratch/SolarEye/experiments/results/baseline_1_test_per_image.csv"
+    },
+    {
+      "pipeline": "pipeline_a",
+      "split": "test",
+      "num_images": 503,
+      "mean_iou": 0.0027223335637053783,
+      "std_iou": 0.002780033024654914,
+      "min_iou": 0.0,
+      "max_iou": 0.0294975132910307,
+      "mean_dice": 0.005414698744091179,
+      "mean_precision": 0.002726200396263407,
+      "mean_recall": 0.618629955563316,
+      "mean_pixel_accuracy": 0.8932363551740405,
+      "mean_area_error_pct": 10.640438091788253,
+      "mean_count_error": 179.35785288270378,
+      "mean_runtime_s": 0.13387648568458108,
+      "total_runtime_s": 67.33987229934428,
+      "stage_runtimes": {
+        "enhancement_mean_s": 0.11304433359931154,
+        "enhancement_total_s": 56.86129980045371,
+        "segmentation_mean_s": 0.0031026431387586604,
+        "segmentation_total_s": 1.5606294987956062
+      },
+      "per_image_csv": "C:/Users/COMPUMARTS/.gemini/antigravity/scratch/SolarEye/experiments/results/pipeline_a_test_per_image.csv"
+    },
+    {
+      "pipeline": "pipeline_b",
+      "split": "test",
+      "num_images": 503,
+      "mean_iou": 0.005185257716061175,
+      "std_iou": 0.007318478087824184,
+      "min_iou": 0.0,
+      "max_iou": 0.0625,
+      "mean_dice": 0.010213722368418372,
+      "mean_precision": 0.0052645233753735535,
+      "mean_recall": 0.29067888664681224,
+      "mean_pixel_accuracy": 0.9754238551740406,
+      "mean_area_error_pct": 2.3886648330356848,
+      "mean_count_error": 100.23260437375745,
+      "mean_runtime_s": 0.16445352445300077,
+      "total_runtime_s": 82.72012279985938,
+      "stage_runtimes": {
+        "frequency_mean_s": 0.09781030019274015,
+        "frequency_total_s": 49.198580996948294,
+        "restoration_mean_s": 0.0427029644119207,
+        "restoration_total_s": 21.479591099196114,
+        "segmentation_mean_s": 0.00809032107295124,
+        "segmentation_total_s": 4.069431499694474
+      },
+      "per_image_csv": "C:/Users/COMPUMARTS/.gemini/antigravity/scratch/SolarEye/experiments/results/pipeline_b_test_per_image.csv"
+    },
+    {
+      "pipeline": "pipeline_c",
+      "split": "test",
+      "num_images": 503,
+      "mean_iou": 0.2383537829374418,
+      "std_iou": 0.25904258933160434,
+      "min_iou": 0.0,
+      "max_iou": 0.9315068493150684,
+      "mean_dice": 0.32162244651421534,
+      "mean_precision": 0.3316552680543398,
+      "mean_recall": 0.5383832076463506,
+      "mean_pixel_accuracy": 0.9971920858324628,
+      "mean_area_error_pct": 0.2506460179600364,
+      "mean_count_error": 6.067594433399602,
+      "mean_runtime_s": 0.5704626528827185,
+      "total_runtime_s": 286.9427144000074,
+      "stage_runtimes": {
+        "enhancement_mean_s": 0.1543690045699792,
+        "enhancement_total_s": 77.64760929869954,
+        "frequency_mean_s": 0.09911562147120728,
+        "frequency_total_s": 49.855157600017264,
+        "morphology_mean_s": 0.1473486147157637,
+        "morphology_total_s": 74.11635320202913,
+        "quantification_mean_s": 0.010395494634313343,
+        "quantification_total_s": 5.228933801059611,
+        "restoration_mean_s": 0.04256029523238836,
+        "restoration_total_s": 21.407828501891345,
+        "segmentation_and_roi_mean_s": 0.11665386858879483,
+        "segmentation_and_roi_total_s": 58.6768959001638
+      },
+      "per_image_csv": "C:/Users/COMPUMARTS/.gemini/antigravity/scratch/SolarEye/experiments/results/pipeline_c_test_per_image.csv"
+    }
+  ]
+}
