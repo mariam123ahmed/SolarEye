@@ -1,0 +1,607 @@
+{
+  "BenchmarkELimages/test": {
+    "n": 72,
+    "shapes": "{(512, 512): 72}",
+    "gt_pixels": {
+      "mean": 6533.597222222223,
+      "median": 2203.5,
+      "min": 0.0,
+      "max": 45856.0
+    },
+    "gt_area_pct": {
+      "mean": 2.4923695458306208,
+      "median": 0.8405685424804688,
+      "min": 0.0,
+      "max": 17.49267578125
+    },
+    "local_contrast": {
+      "mean": 16.917259031370016,
+      "median": 11.123544997763005,
+      "min": -34.05854085966709,
+      "max": 80.05507514634475
+    },
+    "opening3_gt_retained": {
+      "mean": 0.7305793429240715,
+      "median": 0.8957656777137804,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mean_interior_distance": {
+      "mean": 2.5444109913180855,
+      "median": 1.623850405216217,
+      "min": 1.0,
+      "max": 9.552624702453613
+    },
+    "non_binary_mask_fraction": {
+      "mean": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mask_midgray_fraction": {
+      "mean": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "empty_gt": 4,
+    "dark_local_fraction": 0.8472222222222222
+  },
+  "PVEL-S/test": {
+    "n": 240,
+    "shapes": "{(512, 512): 33, (1024, 1024): 207}",
+    "gt_pixels": {
+      "mean": 152246.34583333333,
+      "median": 8561.5,
+      "min": 142.0,
+      "max": 842740.0
+    },
+    "gt_area_pct": {
+      "mean": 16.72155459721883,
+      "median": 0.858306884765625,
+      "min": 0.038051605224609375,
+      "max": 80.36994934082031
+    },
+    "local_contrast": {
+      "mean": 57.848603116920344,
+      "median": 33.955091907891976,
+      "min": -1.1370705407740331,
+      "max": 223.39663281945278
+    },
+    "opening3_gt_retained": {
+      "mean": 0.9903217589319636,
+      "median": 0.9971083087378938,
+      "min": 0.8711018711018711,
+      "max": 1.0
+    },
+    "mean_interior_distance": {
+      "mean": 34.82600277513266,
+      "median": 4.345797300338745,
+      "min": 1.3464350700378418,
+      "max": 153.44534301757812
+    },
+    "non_binary_mask_fraction": {
+      "mean": 0.0052559177080790205,
+      "median": 0.004339694976806641,
+      "min": 0.0003795623779296875,
+      "max": 0.026866912841796875
+    },
+    "mask_midgray_fraction": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "empty_gt": 0,
+    "dark_local_fraction": 0.9958333333333333
+  },
+  "PVEL-S/train": {
+    "n": 960,
+    "shapes": "{(512, 512): 99, (1024, 1024): 861}",
+    "gt_pixels": {
+      "mean": 149378.60625,
+      "median": 11563.0,
+      "min": 332.0,
+      "max": 812269.0
+    },
+    "gt_area_pct": {
+      "mean": 16.062212884426117,
+      "median": 1.1618614196777344,
+      "min": 0.0335693359375,
+      "max": 77.46400833129883
+    },
+    "local_contrast": {
+      "mean": 58.08556852767234,
+      "median": 30.274580066364837,
+      "min": -16.47997933238645,
+      "max": 237.10756853574537
+    },
+    "opening3_gt_retained": {
+      "mean": 0.9966891506548283,
+      "median": 0.9993402242918186,
+      "min": 0.8099297893681043,
+      "max": 1.0
+    },
+    "mean_interior_distance": {
+      "mean": 35.48980459210773,
+      "median": 5.506488561630249,
+      "min": 1.3634639978408813,
+      "max": 151.89584350585938
+    },
+    "non_binary_mask_fraction": {
+      "mean": 0.004673044880231222,
+      "median": 0.003871440887451172,
+      "min": 0.00026226043701171875,
+      "max": 0.0282135009765625
+    },
+    "mask_midgray_fraction": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "empty_gt": 0,
+    "dark_local_fraction": 0.9958333333333333
+  },
+  "SolarCells/test": {
+    "n": 38,
+    "shapes": "{(448, 448): 38}",
+    "gt_pixels": {
+      "mean": 14759.368421052632,
+      "median": 9203.0,
+      "min": 675.0,
+      "max": 55094.0
+    },
+    "gt_area_pct": {
+      "mean": 7.353798838614392,
+      "median": 4.585359534438775,
+      "min": 0.3363161670918367,
+      "max": 27.450374681122447
+    },
+    "local_contrast": {
+      "mean": 18.61047252375862,
+      "median": 11.808970293473962,
+      "min": 1.340864996721578,
+      "max": 53.23848218763908
+    },
+    "opening3_gt_retained": {
+      "mean": 0.9977500071765685,
+      "median": 0.9981979359281534,
+      "min": 0.9934655250112663,
+      "max": 0.9998547936254402
+    },
+    "mean_interior_distance": {
+      "mean": 7.146917776057594,
+      "median": 5.126997947692871,
+      "min": 2.0728683471679688,
+      "max": 30.26106071472168
+    },
+    "non_binary_mask_fraction": {
+      "mean": 0.02547427791017723,
+      "median": 0.021342374840561226,
+      "min": 0.002690529336734694,
+      "max": 0.06296336894132654
+    },
+    "mask_midgray_fraction": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "empty_gt": 0,
+    "dark_local_fraction": 1.0
+  },
+  "SolarCells/train": {
+    "n": 152,
+    "shapes": "{(448, 448): 152}",
+    "gt_pixels": {
+      "mean": 15029.506578947368,
+      "median": 9245.0,
+      "min": 403.0,
+      "max": 69117.0
+    },
+    "gt_area_pct": {
+      "mean": 7.488394142093514,
+      "median": 4.60628587372449,
+      "min": 0.20079320790816327,
+      "max": 34.437280771683675
+    },
+    "local_contrast": {
+      "mean": 21.84926760823768,
+      "median": 15.418733290082223,
+      "min": -2.79091328415646,
+      "max": 123.67808873931305
+    },
+    "opening3_gt_retained": {
+      "mean": 0.9966512547514988,
+      "median": 0.9973982654147144,
+      "min": 0.9751861042183623,
+      "max": 1.0
+    },
+    "mean_interior_distance": {
+      "mean": 7.131250248143547,
+      "median": 4.621106386184692,
+      "min": 1.6265720129013062,
+      "max": 38.1657600402832
+    },
+    "non_binary_mask_fraction": {
+      "mean": 0.02655937284967441,
+      "median": 0.023472377232142856,
+      "min": 0.0010014748086734694,
+      "max": 0.09554866868622448
+    },
+    "mask_midgray_fraction": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "empty_gt": 0,
+    "dark_local_fraction": 0.9802631578947368
+  },
+  "SolarCells-S/test": {
+    "n": 36,
+    "shapes": "{(426, 428): 4, (427, 414): 4, (428, 430): 4, (431, 431): 4, (432, 425): 4, (434, 431): 4, (435, 432): 4, (436, 437): 4, (437, 430): 4}",
+    "gt_pixels": {
+      "mean": 9384.888888888889,
+      "median": 6713.0,
+      "min": 1236.0,
+      "max": 25992.0
+    },
+    "gt_area_pct": {
+      "mean": 5.051497508466452,
+      "median": 3.572264793529161,
+      "min": 0.6607717557496766,
+      "max": 14.123016735492284
+    },
+    "local_contrast": {
+      "mean": 18.6364137453066,
+      "median": 13.007021124166613,
+      "min": 0.5385655661751088,
+      "max": 54.86787199657263
+    },
+    "opening3_gt_retained": {
+      "mean": 0.9963737066868362,
+      "median": 0.9965850882185544,
+      "min": 0.9922928709055877,
+      "max": 0.9991535857186826
+    },
+    "mean_interior_distance": {
+      "mean": 5.805817246437073,
+      "median": 3.6215996742248535,
+      "min": 1.578802227973938,
+      "max": 15.616411209106445
+    },
+    "non_binary_mask_fraction": {
+      "mean": 0.029522340293012317,
+      "median": 0.02466157290842843,
+      "min": 0.009932960535460349,
+      "max": 0.06535385132156278
+    },
+    "mask_midgray_fraction": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "empty_gt": 0,
+    "dark_local_fraction": 1.0
+  },
+  "SolarCells-S/train": {
+    "n": 144,
+    "shapes": "{(417, 423): 5, (422, 425): 5, (424, 434): 5, (426, 423): 5, (426, 428): 6, (427, 414): 1, (427, 426): 5, (428, 430): 1, (429, 425): 5, (429, 429): 5, (430, 426): 5, (431, 425): 5, (431, 427): 5, (431, 431): 1, (432, 417): 5, (432, 425): 6, (433, 428): 5, (434, 431): 1, (435, 430): 5, (435, 432): 1, (436, 429): 5, (436, 430): 5, (436, 431): 5, (436, 437): 1, (437, 430): 1, (437, 433): 5, (438, 424): 5, (438, 426): 5, (438, 430): 5, (439, 426): 5, (439, 431): 10, (439, 434): 5, (440, 431): 5}",
+    "gt_pixels": {
+      "mean": 9346.013888888889,
+      "median": 4391.0,
+      "min": 1181.0,
+      "max": 30209.0
+    },
+    "gt_area_pct": {
+      "mean": 5.024172310633047,
+      "median": 2.3154397806369964,
+      "min": 0.624137912810946,
+      "max": 16.150227211975405
+    },
+    "local_contrast": {
+      "mean": 10.991674406604758,
+      "median": 8.247295153211162,
+      "min": -8.172151716388868,
+      "max": 50.7025608502784
+    },
+    "opening3_gt_retained": {
+      "mean": 0.9930955382372461,
+      "median": 0.9960106382978723,
+      "min": 0.9557358908151974,
+      "max": 0.9998938316169445
+    },
+    "mean_interior_distance": {
+      "mean": 6.248249280783865,
+      "median": 3.7825944423675537,
+      "min": 1.565098762512207,
+      "max": 21.559877395629883
+    },
+    "non_binary_mask_fraction": {
+      "mean": 0.0247662514203731,
+      "median": 0.018719319895790485,
+      "min": 0.003995433789954338,
+      "max": 0.07908851524896937
+    },
+    "mask_midgray_fraction": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "empty_gt": 0,
+    "dark_local_fraction": 0.9652777777777778
+  },
+  "overlap": {
+    "exact_groups": 0,
+    "near_pairs": 342,
+    "pvel_test_eligible": 215,
+    "pvel_test_excluded": 25,
+    "cross_dataset_near_pairs": [
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/030.jpg",
+        "id_b": "elpv/cell0048.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.005330485757440329,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/033.jpg",
+        "id_b": "elpv/cell0053.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.007972500286996365,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/036.jpg",
+        "id_b": "elpv/cell0059.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.011891686357557774,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/043.jpg",
+        "id_b": "elpv/cell0374.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.012264769524335861,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/044.jpg",
+        "id_b": "elpv/cell0375.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.012722575105726719,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/047.jpg",
+        "id_b": "elpv/cell0379.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.012709185481071472,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/050.jpg",
+        "id_b": "elpv/cell0383.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.014673215337097645,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/053.jpg",
+        "id_b": "elpv/cell0388.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.012472961097955704,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/057.jpg",
+        "id_b": "elpv/cell0394.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.012880891561508179,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/059.jpg",
+        "id_b": "elpv/cell0404.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.013017184101045132,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/067.jpg",
+        "id_b": "elpv/cell0414.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 2.0,
+        "normalized_rmse": 0.01254533976316452,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/069.jpg",
+        "id_b": "elpv/cell0419.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.00888738501816988,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/082.jpg",
+        "id_b": "elpv/cell0457.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 2.0,
+        "normalized_rmse": 0.010501882061362267,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/083.jpg",
+        "id_b": "elpv/cell0458.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.010998708195984364,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/103.jpg",
+        "id_b": "elpv/cell0499.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.011501997709274292,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/113.jpg",
+        "id_b": "elpv/cell0533.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 2.0,
+        "normalized_rmse": 0.016218194738030434,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/train/defect/150.jpg",
+        "id_b": "elpv/cell1389.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "train",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.010163463652133942,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/test/defect/003.jpg",
+        "id_b": "elpv/cell0019.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "test",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.015793586149811745,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/test/defect/006.jpg",
+        "id_b": "elpv/cell0025.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "test",
+        "split_b": "previous_bonus",
+        "phash_distance": 2.0,
+        "normalized_rmse": 0.012232484295964241,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/test/defect/011.jpg",
+        "id_b": "elpv/cell0043.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "test",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.012598525732755661,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/test/defect/018.jpg",
+        "id_b": "elpv/cell0371.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "test",
+        "split_b": "previous_bonus",
+        "phash_distance": 0.0,
+        "normalized_rmse": 0.018874961882829666,
+        "transform": 0
+      },
+      {
+        "id_a": "pvel/SolarCells/SolarCells/test/defect/035.jpg",
+        "id_b": "elpv/cell0442.png",
+        "dataset_a": "SolarCells",
+        "dataset_b": "ELPV-existing-128",
+        "split_a": "test",
+        "split_b": "previous_bonus",
+        "phash_distance": 2.0,
+        "normalized_rmse": 0.011587382294237614,
+        "transform": 0
+      }
+    ],
+    "decoded_counts": {
+      "BenchmarkELimages": 72,
+      "ELPV-existing-128": 128,
+      "MSPS": 1507,
+      "PVEL-S": 1200,
+      "SolarCells": 190,
+      "SolarCells-S": 180
+    },
+    "limitation": "D4 exact/near screening cannot prove module independence; PVEL names are renumbered. Benchmark comparison covers 72 latest official test images and ELPV comparison covers the existing 128-name bonus subset at the pinned current source revision, not their full source collections."
+  },
+  "archives": {
+    "MSPS.zip": {
+      "bytes": 360415905,
+      "sha256": "5f5673b2d76cfd93c5bb2100d6a4a5301fc006073bf30911a29fb418dd514a12"
+    },
+    "pvel.zip": {
+      "bytes": 294326212,
+      "sha256": "270cc1803c48c9bae2419fd90f3b0c2f0152d76a759d26e54868d8ce5aa096ee"
+    }
+  }
+}
