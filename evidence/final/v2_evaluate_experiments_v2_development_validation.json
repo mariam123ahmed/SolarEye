@@ -1,0 +1,30 @@
+{
+  "command": [
+    "C:\\Users\\COMPUMARTS\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "experiments.v2_evaluate",
+    "--manifest",
+    "experiments/v2/development_validation_manifest.csv",
+    "--protocol",
+    "grouped_development_validation",
+    "--pipelines",
+    "baseline_0",
+    "baseline_1",
+    "pipeline_a",
+    "pipeline_b",
+    "pipeline_c",
+    "pipeline_d",
+    "--out",
+    "experiments/v2/development_validation",
+    "--data-root",
+    "../dataset"
+  ],
+  "started_at_utc": "2026-12-04T22:33:04.566987+00:00",
+  "config_sha256": "cd1d2e07739e9fa60e92a535f03cc663effe8b2d04b2275bc6cc031c331716aa",
+  "operator": "AI-assisted execution for genuine team review",
+  "returncode": 0,
+  "wall_s": 280.39952040003845,
+  "finished_at_utc": "2026-12-04T22:37:44.967494+00:00"
+}
