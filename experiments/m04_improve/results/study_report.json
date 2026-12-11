@@ -1,0 +1,16 @@
+{
+  "configs": 672,
+  "images": 633,
+  "D_reproduced_tuning_iou": 0.30526106816245097,
+  "best_config_full_tuning": "m5_h0.19_l1.0_a40|max_k2_r0.85",
+  "best_tuning_iou": 0.3426704070577443,
+  "cv_outer_mean": 0.3424157893245322,
+  "cv_outer_mean_D": 0.3050829962316236,
+  "cv_selected": [
+    "m5_h0.19_l1.0_a40|max_k2_r0.85",
+    "m5_h0.19_l1.0_a40|max_k2_r0.85",
+    "m5_h0.19_l1.0_a40|max_k2_r0.85",
+    "m5_h0.19_l1.0_a40|max_k2_r0.85",
+    "m5_h0.19_l1.0_a40|max_k2_r0.85"
+  ]
+}

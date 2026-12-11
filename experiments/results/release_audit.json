@@ -1,0 +1,68 @@
+{
+  "frozen_hashes_verified": true,
+  "saved_test_metrics": [
+    {
+      "pipeline": "baseline_0",
+      "n": 503,
+      "mean_iou": 0.0010990962889682115,
+      "zero_iou": 278,
+      "best_image": "MSPS/test/Second__20210511113515_1",
+      "worst_image": "MSPS/test/First_101_20210706215956_5"
+    },
+    {
+      "pipeline": "baseline_1",
+      "n": 503,
+      "mean_iou": 0.0016987426977888313,
+      "zero_iou": 249,
+      "best_image": "MSPS/test/Fourth__20210509183753_3",
+      "worst_image": "MSPS/test/First_101_20210706215956_5"
+    },
+    {
+      "pipeline": "pipeline_a",
+      "n": 503,
+      "mean_iou": 0.002722333563705337,
+      "zero_iou": 55,
+      "best_image": "MSPS/test/First__20210512060005_1",
+      "worst_image": "MSPS/test/First_101_20210706215956_5"
+    },
+    {
+      "pipeline": "pipeline_b",
+      "n": 503,
+      "mean_iou": 0.005185257716061138,
+      "zero_iou": 153,
+      "best_image": "MSPS/test/First__20210512060005_1",
+      "worst_image": "MSPS/test/First_102_20210706030128_5"
+    },
+    {
+      "pipeline": "pipeline_c",
+      "n": 503,
+      "mean_iou": 0.2383537829374418,
+      "zero_iou": 115,
+      "best_image": "MSPS/test/First__20210511165311_5",
+      "worst_image": "MSPS/test/First_101_20210706215956_5"
+    }
+  ],
+  "compression": [
+    {
+      "codec": "huffman",
+      "n": 30,
+      "uint8_ratio": 850.3866076120412,
+      "bitpacked_ratio": 106.29832595150515
+    },
+    {
+      "codec": "rle",
+      "n": 30,
+      "uint8_ratio": 274.43190077038616,
+      "bitpacked_ratio": 34.30398759629827
+    }
+  ],
+  "max_operator_speedup": 10.055031125321287,
+  "elpv_auc": 0.5775620930793345,
+  "supplementary_outputs_present": true,
+  "raw_image_pipeline_c_reproduced": true,
+  "human_failure_review": "AI-assisted diagnostic review; team verification required",
+  "public_demo": "not verified",
+  "remote_ci": "not verified",
+  "note": "Frozen Pipeline C rerun on all 503 MSPS Test images; archived CSV arithmetic checked.",
+  "all_five_raw_test_pipelines_reproduced": true
+}

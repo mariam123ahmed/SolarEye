@@ -1,0 +1,46 @@
+[
+  {
+    "metadata_file": "pvel_author_meta.json",
+    "response_sha256": "f5178ba70840ffc260ab1d64e8e8ce2350e931abccdb1b8fef760eb1a7ecdcf5",
+    "ref": "xiaoyunchen666/dataset-of-solar-cells-defect-segmentation",
+    "title": "Dataset_of_solar_cells-defect_segmentation",
+    "licenseName": "Unknown",
+    "currentVersionNumber": 1,
+    "lastUpdated": "2024-10-08T14:12:11.82Z",
+    "totalBytes": 318683382,
+    "url": ""
+  },
+  {
+    "metadata_file": "pvel_mirror_meta.json",
+    "response_sha256": "0ba55ef7c743c8105856701ef91429d7b1e86fb7dd03c0fa9920b080813341e1",
+    "ref": "yaozhang01182010/dataset-of-solar-cells-defect-segmentation",
+    "title": "Dataset_of_solar_cells-defect_segmentation",
+    "licenseName": "Unknown",
+    "currentVersionNumber": 1,
+    "lastUpdated": "2023-07-07T08:56:26.897Z",
+    "totalBytes": 318683382,
+    "url": ""
+  },
+  {
+    "metadata_file": "thermal_meta.json",
+    "response_sha256": "48d4c769da4a18b4c902cd9b0471ef91a4ed2e5d1290a0fb22d484f94b70c8a0",
+    "ref": "marcosgabriel/photovoltaic-system-thermography",
+    "title": "Photovoltaic system thermography",
+    "licenseName": "CC0: Public Domain",
+    "currentVersionNumber": 3,
+    "lastUpdated": "2023-08-19T01:46:48.287Z",
+    "totalBytes": 121906305,
+    "url": ""
+  },
+  {
+    "metadata_file": "om_meta.json",
+    "response_sha256": "fd4a35e0c6e152b9774154d9163cb7b871e431b20232c750e88d92ddf370ad7b",
+    "ref": "marcosgabriel/photovoltaic-system-o-and-m-inspection",
+    "title": "Photovoltaic System O&M inspection",
+    "licenseName": "MIT",
+    "currentVersionNumber": 2,
+    "lastUpdated": "2023-05-12T19:53:23.127Z",
+    "totalBytes": 5148088567,
+    "url": ""
+  }
+]

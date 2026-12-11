@@ -25,6 +25,11 @@ ALLOWED_PIPELINES: tuple[str, ...] = (
     "pipeline_a",
     "pipeline_b",
     "pipeline_c",
+    "pipeline_d",
+    "pipeline_e13",
+    "pipeline_e",
+    "pipeline_f",
+    "pipeline_f_fast",
 )
 
 

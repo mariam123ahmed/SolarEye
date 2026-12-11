@@ -1,0 +1,4 @@
+diagnostic_category
+Target pixels removed by refinement                    11
+ROI exclusion                                           7
+No target pixels after segmentation/ROI suppression     2

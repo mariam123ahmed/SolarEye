@@ -1,0 +1,66 @@
+[
+  {
+    "path": "M01_WORKSHEET.md",
+    "owner": "Mariam",
+    "allowed_old_sha256": [
+      "1226270b0a73e3b41ec3f35263e97eb1c50ee7d56a71840f7aa67df3dbc97318"
+    ],
+    "reason": "Superseded active document or obsolete extra archived .gitignore; historical evidence retained."
+  },
+  {
+    "path": "REFERENCE_WORK_PACKAGE.md",
+    "owner": "Mariam",
+    "allowed_old_sha256": [
+      "8fdb5d00a76ca62dbaa37270ff6913ce8a972576e7075c5b115d93a03c31eef7"
+    ],
+    "reason": "Superseded active document or obsolete extra archived .gitignore; historical evidence retained."
+  },
+  {
+    "path": "START_HERE.md",
+    "owner": "Mariam",
+    "allowed_old_sha256": [
+      "f9a5199808e7d7b37cdbbe65b2f2a670d043eacefe015fda0eaaf28e1a37ed99"
+    ],
+    "reason": "Superseded active document or obsolete extra archived .gitignore; historical evidence retained."
+  },
+  {
+    "path": "docs/BASELINE_DESIGN.md",
+    "owner": "Mariam",
+    "allowed_old_sha256": [
+      "be4d3ffb8f779b10ffc739ad81f5ec8661e4cf9cb545e14c0e9b4dcb07820d45"
+    ],
+    "reason": "Superseded active document or obsolete extra archived .gitignore; historical evidence retained."
+  },
+  {
+    "path": "docs/DATASET_VALIDATION.md",
+    "owner": "Mariam",
+    "allowed_old_sha256": [
+      "c5036e883637a1148ce4422ddb03192a392e632e18ab0be56df69c5cfa985221"
+    ],
+    "reason": "Superseded active document or obsolete extra archived .gitignore; historical evidence retained."
+  },
+  {
+    "path": "docs/GITHUB_WORKFLOW.md",
+    "owner": "Mariam",
+    "allowed_old_sha256": [
+      "0ff7d7a02491088949de5f503c329cb937713fec3e5e3fd326c8bdf7a03c809e"
+    ],
+    "reason": "Superseded active document or obsolete extra archived .gitignore; historical evidence retained."
+  },
+  {
+    "path": "docs/team_milestones/fatma_M03.md",
+    "owner": "Fatma",
+    "allowed_old_sha256": [
+      "431ff01a48f947aac64640a7baad489800ccb5625158db45eb78d59fa3bb54ec"
+    ],
+    "reason": "Superseded active document or obsolete extra archived .gitignore; historical evidence retained."
+  },
+  {
+    "path": "evidence/team_github_m03/main/.gitignore",
+    "owner": "Mariam",
+    "allowed_old_sha256": [
+      "579337f4c8f03f178308fd05d3647939cae53af927d111ace3b69c6f37d85ab2"
+    ],
+    "reason": "Superseded active document or obsolete extra archived .gitignore; historical evidence retained."
+  }
+]

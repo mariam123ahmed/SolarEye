@@ -1,3 +1,5 @@
+**Historical guidance. Follow README.md and docs/M04_UPLOAD.md for this release.**
+
 > AI-assisted original guidance. Use START_HERE.md for the current ownership and branch rules; reproduce any claimed results yourself.
 
 # Work Package — Phase 1 (Milestones 1 & 2): Member 3 — Image Analysis & Enhancement

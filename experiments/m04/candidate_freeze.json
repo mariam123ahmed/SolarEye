@@ -1,0 +1,36 @@
+{
+  "study_candidate": {
+    "candidate": "E13",
+    "mode": "confidence",
+    "confidence": 0.27,
+    "seam_shape": true,
+    "gap_guard": false,
+    "expanded_roi": false
+  },
+  "eligible_for_adoption_on_tuning": true,
+  "frozen_D_tuning_iou": 0.30525274206606245,
+  "candidate_tuning_iou": 0.38728769398372226,
+  "tuning_delta": 0.0820349519176598,
+  "selection": "Best of predeclared 18 on 96; top two confirmed on 633; no evaluation opened.",
+  "confirm_top": [
+    {
+      "candidate": "E13",
+      "mode": "confidence",
+      "confidence": 0.27,
+      "seam_shape": true,
+      "gap_guard": false,
+      "expanded_roi": false
+    },
+    {
+      "candidate": "E14",
+      "mode": "confidence",
+      "confidence": 0.27,
+      "seam_shape": true,
+      "gap_guard": true,
+      "expanded_roi": false
+    }
+  ],
+  "source_sha256": "f8f7b6045cb160f2635a5bd1a1f092323cc4d38259d79dfceda33edbb2d2e857",
+  "canonical_D_sha256": "cd1d2e07739e9fa60e92a535f03cc663effe8b2d04b2275bc6cc031c331716aa",
+  "frozen_utc": "2026-12-10T18:23:33.153505+00:00"
+}

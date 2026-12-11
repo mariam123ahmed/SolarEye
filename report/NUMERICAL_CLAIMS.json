@@ -1,0 +1,72 @@
+[
+  {
+    "claim": "paired_C_IoU",
+    "value": 0.2377369869479494,
+    "source": "experiments/v2/development_validation/all_per_image.csv"
+  },
+  {
+    "claim": "paired_D_IoU",
+    "value": 0.2990300159590642,
+    "source": "experiments/v2/development_validation/all_per_image.csv"
+  },
+  {
+    "claim": "course_rows",
+    "value": 5928,
+    "source": "experiments/v2/*_per_image.csv"
+  },
+  {
+    "claim": "historical_local_tests",
+    "value": 176,
+    "source": "evidence/v2/final_integration_tests.xml"
+  },
+  {
+    "claim": "MSPS-development-validation E13 mean IoU",
+    "value": 0.3861059097466999,
+    "source": "experiments/m04/evaluation/final_summary.csv"
+  },
+  {
+    "claim": "MSPS-development-validation pipeline_c mean IoU",
+    "value": 0.2377369869479494,
+    "source": "experiments/m04/evaluation/final_summary.csv"
+  },
+  {
+    "claim": "MSPS-development-validation pipeline_d mean IoU",
+    "value": 0.2990300159590642,
+    "source": "experiments/m04/evaluation/final_summary.csv"
+  },
+  {
+    "claim": "PVEL-S-screened E13 mean IoU",
+    "value": 0.0439380590283512,
+    "source": "experiments/m04/evaluation/final_summary.csv"
+  },
+  {
+    "claim": "PVEL-S-screened pipeline_c mean IoU",
+    "value": 0.0220173699332732,
+    "source": "experiments/m04/evaluation/final_summary.csv"
+  },
+  {
+    "claim": "PVEL-S-screened pipeline_d mean IoU",
+    "value": 0.0453304541841948,
+    "source": "experiments/m04/evaluation/final_summary.csv"
+  },
+  {
+    "claim": "PVEL-S-official-all240 E13 mean IoU",
+    "value": 0.0449611592844445,
+    "source": "experiments/m04/evaluation/final_summary.csv"
+  },
+  {
+    "claim": "PVEL-S-official-all240 pipeline_c mean IoU",
+    "value": 0.0245840565947987,
+    "source": "experiments/m04/evaluation/final_summary.csv"
+  },
+  {
+    "claim": "PVEL-S-official-all240 pipeline_d mean IoU",
+    "value": 0.0462085132782211,
+    "source": "experiments/m04/evaluation/final_summary.csv"
+  },
+  {
+    "claim": "M04 tests",
+    "value": 191,
+    "source": "evidence/M04_tests.xml"
+  }
+]

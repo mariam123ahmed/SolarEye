@@ -1,0 +1,3 @@
+# Optional interface; version matches the execution environment.
+-r requirements.txt
+streamlit==1.67.0

@@ -1,0 +1,3 @@
+# Integrated study
+
+Run python scripts/check_m04.py from the repository root. For single-image use see README.md. The original candidate.py bytes and freeze receipt are unchanged. Focused checks now live in tests/test_e13.py. The study directory is experiments/m04. Keep its data directory private and use a disposable copy when reproducing research scripts because they write to evaluation/. The former standalone instructions are preserved in evidence/pre_m04. The root CLI, app and tests do not require a research download. Run python -m experiments.m04_robustness PATH_TO_MSPS_PARENT only to reproduce the additional fixed noise study. No parameter selection is involved.

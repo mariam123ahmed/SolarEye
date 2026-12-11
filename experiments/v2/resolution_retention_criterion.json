@@ -1,0 +1,4 @@
+{
+  "native_iou_retention": 0.8,
+  "definition": "Lowest tested setting retaining at least 80% of native mean IoU, using the same frozen D parameters. This is a course demonstration threshold, not an industrial acceptance criterion."
+}

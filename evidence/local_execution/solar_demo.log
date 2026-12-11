@@ -1,0 +1,187 @@
+{
+  "input": "data/raw/msps/MSPS/test/images/First_101_20210705143317_5.png",
+  "pipeline": "pipeline_c",
+  "runtime_s": 0.40021812899976794,
+  "stage_timings_s": {
+    "restoration": 0.04364110200003779,
+    "frequency": 0.09481770200000028,
+    "enhancement": 0.08600242200009234,
+    "segmentation_and_roi": 0.1062188910000259,
+    "morphology": 0.06533802899957664,
+    "quantification": 0.004187604999970063
+  },
+  "triage_label": "EXP_GRADE_C_HIGH_DEFECT",
+  "stats": {
+    "defect_count": 10,
+    "total_area_px": 862,
+    "denominator_px": 333120,
+    "area_pct": 0.25876560999039383,
+    "components": [
+      {
+        "id": 1,
+        "area_px": 111,
+        "bbox_xywh": [
+          358,
+          155,
+          14,
+          10
+        ],
+        "centroid_xy": [
+          364.54,
+          159.5
+        ],
+        "aspect_ratio": 1.4,
+        "extent": 0.793
+      },
+      {
+        "id": 2,
+        "area_px": 62,
+        "bbox_xywh": [
+          0,
+          181,
+          3,
+          24
+        ],
+        "centroid_xy": [
+          0.84,
+          193.63
+        ],
+        "aspect_ratio": 8.0,
+        "extent": 0.861
+      },
+      {
+        "id": 3,
+        "area_px": 104,
+        "bbox_xywh": [
+          0,
+          222,
+          3,
+          38
+        ],
+        "centroid_xy": [
+          0.9,
+          241.85
+        ],
+        "aspect_ratio": 12.667,
+        "extent": 0.912
+      },
+      {
+        "id": 4,
+        "area_px": 78,
+        "bbox_xywh": [
+          0,
+          276,
+          2,
+          39
+        ],
+        "centroid_xy": [
+          0.5,
+          295.0
+        ],
+        "aspect_ratio": 19.5,
+        "extent": 1.0
+      },
+      {
+        "id": 5,
+        "area_px": 81,
+        "bbox_xywh": [
+          0,
+          331,
+          3,
+          38
+        ],
+        "centroid_xy": [
+          0.59,
+          348.48
+        ],
+        "aspect_ratio": 12.667,
+        "extent": 0.711
+      },
+      {
+        "id": 6,
+        "area_px": 82,
+        "bbox_xywh": [
+          0,
+          385,
+          3,
+          37
+        ],
+        "centroid_xy": [
+          0.65,
+          404.41
+        ],
+        "aspect_ratio": 12.333,
+        "extent": 0.739
+      },
+      {
+        "id": 7,
+        "area_px": 46,
+        "bbox_xywh": [
+          357,
+          427,
+          9,
+          7
+        ],
+        "centroid_xy": [
+          360.76,
+          429.67
+        ],
+        "aspect_ratio": 1.286,
+        "extent": 0.73
+      },
+      {
+        "id": 8,
+        "area_px": 114,
+        "bbox_xywh": [
+          0,
+          440,
+          3,
+          38
+        ],
+        "centroid_xy": [
+          1.0,
+          458.5
+        ],
+        "aspect_ratio": 12.667,
+        "extent": 1.0
+      },
+      {
+        "id": 9,
+        "area_px": 79,
+        "bbox_xywh": [
+          355,
+          440,
+          17,
+          8
+        ],
+        "centroid_xy": [
+          362.29,
+          444.34
+        ],
+        "aspect_ratio": 2.125,
+        "extent": 0.581
+      },
+      {
+        "id": 10,
+        "area_px": 105,
+        "bbox_xywh": [
+          0,
+          495,
+          3,
+          35
+        ],
+        "centroid_xy": [
+          1.0,
+          512.0
+        ],
+        "aspect_ratio": 11.667,
+        "extent": 1.0
+      }
+    ]
+  },
+  "metadata": {
+    "pipeline": "pipeline_c",
+    "triage_label": "EXP_GRADE_C_HIGH_DEFECT"
+  },
+  "mask_path": "experiments/results/final_cli_demo/First_101_20210705143317_5_pipeline_c_mask.png"
+}

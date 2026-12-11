@@ -1,0 +1,33 @@
+# SolarEye — Final Project Audit Against Official CSE281 Specification
+
+**Audit Reference:** Official *CSE281 Course Project Specification* (Pages 1–11, Alamein International University)  
+**Audited Codebase & Artifacts:** `SolarEye/` (`frozen_manifest.json` intact), `SolarEye_Final_Technical_Report.pdf`, `SolarEye_Final_Presentation.pptx`, `Requirements_Traceability_Matrix.xlsx`, `notebooks/00_SolarEye_Final_Colab.ipynb`, `notebooks/02_results.ipynb`.  
+**Audit Date:** `2026-11-27`
+
+---
+
+## 1. Strict Spec-by-Spec Compliance Matrix
+
+| Spec Section & Requirement | Official Criteria (Spec pp. 1–11) | SolarEye Implementation & Observed Evidence | Compliance Status |
+| :--- | :--- | :--- | :---: |
+| **Sec. 1 — Team Size (p. 1, 7)** | `5 to 6 students` (or 5 merging roles 1–2) | Team has **4 members** (`Mariam, Fatma, Fatima, Habiba`); all 6 spec roles & $\ge 2$ NumPy ops/member preserved (`Team_Contribution_Matrix.md`) | **CONSOLIDATED — PENDING INSTRUCTOR APPROVAL** |
+| **Sec. 1 — Dataset Criteria (pp. 1–2)** | $\ge 100$ real images or $\ge 20$ w/ pixel masks; $\ge 2$ real-world messes; not toy; open licence | **MSPS** (Zenodo `10.5281/zenodo.21549573`, **CC BY 4.0**): `1,507` real EL pairs, low contrast (`gap ~ 36.9`), vignetting (`186.1`), dark borders/gaps, periodic busbars, minute cracks | **VERIFIED LOCALLY (`PASSED`)** |
+| **Sec. 1 — Colab CPU `< 10` Min (p. 2)** | Full pipeline processes whole test set in `< 10` minutes on a **free Google Colab CPU** | Local Windows CPU (`Python 3.13.15`): `Pipeline C` standalone on `503` Test images = `286.94s` (`4.78 min`); `B0+B1+PC` live inside Colab notebook = `204.24s` (`3.40 min`). Supplied executed Colab notebook: final C wall time 133.94 s, B0+B1+C 184.77 s. | **COLAB EVIDENCE VERIFIED FOR FINAL C** |
+| **Sec. 1 — Scope / Zero ML (p. 2, 11)** | Classical DIP only; strictly no NN/ML/learned models | Regex audit across `src/*.py`, `app/*.py`, `requirements.txt` confirmed **0 forbidden ML imports** | **VERIFIED** |
+| **Sec. 3.1 — EDA (p. 3)** | Size, dtype, histograms (typical vs difficult), noise/illum, log-FFT, resolution & gray-level quantization, Findings list | Executed `01_image_analysis.ipynb` (`N=1,004` stats, histograms, centered log-FFT, `1x..1/8x` resolution, `256->4` quantization, Findings->Design table) | **VERIFIED** |
+| **Sec. 3.2 — Split & Contracts (pp. 3–4)** | Dev/Test split (`0` leakage), consistent loader (`BGR->RGB`/gray, `uint8`), controlled noise (`seed=42`), hand-tested metrics | Preserved official MSPS `1,004` Dev / `503` Test (`0` ID or SHA overlap); unified `src/data.py` & `src/metrics.py` verified via `test_data.py` & `test_metrics.py` | **VERIFIED** |
+| **Sec. 3.3 — Two Baselines (p. 4)** | Pure Baseline 0 (`raw < 127`) & Baseline 1 (`Otsu + 3x3 opening`); all pipelines compared vs baselines | Isolated in `src/pipeline.py`; Test IoU `0.0011` (B0) & `0.0017` (B1); Pipeline C improves **140.31x** over Baseline 1 | **VERIFIED** |
+| **Sec. 3.4 — 3 Pipelines, Stages, NumPy Parity & Hand Math (pp. 4–5)** | Pipelines A, B, C; Spatial enh, Restoration (mean + order stats vs 2+ noises), Frequency (DFT/IDFT, Ideal/Butt/Gauss, D0, spectra), Seg (Roberts/Prewitt/Sobel/Lap/LoG/Otsu/Adaptive/Hough), Morph (shapes/sizes, hole fill, pruning, connect), CC measurement, `>=2` NumPy/member + hand examples + border handling + block diagram | All modules in `src/` implemented, parity-checked (`0.0` diff MSE/PSNR/Convolve2D/Sobel, `8.29e-14` DFT, exact `cv2` morphology, `reflect == mirror` border parity), hand-math verified (`hand_math_verification.json`, `Mathematical_Verification.md`), stage dtypes table in Report Table VII-C | **PARTIAL: edge methods implemented; Dev comparison and student-authored parity evidence pending** |
+| **Sec. 3.5 — Experiment Log, Sweeps & Ablations (pp. 5–6)** | CSV experiment log, 1-factor sweeps (`3` ksizes, `3` D0, `3` thresholds, `3` SE sizes x `2` shapes), `>=4` ablations, `3 noise levels x 3 seeds` (`mean +/- std`), tuning strictly on Dev | `Final_Experiment_Log.csv` logged all Dev/Test runs; `m4_parameter_sweeps_dev.csv` (25 rows); `m4_ablation_studies_dev.csv` (7 controlled ablations / 13 variants); `m4_robustness_study.csv` (`3 levels x 3 seeds`); SHA-256 frozen configs unchanged (`configs/frozen_manifest.json`) | **VERIFIED** |
+| **Sec. 3.6 — Test Eval & Failure Analysis (p. 6)** | Per-image Test IoU (`mean, std, best, worst`), count error, `>=20` worst failures categorized w/ intermediate stages, most common stage named + 1 proposed fix | All `503` Test per-image CSVs saved; `failure_analysis_top20.csv` + montages categorize 20 worst cases (`40%` busbar/noise FPs); separate diagnostic fix tested (`0.0000 -> 0.0086` worst-20 IoU) | **VERIFIED** |
+| **Sec. 3.7 — Runnable Pipeline & Demo (p. 6)** | Single config + `run_pipeline.py` single-image entry point + live demo + stage runtimes | `configs/pipeline_c.yaml`, `src/run_pipeline.py` (tested on unseen image `0.268s`), 6-tab `app/streamlit_app.py`, stage timings in Test Table X-B | **VERIFIED** |
+| **Sec. 6.1 — GitHub & Code Quality (pp. 8–9)** | Modular repo (`<=95` chars, docstrings, no hardcoded paths, `BGR->RGB`), meaningful multi-member commit history + peer PRs + tag `v1.0` | `0` long lines (`>95`), `0` warnings/hardcoded code paths, `41/41` pytest pass; multi-member commits, PR approvals & `v1.0` tag ready in `Team_Review_Packages/` | **LOCAL QUALITY VERIFIED; LIVE GITHUB PUSH/PR/TAG PENDING** |
+| **Sec. 6.2 — Technical Report (p. 9)** | 8–10 page IEEE PDF (excl. Refs/Appendix), all sections, numbered/captioned figures & tables, reproducible numbers, AI disclosure | `SolarEye_Final_Technical_Report.pdf` verified at **8 body pages before References** (9 total), 21 figures, 12 tables, Appendix A/B AI disclosure | **VERIFIED** |
+| **Sec. 6.3 — Pitch & Defense (p. 10)** | 10-min pitch (every member speaks), live demo on unseen images w/ failure case, 10-min individual defense | `SolarEye_Final_Presentation.pptx` (12 slides w/ speaker notes), `Live_Demo_Guide.md`, `55` Q&As, 4 Member Packages | **DRAFT READY; TEAM REHEARSAL PENDING** |
+| **Sec. 7 — Bonus Features (+5% Max, p. 11)** | CI + unit tests, interactive UI, lossless compression w/ ratio, speed optimization w/ runtime | CI (`.github/workflows/ci.yml`, `41/41` pytest), 6-tab Streamlit UI, Huffman-RLE (`5,244.7x` GT), `O(HW)` morphology (`4.81x` speedup) | **LOCAL EVIDENCE; PUBLIC DEPLOYMENT AND LIVE CI NOT VERIFIED** |
+
+---
+
+## 2. Revised verdict
+
+Local technical release candidate, not final academic completion. See `REVIEW_STATUS.md` for remaining gaps and `../evidence/COLAB_VERIFICATION.md` for the saved cloud run. No remote repository actions were taken.

@@ -1,0 +1,7 @@
+{
+ "reason": "Archive inspection before pipeline evaluation found JPEG binary annotation files rather than lossless 0/255 PNGs.",
+ "rule": "Decode masks to grayscale and define foreground intensity >=128. Fix before any external scoring; do not use >0. Evaluate images at native resolution without resampling masks.",
+ "observed_author_split": {"PVEL-S": [960,240], "SolarCells": [152,38], "SolarCells-S": [144,36]},
+ "annotation_limitations": "JPEG boundary artifacts and single provided annotation, with no independent annotator agreement measurement. SolarCells-S has augmented images; prefer PVEL-S for additional evaluation.",
+ "candidate_details": "Long dark axial opening for seam suppression is one implementation of the predeclared image-only ROI/false-positive families; geometry/confidence reconstruction is additive. Exact 18-candidate grid will be saved before screening."
+}

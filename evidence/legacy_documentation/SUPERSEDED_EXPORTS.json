@@ -1,0 +1,32 @@
+[
+  {
+    "original_release_relative_path": "report/Evidence_Update_Appendix.pdf",
+    "sha256": "d0810978a9081eb0f71aa27c382aa9fe8c5906cb6b0806a380c907a8a69a7784",
+    "bytes": 435749,
+    "preserved_in": "Original executed ZIP and immutable recovered workspace"
+  },
+  {
+    "original_release_relative_path": "report/SolarEye_Final_Presentation.pptx",
+    "sha256": "d08e5995cc1b89ec8c2f2555d7d1b3c82f002c947852f82f3985ce7251231e1f",
+    "bytes": 5037969,
+    "preserved_in": "Original executed ZIP and immutable recovered workspace"
+  },
+  {
+    "original_release_relative_path": "report/SolarEye_Final_Technical_Report.pdf",
+    "sha256": "10cf453cb613c64c34dd5f5c3e01d940dbc989ad22bf9e7f7a453d92eac566d4",
+    "bytes": 15429696,
+    "preserved_in": "Original executed ZIP and immutable recovered workspace"
+  },
+  {
+    "original_release_relative_path": "report/SolarEye_Submission_Presentation.pptx",
+    "sha256": "4bccc0ec84ac9b1ec9cc5a4ece0e5dc1e2d610067d3cdb2e6d501fc529f98f9b",
+    "bytes": 5039246,
+    "preserved_in": "Original executed ZIP and immutable recovered workspace"
+  },
+  {
+    "original_release_relative_path": "report/SolarEye_Submission_Report.pdf",
+    "sha256": "ef60c0d204735763b5b4deea360a4874be9f5fafca1970f298de73dcbbcda5dc",
+    "bytes": 15862741,
+    "preserved_in": "Original executed ZIP and immutable recovered workspace"
+  }
+]

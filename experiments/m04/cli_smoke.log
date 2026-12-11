@@ -1,0 +1,40 @@
+{
+  "output": "study/evaluation/cli_smoke_mask.png",
+  "shape": [
+    590,
+    640
+  ],
+  "candidate": {
+    "candidate": "E13",
+    "mode": "confidence",
+    "confidence": 0.27,
+    "seam_shape": true,
+    "gap_guard": false,
+    "expanded_roi": false
+  },
+  "runtime_s": 0.1619260300001315,
+  "stats": {
+    "defect_count": 1,
+    "total_area_px": 52,
+    "denominator_px": 326845,
+    "area_pct": 0.015909681959338524,
+    "components": [
+      {
+        "id": 1,
+        "area_px": 52,
+        "bbox_xywh": [
+          486,
+          257,
+          9,
+          8
+        ],
+        "centroid_xy": [
+          489.98,
+          260.6
+        ],
+        "aspect_ratio": 1.125,
+        "extent": 0.722
+      }
+    ]
+  }
+}

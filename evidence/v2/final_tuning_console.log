@@ -1,0 +1,37 @@
+roi_rest_interactions 24 36 52.7
+roi_rest_interactions 48 36 122.8
+roi_rest_interactions 72 36 194.4
+roi_rest_interactions 96 36 263.1
+BEST roi_rest_interactions {'candidate': 15, 'parameters': '{"backend": "opencv", "border_kernel": 13, "clip_limit": 2.0, "close_size": 3, "dc_radius": 8.0, "engine": "refined_c", "enhancement": "flatten_clahe", "fill_holes": true, "half_width": 2.5, "high": 0.2, "hysteresis": true, "illum_sigma": 35.0, "low_ratio": 1.0, "margin": 5, "max_area": 377600, "min_area": 40, "notch": true, "open_size": 3, "restoration": "none", "roi_method": "convex", "shape": "rect", "window": 25}', 'mean_iou': 0.31545724568981076, 'std_iou': 0.2905645302019048, 'median_iou': 0.3565081470253884, 'mean_dice': 0.4056077862084882, 'precision': 0.4373512468777177, 'recall': 0.6333868195397337, 'n': 96}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\COMPUMARTS\Documents\Codex\2026-12-04\new-chat\SolarEye\experiments\v2_tune_roi_restoration.py", line 35, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "C:\Users\COMPUMARTS\Documents\Codex\2026-12-04\new-chat\SolarEye\experiments\v2_tune_roi_restoration.py", line 19, in main
+    prior=pd.read_csv(OUT/"refined_c_full_tuning_summary.csv")
+  File "C:\Users\COMPUMARTS\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\COMPUMARTS\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\COMPUMARTS\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\COMPUMARTS\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parsers\readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\COMPUMARTS\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\common.py", line 873, in get_handle
+    handle = open(
+        handle,
+    ...<3 lines>...
+        newline="",
+    )
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\COMPUMARTS\\Documents\\Codex\\2026-12-04\\new-chat\\SolarEye\\experiments\\v2\\refined_c_full_tuning_summary.csv'

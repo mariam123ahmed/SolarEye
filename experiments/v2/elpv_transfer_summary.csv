@@ -1,0 +1,7 @@
+pipeline,type,n,positives,roc_auc,ci95_low,ci95_high,bootstrap_seed,pixel_iou,limitation
+improved_d,all,128,64,0.617919921875,0.5099578857421875,0.7174224853515625,42,not defined - no pixel masks,"No module IDs for clustered uncertainty; stratified subset, prior archived ELPV evaluation exists; no claim of untouched segmentation testing."
+improved_d,mono,64,32,0.68359375,0.5341796875,0.8164794921874999,42,not defined - no pixel masks,"No module IDs for clustered uncertainty; stratified subset, prior archived ELPV evaluation exists; no claim of untouched segmentation testing."
+improved_d,poly,64,32,0.5703125,0.431591796875,0.7090087890625,42,not defined - no pixel masks,"No module IDs for clustered uncertainty; stratified subset, prior archived ELPV evaluation exists; no claim of untouched segmentation testing."
+original_c,all,128,64,0.5855712890625,0.4846038818359375,0.6875274658203124,42,not defined - no pixel masks,"No module IDs for clustered uncertainty; stratified subset, prior archived ELPV evaluation exists; no claim of untouched segmentation testing."
+original_c,mono,64,32,0.68115234375,0.5497314453125,0.8076171875,42,not defined - no pixel masks,"No module IDs for clustered uncertainty; stratified subset, prior archived ELPV evaluation exists; no claim of untouched segmentation testing."
+original_c,poly,64,32,0.4658203125,0.3222412109375,0.607421875,42,not defined - no pixel masks,"No module IDs for clustered uncertainty; stratified subset, prior archived ELPV evaluation exists; no claim of untouched segmentation testing."

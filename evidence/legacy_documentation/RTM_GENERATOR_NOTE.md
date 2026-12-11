@@ -1,0 +1,1 @@
+The inherited build_rtm_excel.py is a historical generator. The reviewed workbook was updated directly to match the official rubric and Colab evidence; regenerating with the old script would overwrite those corrections.

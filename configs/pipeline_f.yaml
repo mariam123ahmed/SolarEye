@@ -1,0 +1,54 @@
+{
+  "run_id": "M04-F-FROZEN",
+  "milestone": "M4",
+  "pipeline": "pipeline_f",
+  "random_seed": 42,
+  "dark_defects": true,
+  "mask_values": [
+    0,
+    1
+  ],
+  "border_mode": "reflect",
+  "v2": {
+    "backend": "opencv",
+    "border_kernel": 13,
+    "clip_limit": 2.0,
+    "close_size": 3,
+    "dc_radius": 8.0,
+    "engine": "refined_c",
+    "enhancement": "flatten_clahe",
+    "fill_holes": true,
+    "half_width": 2.5,
+    "high": 0.19,
+    "hysteresis": true,
+    "illum_sigma": 35.0,
+    "low_ratio": 1.0,
+    "margin": 5,
+    "max_area": 377600,
+    "min_area": 40,
+    "notch": true,
+    "open_size": 3,
+    "restoration": "none",
+    "roi_method": "convex",
+    "shape": "rect",
+    "window": 25
+  },
+  "ranking": {
+    "score": "max",
+    "keep_top": 2,
+    "rel_cut": 0.85
+  },
+  "selection": {
+    "protocol": "Seam grid (3 heights x 4 widths x 2 ranking rules) on 633 development-tuning images; 5-fold grouped CV",
+    "cv_outer_mean_iou": 0.4655,
+    "folds_selecting_h0.2": "5/5",
+    "tie_break": "widths 40-120 tie exactly; narrowest (40 px) chosen as least aggressive",
+    "provenance": "Seam suppression was listed as a candidate in the M04 brief; the mechanism was confirmed by inspecting Pipeline E's test-set failures. Parameters were selected on tuning data only.",
+    "frozen_before_validation": true
+  },
+  "seam": {
+    "enabled": true,
+    "height_frac": 0.2,
+    "max_width": 40
+  }
+}

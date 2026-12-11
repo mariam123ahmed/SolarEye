@@ -1,0 +1,44 @@
+{
+  "input": "app/examples/example_1_image.png",
+  "pipeline": "pipeline_e13",
+  "runtime_s": 0.4557127330001549,
+  "stage_timings_s": {
+    "restoration": 0.00022150299992063083,
+    "frequency": 0.10365473199999542,
+    "enhancement": 0.16742683799998304,
+    "roi": 0.03603421499997239,
+    "local_statistics": 0.02113558200016996,
+    "segmentation_morphology": 0.11063669400004983,
+    "quantification": 0.016177649999917776
+  },
+  "triage_label": null,
+  "stats": {
+    "defect_count": 1,
+    "total_area_px": 52,
+    "denominator_px": 326845,
+    "area_pct": 0.015909681959338524,
+    "components": [
+      {
+        "id": 1,
+        "area_px": 52,
+        "bbox_xywh": [
+          486,
+          257,
+          9,
+          8
+        ],
+        "centroid_xy": [
+          489.98,
+          260.6
+        ],
+        "aspect_ratio": 1.125,
+        "extent": 0.722
+      }
+    ]
+  },
+  "metadata": {
+    "pipeline": "pipeline_e13",
+    "classical_only": true
+  },
+  "mask_path": "outputs/hosted_cpu_demo/example_1_image_pipeline_e13_mask.png"
+}

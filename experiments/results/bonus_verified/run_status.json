@@ -1,0 +1,8 @@
+{
+  "pytest": 0,
+  "msps": "completed",
+  "elpv": "completed",
+  "frozen_hashes_match": true,
+  "public_demo": "pending hosting and browser check",
+  "CI": "pending remote workflow execution"
+}
