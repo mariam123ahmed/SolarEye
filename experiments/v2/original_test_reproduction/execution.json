@@ -1,0 +1,7 @@
+{
+  "protocol": "legacy_test_reproduction",
+  "wall_s": 483.9588960999972,
+  "images": 503,
+  "operator": "AI-assisted execution for team review",
+  "count_error": "not reported: MSPS supplies semantic masks, not validated instance counts"
+}

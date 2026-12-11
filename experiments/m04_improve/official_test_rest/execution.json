@@ -1,0 +1,7 @@
+{
+  "protocol": "official_test_m04",
+  "wall_s": 146.43691186600017,
+  "images": 503,
+  "operator": "AI-assisted execution for team review",
+  "count_error": "not reported: MSPS supplies semantic masks, not validated instance counts"
+}

@@ -1,0 +1,53 @@
+screen 24 wall 10.41
+screen 48 wall 20.78
+screen 72 wall 31.05
+screen 96 wall 41.35
+candidate  n  mean_iou  median_iou  mean_dice  precision   recall
+      E13 96  0.375048    0.343333   0.453700   0.497790 0.513207
+      E14 96  0.373549    0.343333   0.451437   0.496013 0.513207
+      E15 96  0.325841    0.224553   0.407185   0.418642 0.539397
+      E16 96  0.302750    0.032520   0.360379   0.393918 0.381342
+      E17 96  0.302750    0.032520   0.360379   0.393918 0.381342
+      E18 96  0.270863    0.083749   0.337111   0.353320 0.409240
+      E12 96  0.268037    0.051700   0.332198   0.364039 0.527517
+      E11 96  0.265794    0.035950   0.328152   0.361721 0.527517
+      E10 96  0.264797    0.029628   0.326259   0.360704 0.527517
+      E07 96  0.264744    0.029628   0.326156   0.360651 0.527517
+      E08 96  0.264744    0.029628   0.326156   0.360651 0.527517
+      E09 96  0.264744    0.029628   0.326156   0.360651 0.527517
+      E06 96  0.099550    0.032817   0.157818   0.132697 0.406397
+      E05 96  0.099537    0.032817   0.157793   0.132684 0.406397
+      E04 96  0.081193    0.045312   0.136647   0.093505 0.551207
+      E03 96  0.081181    0.045312   0.136623   0.093493 0.551207
+      E02 96  0.061864    0.034130   0.108331   0.067130 0.670486
+      E01 96  0.061856    0.034130   0.108317   0.067122 0.670486
+confirmation 24 wall 3.12
+confirmation 48 wall 6.18
+confirmation 72 wall 9.29
+confirmation 96 wall 12.45
+confirmation 120 wall 15.7
+confirmation 144 wall 18.91
+confirmation 168 wall 22.06
+confirmation 192 wall 25.26
+confirmation 216 wall 28.62
+confirmation 240 wall 31.98
+confirmation 264 wall 35.29
+confirmation 288 wall 38.47
+confirmation 312 wall 41.63
+confirmation 336 wall 44.77
+confirmation 360 wall 47.94
+confirmation 384 wall 51.09
+confirmation 408 wall 54.25
+confirmation 432 wall 57.44
+confirmation 456 wall 60.76
+confirmation 480 wall 63.98
+confirmation 504 wall 67.21
+confirmation 528 wall 70.3
+confirmation 552 wall 73.38
+confirmation 576 wall 76.53
+confirmation 600 wall 79.71
+confirmation 624 wall 82.86
+candidate   n  mean_iou  median_iou  mean_dice  precision   recall
+      E13 633  0.387288    0.407407   0.488639   0.570461 0.541621
+      E14 633  0.379055    0.390244   0.478604   0.557307 0.541688
+FROZEN {'study_candidate': {'candidate': 'E13', 'mode': 'confidence', 'confidence': 0.27, 'seam_shape': True, 'gap_guard': False, 'expanded_roi': False}, 'eligible_for_adoption_on_tuning': True, 'frozen_D_tuning_iou': 0.30525274206606245, 'candidate_tuning_iou': 0.38728769398372226, 'tuning_delta': 0.0820349519176598, 'selection': 'Best of predeclared 18 on 96; top two confirmed on 633; no evaluation opened.', 'confirm_top': [{'candidate': 'E13', 'mode': 'confidence', 'confidence': 0.27, 'seam_shape': True, 'gap_guard': False, 'expanded_roi': False}, {'candidate': 'E14', 'mode': 'confidence', 'confidence': 0.27, 'seam_shape': True, 'gap_guard': True, 'expanded_roi': False}], 'source_sha256': 'f8f7b6045cb160f2635a5bd1a1f092323cc4d38259d79dfceda33edbb2d2e857', 'canonical_D_sha256': 'cd1d2e07739e9fa60e92a535f03cc663effe8b2d04b2275bc6cc031c331716aa', 'frozen_utc': '2026-12-10T18:23:33.153505+00:00'}

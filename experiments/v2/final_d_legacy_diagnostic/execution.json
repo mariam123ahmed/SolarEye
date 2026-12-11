@@ -1,0 +1,7 @@
+{
+  "protocol": "previously_inspected_test_diagnostic",
+  "wall_s": 115.75526569999056,
+  "images": 503,
+  "operator": "AI-assisted execution for team review",
+  "count_error": "not reported: MSPS supplies semantic masks, not validated instance counts"
+}

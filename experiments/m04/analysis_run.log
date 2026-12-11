@@ -1,0 +1,92 @@
+                    dataset   pipeline   n  mean_iou  mean_dice  mean_precision  mean_recall  mean_runtime_s  pooled_foreground_iou
+MSPS-development-validation        E13 276  0.386106   0.494050        0.601522     0.537763        0.097296               0.199639
+MSPS-development-validation pipeline_c 276  0.237737   0.318531        0.324631     0.515690        0.396350               0.092763
+MSPS-development-validation pipeline_d 276  0.299030   0.386267        0.472830     0.543362        0.227677               0.056461
+            PVEL-S-screened        E13 215  0.043938   0.079282        0.186674     0.200628        0.350647               0.052969
+            PVEL-S-screened pipeline_c 215  0.022017   0.040961        0.057574     0.172504        0.481285               0.006200
+            PVEL-S-screened pipeline_d 215  0.045330   0.081571        0.188205     0.208634        0.360937               0.053329
+     PVEL-S-official-all240        E13 240  0.044961   0.081122        0.173548     0.214791        0.353921               0.052909
+     PVEL-S-official-all240 pipeline_c 240  0.024584   0.045553        0.056901     0.189460        0.488108               0.007073
+     PVEL-S-official-all240 pipeline_d 240  0.046209   0.083173        0.174919     0.221963        0.368265               0.053261
+[
+  {
+    "dataset": "MSPS-development-validation",
+    "n": 276,
+    "proxy_groups": 248,
+    "mean_delta": 0.08707589378763572,
+    "median_delta": 0.0,
+    "ci95_cluster_bootstrap": [
+      0.06548601604978327,
+      0.11028684587428518
+    ],
+    "replicates": 2000,
+    "seed": 20261210,
+    "improved": 105,
+    "degraded": 6,
+    "tied": 165,
+    "interpretation": "Descriptive development/transfer uncertainty; unknown module identities and prior exposure limit inferential independence."
+  },
+  {
+    "dataset": "PVEL-S-screened",
+    "n": 215,
+    "proxy_groups": 210,
+    "mean_delta": -0.0013923951558436599,
+    "median_delta": 0.0,
+    "ci95_cluster_bootstrap": [
+      -0.003028725123288913,
+      -0.00021862101452254132
+    ],
+    "replicates": 2000,
+    "seed": 20261210,
+    "improved": 12,
+    "degraded": 6,
+    "tied": 197,
+    "interpretation": "Descriptive development/transfer uncertainty; unknown module identities and prior exposure limit inferential independence."
+  },
+  {
+    "dataset": "PVEL-S-official-all240",
+    "n": 240,
+    "proxy_groups": 235,
+    "mean_delta": -0.001247353993776612,
+    "median_delta": 0.0,
+    "ci95_cluster_bootstrap": [
+      -0.0027485597472838596,
+      -0.00016702407904343135
+    ],
+    "replicates": 2000,
+    "seed": 20261210,
+    "improved": 12,
+    "degraded": 6,
+    "tied": 222,
+    "interpretation": "Descriptive development/transfer uncertainty; unknown module identities and prior exposure limit inferential independence."
+  }
+]
+area_bin   pipeline   n  mean_iou  mean_precision  mean_recall
+     <1%        E13 106  0.039972        0.043136     0.341485
+     <1% pipeline_c 106  0.036691        0.039461     0.330778
+     <1% pipeline_d 106  0.042727        0.045765     0.357651
+  1%-10%        E13  18  0.041982        0.064728     0.117750
+  1%-10% pipeline_c  18  0.030809        0.046784     0.093493
+  1%-10% pipeline_d  18  0.041982        0.064728     0.117750
+    >10%        E13  91  0.048944        0.377994     0.052947
+    >10% pipeline_c  91  0.003186        0.080808     0.003769
+    >10% pipeline_d  91  0.049025        0.378549     0.053031
+                               image_id   pipeline      iou  roi_gt_recall  gt_area_pct
+pvel/PVEL_S/PVEL_S/test/defect/0001.jpg pipeline_c 0.000000       0.000000     1.111126
+pvel/PVEL_S/PVEL_S/test/defect/0001.jpg pipeline_d 0.000000       0.000000     1.111126
+pvel/PVEL_S/PVEL_S/test/defect/0001.jpg        E13 0.000000       0.000000     1.111126
+pvel/PVEL_S/PVEL_S/test/defect/0007.jpg pipeline_c 0.000000       0.000000     0.409698
+pvel/PVEL_S/PVEL_S/test/defect/0007.jpg pipeline_d 0.000000       0.000000     0.409698
+pvel/PVEL_S/PVEL_S/test/defect/0007.jpg        E13 0.000000       0.000000     0.409698
+pvel/PVEL_S/PVEL_S/test/defect/0008.jpg pipeline_c 0.135983       0.730266     0.802231
+pvel/PVEL_S/PVEL_S/test/defect/0008.jpg pipeline_d 0.178785       0.946743     0.802231
+pvel/PVEL_S/PVEL_S/test/defect/0008.jpg        E13 0.101032       0.946743     0.802231
+pvel/PVEL_S/PVEL_S/test/defect/0070.jpg pipeline_c 0.000564       0.002230    36.775970
+pvel/PVEL_S/PVEL_S/test/defect/0070.jpg pipeline_d 0.067468       0.158870    36.775970
+pvel/PVEL_S/PVEL_S/test/defect/0070.jpg        E13 0.067526       0.158870    36.775970
+pvel/PVEL_S/PVEL_S/test/defect/0149.jpg pipeline_c 0.000697       0.004034    45.577335
+pvel/PVEL_S/PVEL_S/test/defect/0149.jpg pipeline_d 0.248973       0.800039    45.577335
+pvel/PVEL_S/PVEL_S/test/defect/0149.jpg        E13 0.249006       0.800039    45.577335
+pvel/PVEL_S/PVEL_S/test/defect/0187.jpg pipeline_c 0.084974       0.606874     0.671482
+pvel/PVEL_S/PVEL_S/test/defect/0187.jpg pipeline_d 0.158887       0.960517     0.671482
+pvel/PVEL_S/PVEL_S/test/defect/0187.jpg        E13 0.050712       0.960517     0.671482

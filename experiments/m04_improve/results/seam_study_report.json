@@ -1,0 +1,32 @@
+{
+  "best_full_tuning": "h0.2_w120_k2_r0.85",
+  "best_mean": 0.4655871503145471,
+  "cv_outer_mean": 0.46550856477888336,
+  "folds": [
+    {
+      "fold": 0,
+      "selected": "h0.2_w120_k2_r0.85",
+      "outer_iou": 0.4751802877434964
+    },
+    {
+      "fold": 1,
+      "selected": "h0.2_w120_k2_r0.85",
+      "outer_iou": 0.4827170080827073
+    },
+    {
+      "fold": 2,
+      "selected": "h0.2_w120_k2_r0.85",
+      "outer_iou": 0.4483278936257878
+    },
+    {
+      "fold": 3,
+      "selected": "h0.2_w120_k2_r0.85",
+      "outer_iou": 0.4670147639285463
+    },
+    {
+      "fold": 4,
+      "selected": "h0.2_w120_k2_r0.85",
+      "outer_iou": 0.4543028705138792
+    }
+  ]
+}
