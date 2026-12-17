@@ -1,1 +1,10 @@
--r ../requirements-app.txt
+# Streamlit Community Cloud: select Python 3.13. Runtime dependencies only.
+numpy==2.3.5
+scipy==1.17.0
+opencv-python-headless==4.13.0.92
+scikit-image==0.26.0
+matplotlib==3.10.8
+pandas==2.2.3
+pillow==12.3.0
+PyYAML==6.0.3
+streamlit==1.67.0
